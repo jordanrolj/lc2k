@@ -1,5 +1,20 @@
 # Status
 
+The Week 2–4 synthesis work is implemented and reproduced locally on the pinned
+toolchain. The frozen pool has 20 Z3-verified recipes for AND, OR, and multiplication
+by 15. A separate 32-round lowering handles multiplication of two runtime words.
+The synthesis suite includes policy ranking, rejection tests, MIR spill mapping,
+and paired simulator runs. Both policies chose the same IDs and had the same
+measured counts in the frozen study. The benchmark-only sparse dot product
+preserved results and changed measured instruction and memory traffic.
+The review workflow includes proof replay, synthesis tests, and a benchmark
+smoke run alongside the Week 1 tests. Hosted CI, independent team review,
+and Jordan's integration are pending.
+[Implementation and reproduction guide](SYNTHESIS.md) ·
+[Benchmark results](../results/synthesis/REPORT.md)
+
+## Week 1 foundation
+
 Week 1 is implemented and tested; W1-01–08 are ready for review. G1 human
 approval and independent reproduction remain pending.
 
@@ -17,7 +32,7 @@ Passed (exit 0):
 Current failures: none. Corrected failures (signed constants, llc input-layout
 normalization, pinned C metadata/attributes) retained in evidence.json/logs.
 Unrun: independent second-host/final clean-checkout rebuild, hosted CI, human
-contract/milestone review. No synthesis or Week 2 implementation started.
+contract/milestone review.
 
 Supported: leaf i32 ADD/NOR/NOT/constants, allocation/spills, IR EQ/NE/PHIs/loops,
 constant-index i32 globals; validated C identity/add/NOT/NOR/globals. See

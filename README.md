@@ -35,11 +35,22 @@ Week 1 smoke and full acceptance pass 20 test groups. See
 [docs/STATUS.md](docs/STATUS.md) for current evidence, and
 [docs/FILE_GUIDE.md](docs/FILE_GUIDE.md) for a file-by-file explanation.
 
+## Verified synthesis
+
+The opt-in backend discovers original LLVM operations and lowers unflagged
+`and i32`, `or i32`, multiplication by 15, and full-width runtime multiplication.
+The frozen Z3-verified pool supports count-first and register-first selection
+before allocation. The default Week 1 subset still applies without a synthesis
+flag. See the [synthesis guide](docs/SYNTHESIS.md) for reproduction, the IR-to-
+simulator demo, and the integration notes, and see the
+[benchmarks](results/synthesis/REPORT.md) for measured results.
+
 ## Build
 
 Dependencies: Python 3.10+, CMake 3.20+, Ninja, Git, curl, tar, and a C++17-capable
-Clang toolchain with platform SDK/system development headers. There are no
-third-party Python packages. The initial build needs network access, several
+Clang toolchain with platform SDK/system development headers. The base build and tests use no
+third-party Python packages. Synthesis proof replay uses Z3 and report generation
+uses Matplotlib. The initial build needs network access, several
 GiB of disk, and time to compile LLVM and Clang. Use a low job count on small
 machines. The verified development host and executed results are in STATUS.md;
 other environments must run the same checks before being called supported.
@@ -64,6 +75,16 @@ After setup, `bash scripts/build.sh --no-fetch` builds without network.
 `bash scripts/reproduce.sh` performs setup checks, build, doctor, and full tests.
 Commands, exit codes, generated assembly, and manifests live under ignored
 `build/logs/`. Keep any run evidence you need before removing build artifacts.
+
+On macOS, the 27.2 SDK fails to compile LLVM 20.1.8's `RDFGraph.cpp` with a
+`std::less` comparator error in libc++. If you encounter this and have the 26.5
+SDK installed, move the failed `build/llvm` directory aside before retrying so
+CMake configures a fresh build. The cached LLVM source can be reused.
+
+```sh
+lc2k_sdk=$(xcrun --sdk macosx26.5 --show-sdk-path) && \
+  SDKROOT="$lc2k_sdk" bash scripts/build.sh
+```
 
 ## Run one program
 

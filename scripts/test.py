@@ -216,7 +216,8 @@ def main():
                     def c_kernel(name=name, expected=expected, arity=arity):
                         destination = out / f"c-{name}.as"
                         command = [sys.executable, str(ROOT / "scripts/compile_c.py"),
-                            str(ROOT / f"tests/frontend/{name}.c"), "-o", str(destination)]
+                            str(ROOT / f"tests/frontend/{name}.c"), "--bin-dir", str(TOOLS),
+                            "-o", str(destination)]
                         result = subprocess.run(command, text=True, capture_output=True)
                         (out / f"c-{name}.log").write_text(json.dumps({"command":command,
                             "exit_code":result.returncode,"stdout":result.stdout,"stderr":result.stderr},indent=2))

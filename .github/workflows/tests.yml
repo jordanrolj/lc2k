@@ -1,4 +1,4 @@
-name: Week 1 correctness
+name: LC2K correctness
 on: [push, pull_request]
 jobs:
   isa:
@@ -17,12 +17,17 @@ jobs:
             build/llvm
           key: llvm20-ubuntu24-${{ hashFiles('configs/toolchain.json', 'backend/**') }}
           restore-keys: llvm20-ubuntu24-
-      - run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build
+      - run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build z3
       - run: bash scripts/build.sh
       - run: python3 scripts/doctor.py
       - run: python3 scripts/test.py --suite full
+      - run: python3 scripts/synthesis.py replay
+      - run: python3 -m unittest discover -s tests/synthesis -v
+      - run: python3 scripts/benchmark_synthesis.py smoke --out build/synthesis-ci-smoke
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: correctness-logs
-          path: build/logs
+          path: |
+            build/logs
+            build/synthesis-ci-smoke

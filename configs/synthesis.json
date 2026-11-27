@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "seed": 583,
+  "random_filter_inputs": 24,
+  "search_lengths": [1, 2, 3, 5],
+  "candidate_budget_per_operation": 100000,
+  "proof_budget_per_operation": 8,
+  "solver_timeout_ms": 5000
+}

@@ -1,0 +1,211 @@
+--- |
+  ; ModuleID = 'tests/synthesis/and-pressure.ll'
+  source_filename = "tests/synthesis/and-pressure.ll"
+  target datalayout = "e-p:32:32-i32:32-n32-S32"
+  target triple = "lc2k-unknown-none"
+
+  @data = global [8 x i32] zeroinitializer, align 4
+
+  define i32 @kernel(i32 %x, i32 %y) {
+  entry:
+    %g0 = load i32, ptr @data, align 4
+    %in0 = add i32 %x, %g0
+    %g1 = load i32, ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 1), align 4
+    %in1 = add i32 %in0, %g1
+    %g2 = load i32, ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 2), align 4
+    %in2 = add i32 %in1, %g2
+    %g3 = load i32, ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 3), align 4
+    %in3 = add i32 %in2, %g3
+    %g4 = load i32, ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 4), align 4
+    %in4 = add i32 %in3, %g4
+    %g5 = load i32, ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 5), align 4
+    %in5 = add i32 %in4, %g5
+    %g6 = load i32, ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 6), align 4
+    %in6 = add i32 %in5, %g6
+    %g7 = load i32, ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 7), align 4
+    %in7 = add i32 %in6, %g7
+    %bypass = icmp eq i32 %x, -1
+    br i1 %bypass, label %bypass_return, label %apply
+
+  bypass_return:                                    ; preds = %entry
+    ret i32 %in7
+
+  apply:                                            ; preds = %entry
+    %0 = call i32 asm "lc2k.recipe.059c5bbdd72c44a5d8417e2060bd40a11086bdba7576b02f5e3b9d458584f2b1", "=r,r,r"(i32 %in7, i32 %y)
+    %empty = icmp eq i32 %0, 0
+    br i1 %empty, label %zero, label %consume
+
+  zero:                                             ; preds = %apply
+    ret i32 0
+
+  consume:                                          ; preds = %apply
+    %or0 = or i32 %0, %g0
+    %out0 = xor i32 %or0, -1
+    %or1 = or i32 %out0, %g1
+    %out1 = xor i32 %or1, -1
+    %or2 = or i32 %out1, %g2
+    %out2 = xor i32 %or2, -1
+    %or3 = or i32 %out2, %g3
+    %out3 = xor i32 %or3, -1
+    %or4 = or i32 %out3, %g4
+    %out4 = xor i32 %or4, -1
+    %or5 = or i32 %out4, %g5
+    %out5 = xor i32 %or5, -1
+    %or6 = or i32 %out5, %g6
+    %out6 = xor i32 %or6, -1
+    %or7 = or i32 %out6, %g7
+    %out7 = xor i32 %or7, -1
+    ret i32 %out7
+  }
+
+...
+---
+name:            kernel
+alignment:       1
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+noPhis:          true
+isSSA:           false
+noVRegs:         true
+hasFakeUses:     false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHCatchret:   false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: true
+registers:       []
+liveins:
+  - { reg: '$r1', virtual-reg: '' }
+  - { reg: '$r2', virtual-reg: '' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       28
+  offsetAdjustment: 0
+  maxAlignment:    4
+  adjustsStack:    false
+  hasCalls:        false
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 4294967295
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     false
+  isCalleeSavedInfoValid: true
+  localFrameSize:  0
+  savePoint:       ''
+  restorePoint:    ''
+fixedStack:      []
+stack:
+  - { id: 0, name: '', type: spill-slot, offset: -4, size: 4, alignment: 4,
+      stack-id: default, callee-saved-register: '', callee-saved-restored: true,
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 1, name: '', type: spill-slot, offset: -8, size: 4, alignment: 4,
+      stack-id: default, callee-saved-register: '', callee-saved-restored: true,
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 2, name: '', type: spill-slot, offset: -12, size: 4, alignment: 4,
+      stack-id: default, callee-saved-register: '', callee-saved-restored: true,
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 3, name: '', type: spill-slot, offset: -16, size: 4, alignment: 4,
+      stack-id: default, callee-saved-register: '', callee-saved-restored: true,
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 4, name: '', type: spill-slot, offset: -20, size: 4, alignment: 4,
+      stack-id: default, callee-saved-register: '', callee-saved-restored: true,
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 5, name: '', type: spill-slot, offset: -24, size: 4, alignment: 4,
+      stack-id: default, callee-saved-register: '', callee-saved-restored: true,
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+  - { id: 6, name: '', type: spill-slot, offset: -28, size: 4, alignment: 4,
+      stack-id: default, callee-saved-register: '', callee-saved-restored: true,
+      debug-info-variable: '', debug-info-expression: '', debug-info-location: '' }
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo: {}
+body:             |
+  bb.0.entry:
+    successors: %bb.1(0x30000000), %bb.2(0x50000000)
+    liveins: $r1, $r2
+
+    ST $r2, $r5, -1 :: (store (s32) into %stack.0)
+    $r2 = LDG @data, implicit $r0 :: (dereferenceable load (s32) from @data)
+    ST $r2, $r5, -2 :: (store (s32) into %stack.1)
+    $r2 = ADD $r1, killed $r2
+    $r3 = LDG @data + 1, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 1)`)
+    ST $r3, $r5, -3 :: (store (s32) into %stack.2)
+    $r2 = ADD killed $r2, killed $r3
+    $r3 = LDG @data + 2, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 2)`)
+    ST $r3, $r5, -4 :: (store (s32) into %stack.3)
+    $r2 = ADD killed $r2, killed $r3
+    $r3 = LDG @data + 3, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 3)`)
+    ST $r3, $r5, -5 :: (store (s32) into %stack.4)
+    $r2 = ADD killed $r2, killed $r3
+    $r3 = LDG @data + 4, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 4)`)
+    ST $r3, $r5, -6 :: (store (s32) into %stack.5)
+    $r2 = ADD killed $r2, killed $r3
+    $r3 = LDG @data + 5, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 5)`)
+    ST $r3, $r5, -7 :: (store (s32) into %stack.6)
+    $r3 = ADD killed $r2, killed $r3
+    $r2 = LDG @data + 6, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 6)`)
+    $r3 = ADD killed $r3, $r2
+    $r6 = LDG @data + 7, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @data, i32 0, i32 7)`)
+    $r3 = ADD killed $r3, $r6
+    $r4 = LDC -1, implicit $r0
+    BNE killed $r1, killed $r4, %bb.2
+    JMP %bb.1, implicit $r0
+
+  bb.1.bypass_return:
+    liveins: $r3
+
+    $r1 = COPY killed $r3
+    RET implicit-def dead $r4, implicit $r1, implicit $r7
+
+  bb.2.apply:
+    successors: %bb.3(0x30000000), %bb.4(0x50000000)
+    liveins: $r2, $r3, $r6
+
+    $r1 = LD $r5, -1 :: (load (s32) from %stack.0)
+    $r1 = NOR killed $r1, $r1
+    $r3 = NOR killed $r3, $r3
+    $r1 = NOR killed $r1, killed $r3
+    BNE $r1, $r0, %bb.4
+    JMP %bb.3, implicit $r0
+
+  bb.3.zero:
+    $r1 = COPY $r0
+    RET implicit-def dead $r4, implicit $r1, implicit $r7
+
+  bb.4.consume:
+    liveins: $r1, $r2, $r6
+
+    $r3 = LD $r5, -2 :: (load (s32) from %stack.1)
+    $r1 = NOR killed $r1, killed $r3
+    $r3 = LD $r5, -3 :: (load (s32) from %stack.2)
+    $r1 = NOR killed $r1, killed $r3
+    $r3 = LD $r5, -4 :: (load (s32) from %stack.3)
+    $r1 = NOR killed $r1, killed $r3
+    $r3 = LD $r5, -5 :: (load (s32) from %stack.4)
+    $r1 = NOR killed $r1, killed $r3
+    $r3 = LD $r5, -6 :: (load (s32) from %stack.5)
+    $r1 = NOR killed $r1, killed $r3
+    $r3 = LD $r5, -7 :: (load (s32) from %stack.6)
+    $r1 = NOR killed $r1, killed $r3
+    $r1 = NOR killed $r1, killed $r2
+    $r1 = NOR killed $r1, killed $r6
+    RET implicit-def dead $r4, implicit $r1, implicit $r7
+
+...

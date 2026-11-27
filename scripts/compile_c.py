@@ -23,6 +23,8 @@ def main():
     p.add_argument("source", type=Path)
     p.add_argument("-o", "--output", type=Path, required=True)
     p.add_argument("--bin-dir", type=Path, default=ROOT / "build" / "llvm" / "bin")
+    p.add_argument("--synthesis", choices=("count-first", "register-first"),
+                   help="allow the synthesis subset and compile with the selected policy")
     args = p.parse_args()
     source = args.source.resolve()
     output = args.output.resolve()
@@ -60,6 +62,8 @@ def main():
     # Explicit -o authorizes replacing this build artifact. Remove prior
     # artifacts up front, then atomically install only a newly successful result.
     # Keeping stale assembly after a rejected input would be misleading.
+    validation_flags = ["--allow-synthesis"] if args.synthesis else []
+    llc_flags = ["-O2", f"-lc2k-synthesis={args.synthesis}"] if args.synthesis else ["-O0"]
     with tempfile.TemporaryDirectory(prefix=".lc2k-c-", dir=output.parent) as temp:
         staged_output = Path(temp) / "output.s"
         commands = [
@@ -68,9 +72,9 @@ def main():
                        "-mabi=ilp32", "-msmall-data-limit=0", "-ffreestanding", "-fno-builtin", "-O1",
                        "-S", "-emit-llvm", str(source), "-o", str(raw)]),
             ("validate", [str(bin_dir / "lc2k-prepare"), "--from-rv32i-c",
-                          str(raw), "-o", str(prepared)]),
+                          *validation_flags, str(raw), "-o", str(prepared)]),
             ("llc", [str(bin_dir / "llc"), "-march=lc2k",
-                     "-verify-machineinstrs", "-O0", str(prepared),
+                     "-verify-machineinstrs", *llc_flags, str(prepared),
                      "-o", str(staged_output)]),
         ]
         exit_code = 0

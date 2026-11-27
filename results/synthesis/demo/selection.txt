@@ -1,0 +1,2 @@
+LC2K_SELECT {"delta":0,"demand":4,"forced":false,"id":"059c5bbdd72c44a5d8417e2060bd40a11086bdba7576b02f5e3b9d458584f2b1","length":3,"live_inputs":"all","operation":"and","policy":"count-first","site":"b0i0"}
+LC2K_ASM {"block":0,"ir":"entry","kind":"block","word":1}

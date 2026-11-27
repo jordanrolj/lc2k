@@ -9,6 +9,9 @@ The exact supported language is defined in [SUPPORT.md](SUPPORT.md), the ABI in
 [CONTRACT.md](CONTRACT.md), and the current verification state in
 [STATUS.md](STATUS.md).
 
+See the [synthesis file map](SYNTHESIS.md#files-in-this-update) for the
+opt-in compiler passes, proof tools, benchmark scripts, and demo artifacts.
+
 ## How the pieces fit together
 
 ```text

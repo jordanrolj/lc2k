@@ -17,6 +17,13 @@ LC2KTargetLowering::LC2KTargetLowering(const TargetMachine &TM, const TargetRegi
   setOperationAction(ISD::SIGN_EXTEND_INREG, MVT::i1, Expand);
   computeRegisterProperties(RI);
 }
+std::pair<unsigned, const TargetRegisterClass *>
+LC2KTargetLowering::getRegForInlineAsmConstraint(const TargetRegisterInfo *RI,
+                                                StringRef Constraint, MVT VT) const {
+  if (Constraint == "r" && VT == MVT::i32)
+    return {0, &LC2K::GPRRegClass};
+  return TargetLowering::getRegForInlineAsmConstraint(RI, Constraint, VT);
+}
 SDValue LC2KTargetLowering::LowerFormalArguments(SDValue Chain,
     CallingConv::ID CC, bool VarArg, const SmallVectorImpl<ISD::InputArg> &Ins,
     const SDLoc &DL, SelectionDAG &DAG, SmallVectorImpl<SDValue> &Vals) const {

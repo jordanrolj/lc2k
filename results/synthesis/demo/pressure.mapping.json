@@ -1,0 +1,197 @@
+{
+  "loop_header_pcs": {},
+  "scheduled_pressure": {
+    "blocks": {
+      "0": {
+        "live_through_virtual": [],
+        "name": "entry",
+        "peak_virtual": 12
+      },
+      "1": {
+        "live_through_virtual": [],
+        "name": "bypass_return",
+        "peak_virtual": 1
+      },
+      "2": {
+        "live_through_virtual": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "name": "apply",
+        "peak_virtual": 10
+      },
+      "3": {
+        "live_through_virtual": [],
+        "name": "zero",
+        "peak_virtual": 0
+      },
+      "4": {
+        "live_through_virtual": [],
+        "name": "consume",
+        "peak_virtual": 9
+      }
+    },
+    "peak_virtual": 12
+  },
+  "selected": [
+    {
+      "delta": 0,
+      "demand": 4,
+      "forced": false,
+      "id": "059c5bbdd72c44a5d8417e2060bd40a11086bdba7576b02f5e3b9d458584f2b1",
+      "length": 3,
+      "live_inputs": "all",
+      "operation": "and",
+      "policy": "count-first",
+      "site": "b2i0"
+    }
+  ],
+  "spill_addresses": [
+    {
+      "base": 5,
+      "kind": "spill",
+      "offset": -1,
+      "pc": 14,
+      "register": 2,
+      "slot": 0,
+      "stack_address": 61439,
+      "word": 2
+    },
+    {
+      "base": 5,
+      "kind": "spill",
+      "offset": -2,
+      "pc": 16,
+      "register": 2,
+      "slot": 1,
+      "stack_address": 61438,
+      "word": 4
+    },
+    {
+      "base": 5,
+      "kind": "spill",
+      "offset": -3,
+      "pc": 19,
+      "register": 3,
+      "slot": 2,
+      "stack_address": 61437,
+      "word": 7
+    },
+    {
+      "base": 5,
+      "kind": "spill",
+      "offset": -4,
+      "pc": 22,
+      "register": 3,
+      "slot": 3,
+      "stack_address": 61436,
+      "word": 10
+    },
+    {
+      "base": 5,
+      "kind": "spill",
+      "offset": -5,
+      "pc": 25,
+      "register": 3,
+      "slot": 4,
+      "stack_address": 61435,
+      "word": 13
+    },
+    {
+      "base": 5,
+      "kind": "spill",
+      "offset": -6,
+      "pc": 28,
+      "register": 3,
+      "slot": 5,
+      "stack_address": 61434,
+      "word": 16
+    },
+    {
+      "base": 5,
+      "kind": "spill",
+      "offset": -7,
+      "pc": 31,
+      "register": 3,
+      "slot": 6,
+      "stack_address": 61433,
+      "word": 19
+    },
+    {
+      "base": 5,
+      "kind": "reload",
+      "offset": -1,
+      "pc": 40,
+      "register": 1,
+      "slot": 0,
+      "stack_address": 61439,
+      "word": 28
+    },
+    {
+      "base": 5,
+      "kind": "reload",
+      "offset": -2,
+      "pc": 46,
+      "register": 3,
+      "slot": 1,
+      "stack_address": 61438,
+      "word": 34
+    },
+    {
+      "base": 5,
+      "kind": "reload",
+      "offset": -3,
+      "pc": 48,
+      "register": 3,
+      "slot": 2,
+      "stack_address": 61437,
+      "word": 36
+    },
+    {
+      "base": 5,
+      "kind": "reload",
+      "offset": -4,
+      "pc": 50,
+      "register": 3,
+      "slot": 3,
+      "stack_address": 61436,
+      "word": 38
+    },
+    {
+      "base": 5,
+      "kind": "reload",
+      "offset": -5,
+      "pc": 52,
+      "register": 3,
+      "slot": 4,
+      "stack_address": 61435,
+      "word": 40
+    },
+    {
+      "base": 5,
+      "kind": "reload",
+      "offset": -6,
+      "pc": 54,
+      "register": 3,
+      "slot": 5,
+      "stack_address": 61434,
+      "word": 42
+    },
+    {
+      "base": 5,
+      "kind": "reload",
+      "offset": -7,
+      "pc": 56,
+      "register": 3,
+      "slot": 6,
+      "stack_address": 61433,
+      "word": 44
+    }
+  ]
+}

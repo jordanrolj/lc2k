@@ -3,9 +3,14 @@
 #include "llvm/CodeGen/MachineFunctionPass.h"
 #include "llvm/CodeGen/MachineFunction.h"
 #include "llvm/CodeGen/MachineFrameInfo.h"
+#include "llvm/CodeGen/MachineMemOperand.h"
+#include "llvm/CodeGen/PseudoSourceValue.h"
+#include "llvm/IR/BasicBlock.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Support/raw_ostream.h"
+#include "llvm/Support/FormatVariadic.h"
+#include "llvm/Support/JSON.h"
 #include <map>
 using namespace llvm;
 namespace {
@@ -14,6 +19,23 @@ class LC2KAsmPrinter : public MachineFunctionPass {
   std::map<int32_t, unsigned> Literals;
   DenseMap<const GlobalValue *, unsigned> GlobalBases;
   unsigned NextGlobal = 0;
+  unsigned CodeWord = 0;
+  void trace(json::Object Record) const {
+    errs() << "LC2K_ASM " << formatv("{0}", json::Value(std::move(Record))) << '\n';
+  }
+  void traceStack(const MachineInstr &MI, bool Load) const {
+    if (!lc2kSynthesisTrace())
+      return;
+    if (!MI.hasOneMemOperand())
+      report_fatal_error("LC2K: expected an allocator stack memory operand");
+    const auto *Stack = dyn_cast_or_null<FixedStackPseudoSourceValue>(
+        (*MI.memoperands_begin())->getPseudoValue());
+    if (!Stack || !MI.getMF()->getFrameInfo().isSpillSlotObjectIndex(Stack->getFrameIndex()))
+      report_fatal_error("LC2K: allocator traffic has no spill slot");
+    trace(json::Object{{"kind", Load ? "reload" : "spill"}, {"word", CodeWord - 1},
+           {"slot", Stack->getFrameIndex()}, {"base", reg(MI.getOperand(1))},
+           {"register", reg(MI.getOperand(0))}, {"offset", MI.getOperand(2).getImm()}});
+  }
   static unsigned reg(const MachineOperand &O) {
     if (!O.isReg() || !O.getReg().isPhysical())
       report_fatal_error("LC2K: unresolved virtual register in assembly emission");
@@ -34,6 +56,7 @@ class LC2KAsmPrinter : public MachineFunctionPass {
     if (MI.isDebugInstr()) return;
     if (MI.isPseudo()) report_fatal_error("LC2K: unresolved machine pseudo in assembly");
     const auto &A = MI.getOperand(0);
+    ++CodeWord;
     switch (MI.getOpcode()) {
     case LC2K::ADD: case LC2K::NOR:
       OS << "        " << (MI.getOpcode() == LC2K::ADD ? "add " : "nor ")
@@ -48,14 +71,19 @@ class LC2KAsmPrinter : public MachineFunctionPass {
     case LC2K::STG:
       OS << "        sw 0 " << reg(A) << ' '; global(MI.getOperand(1)); OS << '\n'; break;
     case LC2K::LD:
+      traceStack(MI, true);
       OS << "        lw " << reg(MI.getOperand(1)) << ' ' << reg(A) << ' '
          << MI.getOperand(2).getImm() << " # allocator reload\n"; break;
     case LC2K::ST:
+      traceStack(MI, false);
       OS << "        sw " << reg(MI.getOperand(1)) << ' ' << reg(A) << ' '
          << MI.getOperand(2).getImm() << " # allocator spill\n"; break;
     case LC2K::BEQ: case LC2K::BNE:
       OS << "        beq " << reg(A) << ' ' << reg(MI.getOperand(1)) << ' ';
-      if (MI.getOpcode() == LC2K::BNE) OS << "1\n        beq 0 0 ";
+      if (MI.getOpcode() == LC2K::BNE) {
+        ++CodeWord;
+        OS << "1\n        beq 0 0 ";
+      }
       OS << 'b' << MI.getOperand(2).getMBB()->getNumber() << '\n'; break;
     case LC2K::JMP:
       OS << "        beq 0 0 b" << A.getMBB()->getNumber() << '\n'; break;
@@ -77,9 +105,13 @@ public:
     return false;
   }
   bool runOnMachineFunction(MachineFunction &MF) override {
-    OS << "kentry noop\n";
-    OS << "        # frame_bytes " << MF.getFrameInfo().getStackSize() << '\n';
+    CodeWord = 1;
+    OS << "kentry noop # frame_bytes " << MF.getFrameInfo().getStackSize() << '\n';
     for (auto &B : MF) {
+      if (lc2kSynthesisTrace() && B.getBasicBlock())
+        trace(json::Object{{"kind", "block"}, {"block", B.getNumber()}, {"word", CodeWord},
+               {"ir", B.getBasicBlock()->getName()}});
+      ++CodeWord;
       OS << 'b' << B.getNumber() << " noop\n";
       for (auto &MI : B) inst(MI);
     }

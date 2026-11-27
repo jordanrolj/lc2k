@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 // Explicit, narrow frontend adapter. No instruction translation happens here.
 #include "../LC2K/LC2KValidate.h"
+#include "../LC2K/LC2KRecipes.h"
 #include "llvm/Config/llvm-config.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/Module.h"
@@ -17,6 +18,8 @@ using namespace llvm;
 static cl::opt<std::string> Input(cl::Positional, cl::desc("input LLVM IR"), cl::Required);
 static cl::opt<std::string> Output("o", cl::desc("output LC2K IR"), cl::init("-"));
 static cl::opt<bool> Adapter("from-rv32i-c", cl::desc("validate the pinned restricted C frontend route"));
+static cl::opt<bool> Synthesis("allow-synthesis", cl::desc("admit synthesis IR for opt-in codegen"));
+static cl::opt<bool> Discover("discover", cl::desc("emit original IR operation discovery as JSON"));
 int main(int Argc, char **Argv) {
   InitLLVM Init(Argc, Argv);
   cl::SetVersionPrinter([](raw_ostream &OS) {
@@ -32,7 +35,12 @@ int main(int Argc, char **Argv) {
   }
   if (verifyModule(*M, &errs()))
     return 1;
-  validateLC2KModule(*M, Adapter);
+  if (Discover && (Adapter || Synthesis)) {
+    errs() << "Use --discover without validation options\n";
+    return 1;
+  }
+  if (!Discover)
+    validateLC2KModule(*M, Adapter, Synthesis);
   if (Adapter) {
     // These attributes/module flags described the admitted source frontend.
     // The validator has checked them and every operation/type/address first.
@@ -44,7 +52,7 @@ int main(int Argc, char **Argv) {
       M->eraseNamedMetadata(Flags);
     M->setTargetTriple(LC2KTriple);
     M->setDataLayout(LC2KDataLayout);
-    validateLC2KModule(*M);
+    validateLC2KModule(*M, false, Synthesis);
   }
   std::error_code EC;
   ToolOutputFile Out(Output, EC, sys::fs::OF_Text);
@@ -52,7 +60,10 @@ int main(int Argc, char **Argv) {
     errs() << EC.message() << '\n';
     return 1;
   }
-  M->print(Out.os(), nullptr);
+  if (Discover)
+    discoverLC2KOperations(*M, Out.os());
+  else
+    M->print(Out.os(), nullptr);
   Out.keep();
   return 0;
 }

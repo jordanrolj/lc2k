@@ -256,6 +256,8 @@ class CommandLineTests(unittest.TestCase):
             output = json.loads(p.stdout)
             self.assertEqual(output["result"], 0xFFFFFFFF)
             self.assertEqual(output["memory"], {"2": 0xFFFFFFFF})
+            self.assertNotIn("visits", output)
+            self.assertNotIn("execution", output)
             source.write_text("again beq 0 0 again\n")
             p = subprocess.run(command + ["exec", str(source), "--max-steps", "3"],
                                capture_output=True, text=True)

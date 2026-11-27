@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-27",
+  "timezone": "America/Detroit",
+  "build": {
+    "command": "SDKROOT=\"$(xcrun --sdk macosx26.5 --show-sdk-path)\" bash scripts/build.sh --no-fetch --jobs 6 --build-dir build/synthesis-clean",
+    "host": "Apple Silicon, macOS SDK 26.5",
+    "llvm": "20.1.8, release with assertions",
+    "fresh_build_directory": true,
+    "source": "cached and SHA-checked pinned LLVM source",
+    "wall_seconds": 711.83,
+    "log": "build/synthesis-clean-build.log",
+    "final_target_refresh": "cmake --build build/synthesis-clean --parallel 4 --target llc lc2k-prepare",
+    "measured_llc_sha256": "25cc8bf2143dd6c6a25c171f40544c326cc238c563cf62626d6374015701530a"
+  },
+  "week1": {
+    "smoke": {
+      "groups_passed": 20,
+      "failed": 0,
+      "manifest": "build/logs/test-20261127T211800.740460Z/manifest.json"
+    },
+    "full": {
+      "groups_passed": 20,
+      "failed": 0,
+      "manifest": "build/logs/test-20261127T211638.695731Z/manifest.json"
+    }
+  },
+  "synthesis_unit_tests": {
+    "command": "LC2K_BIN_DIR=build/synthesis-clean/bin python3 -m unittest discover -s tests/synthesis -v",
+    "passed": 13,
+    "output": "build/synthesis-unit-tests.log",
+    "c_application_vectors_checked": 144,
+    "proof_replay": {
+      "recipes": 20,
+      "solver": "Z3 version 5.4.1 - 64 bit"
+    },
+    "discovery_driven_missing_rule_search": {
+      "operation": "mul:17",
+      "verified_proposals": 2
+    }
+  },
+  "benchmark_statuses": {
+    "smoke": {
+      "pass": 552
+    },
+    "full": {
+      "pass": 3312
+    }
+  },
+  "frozen_manifest_sha256": "e99520b7844d56d8e000e4e974fa8909ff7be96d6b10a3ea472225a5d1dde7f2",
+  "pre_push_recheck": {
+    "week1_full": {
+      "groups_passed": 20,
+      "groups_failed": 0,
+      "manifest": "build/logs/test-20261127T223845.889180Z/manifest.json"
+    },
+    "proof_replay_passed": 20,
+    "synthesis_tests_passed": 13,
+    "benchmark_reruns": {
+      "smoke": 552,
+      "full": 3312,
+      "identical_configuration_and_rows": true
+    },
+    "live_and_standalone_demo": {
+      "halted": true,
+      "result_u32": 2147483648,
+      "instructions": 13
+    },
+    "local_workflow_yaml_check": "pass"
+  }
+}

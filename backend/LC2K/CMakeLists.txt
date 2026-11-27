@@ -12,6 +12,8 @@ add_llvm_target(LC2KCodeGen
   LC2KISelDAGToDAG.cpp
   LC2KAsmPrinter.cpp
   LC2KValidate.cpp
+  LC2KRecipes.cpp
+  LC2KSynthesis.cpp
   LINK_COMPONENTS Analysis CodeGen CodeGenTypes Core LC2KDesc LC2KInfo MC
     SelectionDAG Support Target TargetParser TransformUtils
   ADD_TO_COMPONENT LC2K)

@@ -2,12 +2,13 @@
 from __future__ import annotations
 import json
 import hashlib
+import os
 from pathlib import Path
 import subprocess
 from . import assemble, run
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLS = ROOT / "build/llvm/bin"
+TOOLS = Path(os.environ.get("LC2K_BIN_DIR", ROOT / "build/llvm/bin")).resolve()
 TRIPLE = 'target triple = "lc2k-unknown-none"\n'
 LAYOUT = 'target datalayout = "e-p:32:32-i32:32-n32-S32"\n'
 
@@ -26,7 +27,13 @@ def compile_ir(source: Path, output: Path, *, extra=()) -> str:
     return output.read_text()
 
 
-def execute(assembly: str, args=(), *, max_steps=100000, global_words=None):
+class ExecutionFailure(AssertionError):
+    def __init__(self, result):
+        super().__init__(f"execution {result.status}: {result.error}")
+        self.result = result
+
+
+def wrap(assembly: str, args=()):
     if len(args) > 3:
         raise ValueError("leaf ABI admits at most three arguments")
     arguments = list(args) + [0] * (3 - len(args))
@@ -42,7 +49,12 @@ entry   .fill kentry
 stack   .fill 61440
 """
     wrapper += "".join(f"in{i+1} .fill {signed(v)}\n" for i, v in enumerate(arguments))
-    program = assemble(wrapper + assembly)
+    return wrapper + assembly
+
+
+def execute(assembly: str, args=(), *, max_steps=100000, global_words=None,
+            trace_pcs=False, trace_execution=False):
+    program = assemble(wrap(assembly, args))
     # Code/globals/literals fit signed16 absolute loads and cannot overlap the
     # fixed 4096-word stack [57344,61439]. All image addresses remain <32768.
     if len(program.words) > 32768:
@@ -60,9 +72,10 @@ stack   .fill 61440
         if not symbol.startswith("g") or symbol not in program.symbols or program.symbols[symbol] not in program.data_addresses:
             raise ValueError(f"not an emitted global word: {symbol}")
         memory[program.symbols[symbol]] = value
-    result = run(program.words, max_steps=max_steps, initial_memory=memory)
+    result = run(program.words, max_steps=max_steps, initial_memory=memory, trace_pcs=trace_pcs,
+                 trace_execution=trace_execution)
     if not result.halted:
-        raise AssertionError(f"execution {result.status}: {result.error}")
+        raise ExecutionFailure(result)
     if result.registers[0] != 0 or result.registers[5] != 61440 or result.registers[7] != 6:
         raise AssertionError("kernel violated reserved-register/leaf ABI contract")
     if result.pc != 7:

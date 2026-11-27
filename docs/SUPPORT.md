@@ -27,3 +27,12 @@ The project has one fixed-base leaf frame: r0/r5/r7 reserved, five allocatable
 registers, stack base 61440 and maximum 4096 stack words. Images must fit 32768
 words. Native LC2K has larger memory, but this explicit project image envelope
 keeps absolute addresses and branch fields checked and stack regions separate.
+
+## Opt-in synthesis
+
+With `-lc2k-synthesis=count-first` or `register-first`, direct IR also
+admits unflagged general `and i32` and `or i32`, `mul i32` by 15, and
+multiplication of two runtime words. Other constant multipliers require a
+verified rule. The C driver also supports the two fixed-size, fully unrolled
+`uint32_t` application fixtures through `--synthesis count-first`. See
+[SYNTHESIS.md](SYNTHESIS.md) for the tested C and IR boundaries.

@@ -8,6 +8,7 @@ inline constexpr const char *LC2KDataLayout = "e-p:32:32-i32:32-n32-S32";
 /// Reject IR outside the tested project contract before SelectionDAG lowering.
 /// Adapter=true admits only the pinned freestanding RV32I frontend envelope;
 /// it does not change the module. Retargeting is a separate, explicit action.
-void validateLC2KModule(const Module &M, bool Adapter = false);
+void validateLC2KModule(const Module &M, bool Adapter = false,
+                        bool Synthesis = false);
 }
 #endif

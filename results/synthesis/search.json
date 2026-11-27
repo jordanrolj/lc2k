@@ -1,0 +1,247 @@
+{
+  "command": [
+    "scripts/synthesis.py",
+    "--tools",
+    "build/synthesis-clean/bin",
+    "--pool",
+    "build/synthesis-proposed-proofs.json",
+    "search",
+    "--archive",
+    "results/synthesis/search.json",
+    "--all",
+    "tests/synthesis/and.ll",
+    "tests/synthesis/or.ll",
+    "tests/synthesis/mul15.ll",
+    "tests/synthesis/multiply.ll"
+  ],
+  "configuration": {
+    "candidate_budget_per_operation": 100000,
+    "proof_budget_per_operation": 8,
+    "random_filter_inputs": 24,
+    "schema": 1,
+    "search_lengths": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "seed": 583,
+    "solver_timeout_ms": 5000
+  },
+  "operations": [
+    "and",
+    "mul:15",
+    "or"
+  ],
+  "runs": [
+    {
+      "candidates_examined": 12,
+      "frontier": [],
+      "max_length": 1,
+      "operation": "and",
+      "seconds": 2.9459013603627682e-05,
+      "solver_outcomes": {},
+      "stop": "length_bound",
+      "verified": []
+    },
+    {
+      "candidates_examined": 3,
+      "frontier": [],
+      "max_length": 1,
+      "operation": "mul:15",
+      "seconds": 9.167008101940155e-06,
+      "solver_outcomes": {},
+      "stop": "length_bound",
+      "verified": []
+    },
+    {
+      "candidates_examined": 12,
+      "frontier": [],
+      "max_length": 1,
+      "operation": "or",
+      "seconds": 1.8208054825663567e-05,
+      "solver_outcomes": {},
+      "stop": "length_bound",
+      "verified": []
+    },
+    {
+      "candidates_examined": 252,
+      "frontier": [],
+      "max_length": 2,
+      "operation": "and",
+      "seconds": 0.00024570804089307785,
+      "solver_outcomes": {},
+      "stop": "length_bound",
+      "verified": []
+    },
+    {
+      "candidates_examined": 21,
+      "frontier": [],
+      "max_length": 2,
+      "operation": "mul:15",
+      "seconds": 9.833020158112049e-06,
+      "solver_outcomes": {},
+      "stop": "length_bound",
+      "verified": []
+    },
+    {
+      "candidates_examined": 252,
+      "frontier": [
+        "df9516b29faf9ac052f48ad6a756547fdbd3a45563e728bee3ca0579251cd18e",
+        "9bdbf6f8601e06a9c7f7218fa46392118942cec1224c741d0b48777812a6fba8"
+      ],
+      "max_length": 2,
+      "operation": "or",
+      "seconds": 0.022274250048212707,
+      "solver_outcomes": {
+        "unsat": 2
+      },
+      "stop": "length_bound",
+      "verified": [
+        "df9516b29faf9ac052f48ad6a756547fdbd3a45563e728bee3ca0579251cd18e",
+        "9bdbf6f8601e06a9c7f7218fa46392118942cec1224c741d0b48777812a6fba8"
+      ]
+    },
+    {
+      "candidates_examined": 4750,
+      "frontier": [
+        "12dfae8818432fb45ba11b2c36fc22bc412fc47b8c18210ac0da9c3e7dd0ecc7",
+        "4762dbcc629722df970fcd7681438191fc8a69acc57699dc2c3d1e47ee945599",
+        "700f0718a39b756fa9818efffebe16eb20271ac69aff85bfccb7214d4645b646",
+        "059c5bbdd72c44a5d8417e2060bd40a11086bdba7576b02f5e3b9d458584f2b1",
+        "2714f7125da4854b581533a3fad978bbf93b8399de81702a4b0a1cb1c92e9eb1",
+        "8fbcfc88291f245b491908d04ad5c2560dfd0a9071fc16aa8197f641ed1e3d4c",
+        "8605e4990f7e82615735065bc00ef2c4e9241cda84eb95c3989f326dad44fe55",
+        "47bbbf3288958c632eedb520b1e535eae2b50a6a720831872d276fc223e10425"
+      ],
+      "max_length": 3,
+      "operation": "and",
+      "seconds": 0.049743957933969796,
+      "solver_outcomes": {
+        "unsat": 8
+      },
+      "stop": "proof_budget",
+      "verified": [
+        "12dfae8818432fb45ba11b2c36fc22bc412fc47b8c18210ac0da9c3e7dd0ecc7",
+        "4762dbcc629722df970fcd7681438191fc8a69acc57699dc2c3d1e47ee945599",
+        "700f0718a39b756fa9818efffebe16eb20271ac69aff85bfccb7214d4645b646",
+        "059c5bbdd72c44a5d8417e2060bd40a11086bdba7576b02f5e3b9d458584f2b1",
+        "2714f7125da4854b581533a3fad978bbf93b8399de81702a4b0a1cb1c92e9eb1",
+        "8fbcfc88291f245b491908d04ad5c2560dfd0a9071fc16aa8197f641ed1e3d4c",
+        "8605e4990f7e82615735065bc00ef2c4e9241cda84eb95c3989f326dad44fe55",
+        "47bbbf3288958c632eedb520b1e535eae2b50a6a720831872d276fc223e10425"
+      ]
+    },
+    {
+      "candidates_examined": 201,
+      "frontier": [],
+      "max_length": 3,
+      "operation": "mul:15",
+      "seconds": 8.083297871053219e-05,
+      "solver_outcomes": {},
+      "stop": "length_bound",
+      "verified": []
+    },
+    {
+      "candidates_examined": 2558,
+      "frontier": [
+        "df9516b29faf9ac052f48ad6a756547fdbd3a45563e728bee3ca0579251cd18e",
+        "9bdbf6f8601e06a9c7f7218fa46392118942cec1224c741d0b48777812a6fba8"
+      ],
+      "max_length": 3,
+      "operation": "or",
+      "seconds": 0.049821624998003244,
+      "solver_outcomes": {
+        "unsat": 8
+      },
+      "stop": "proof_budget",
+      "verified": [
+        "df9516b29faf9ac052f48ad6a756547fdbd3a45563e728bee3ca0579251cd18e",
+        "9bdbf6f8601e06a9c7f7218fa46392118942cec1224c741d0b48777812a6fba8",
+        "7714aeb8462648607b7dfc3f8922c9fd9e6002a925b500eec1dd5c2bc20237b4",
+        "14dfd9dcb8fbbd5c23e78f216dd52e012d2e2c4ea7aa1733cbba3691fbbe8331",
+        "0768cb3ae4d4f895e7f204942b56a927242d2cb7ef9b0a005f4c38dc52609b60",
+        "181d55a38111e90080580dfe359e064d2a19e959da90bbdf2b97c530594cb76c",
+        "05827bd02679e79c527c7b74445029e6ae231c68cb8f23126f22a9e2edc56a9f",
+        "187c63a7f3fc8d5eafcdd64a4232682534e2ab2ac7e95ed80cc6ab2cdd3f5a82"
+      ]
+    },
+    {
+      "candidates_examined": 4750,
+      "frontier": [
+        "12dfae8818432fb45ba11b2c36fc22bc412fc47b8c18210ac0da9c3e7dd0ecc7",
+        "4762dbcc629722df970fcd7681438191fc8a69acc57699dc2c3d1e47ee945599",
+        "700f0718a39b756fa9818efffebe16eb20271ac69aff85bfccb7214d4645b646",
+        "059c5bbdd72c44a5d8417e2060bd40a11086bdba7576b02f5e3b9d458584f2b1",
+        "2714f7125da4854b581533a3fad978bbf93b8399de81702a4b0a1cb1c92e9eb1",
+        "8fbcfc88291f245b491908d04ad5c2560dfd0a9071fc16aa8197f641ed1e3d4c",
+        "8605e4990f7e82615735065bc00ef2c4e9241cda84eb95c3989f326dad44fe55",
+        "47bbbf3288958c632eedb520b1e535eae2b50a6a720831872d276fc223e10425"
+      ],
+      "max_length": 5,
+      "operation": "and",
+      "seconds": 0.04678066598717123,
+      "solver_outcomes": {
+        "unsat": 8
+      },
+      "stop": "proof_budget",
+      "verified": [
+        "12dfae8818432fb45ba11b2c36fc22bc412fc47b8c18210ac0da9c3e7dd0ecc7",
+        "4762dbcc629722df970fcd7681438191fc8a69acc57699dc2c3d1e47ee945599",
+        "700f0718a39b756fa9818efffebe16eb20271ac69aff85bfccb7214d4645b646",
+        "059c5bbdd72c44a5d8417e2060bd40a11086bdba7576b02f5e3b9d458584f2b1",
+        "2714f7125da4854b581533a3fad978bbf93b8399de81702a4b0a1cb1c92e9eb1",
+        "8fbcfc88291f245b491908d04ad5c2560dfd0a9071fc16aa8197f641ed1e3d4c",
+        "8605e4990f7e82615735065bc00ef2c4e9241cda84eb95c3989f326dad44fe55",
+        "47bbbf3288958c632eedb520b1e535eae2b50a6a720831872d276fc223e10425"
+      ]
+    },
+    {
+      "candidates_examined": 59601,
+      "frontier": [
+        "4ea83c31e62d030794b51361a635594c378817e205bec300d85dec03a3a39460",
+        "d398bf76de39b8546e4bf8bcd144c579a60ba8d0bbfe0ec2ba4f82c8be411532",
+        "0c3c51747feef3bf62734e395d415491029bd30dc51bb56f4af541461b619fc5",
+        "db3d66d74f5fe09aac91eccf442bde01169fa5408372348576a058117e0e61ea"
+      ],
+      "max_length": 5,
+      "operation": "mul:15",
+      "seconds": 0.044522790936753154,
+      "solver_outcomes": {
+        "unsat": 4
+      },
+      "stop": "length_bound",
+      "verified": [
+        "4ea83c31e62d030794b51361a635594c378817e205bec300d85dec03a3a39460",
+        "d398bf76de39b8546e4bf8bcd144c579a60ba8d0bbfe0ec2ba4f82c8be411532",
+        "0c3c51747feef3bf62734e395d415491029bd30dc51bb56f4af541461b619fc5",
+        "db3d66d74f5fe09aac91eccf442bde01169fa5408372348576a058117e0e61ea"
+      ]
+    },
+    {
+      "candidates_examined": 2558,
+      "frontier": [
+        "df9516b29faf9ac052f48ad6a756547fdbd3a45563e728bee3ca0579251cd18e",
+        "9bdbf6f8601e06a9c7f7218fa46392118942cec1224c741d0b48777812a6fba8"
+      ],
+      "max_length": 5,
+      "operation": "or",
+      "seconds": 0.04578662500716746,
+      "solver_outcomes": {
+        "unsat": 8
+      },
+      "stop": "proof_budget",
+      "verified": [
+        "df9516b29faf9ac052f48ad6a756547fdbd3a45563e728bee3ca0579251cd18e",
+        "9bdbf6f8601e06a9c7f7218fa46392118942cec1224c741d0b48777812a6fba8",
+        "7714aeb8462648607b7dfc3f8922c9fd9e6002a925b500eec1dd5c2bc20237b4",
+        "14dfd9dcb8fbbd5c23e78f216dd52e012d2e2c4ea7aa1733cbba3691fbbe8331",
+        "0768cb3ae4d4f895e7f204942b56a927242d2cb7ef9b0a005f4c38dc52609b60",
+        "181d55a38111e90080580dfe359e064d2a19e959da90bbdf2b97c530594cb76c",
+        "05827bd02679e79c527c7b74445029e6ae231c68cb8f23126f22a9e2edc56a9f",
+        "187c63a7f3fc8d5eafcdd64a4232682534e2ab2ac7e95ed80cc6ab2cdd3f5a82"
+      ]
+    }
+  ],
+  "solver": "Z3 version 5.4.1 - 64 bit"
+}

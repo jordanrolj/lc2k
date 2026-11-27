@@ -31,7 +31,10 @@ namespace {
 struct LC2KValidatePass : ModulePass {
   static char ID;
   LC2KValidatePass() : ModulePass(ID) {}
-  bool runOnModule(Module &M) override { validateLC2KModule(M); return false; }
+  bool runOnModule(Module &M) override {
+    validateLC2KModule(M, false, lc2kSynthesisEnabled());
+    return lowerLC2KSynthesis(M);
+  }
   StringRef getPassName() const override { return "LC2K supported subset validation"; }
 };
 char LC2KValidatePass::ID;
@@ -44,6 +47,8 @@ public:
   }
   bool addInstSelector() override {
     addPass(createLC2KISel(getTM<LC2KTargetMachine>(), getOptLevel()));
+    if (lc2kSynthesisEnabled())
+      addPass(createLC2KExpandRecipes());
     return false;
   }
 };

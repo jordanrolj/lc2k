@@ -8,6 +8,7 @@ R0 is fixed zero, as specified by the Fall 2026 course specification. There is
 no assumption that code/data/stack are protected by the architectural machine.
 """
 
+from collections import Counter
 from dataclasses import dataclass
 from collections.abc import Mapping, Sequence
 
@@ -27,6 +28,8 @@ class Result:
     halted: bool
     status: str
     error: str | None = None
+    visits: Counter[int] | None = None
+    execution: list[tuple[int, int, bool]] | None = None
 
 
 def _signed32(value: int) -> int:
@@ -41,13 +44,15 @@ def _word(value: int) -> int:
 
 def run(words: Sequence[int], *, max_steps: int = 100000,
         initial_registers: Sequence[int] | Mapping[int, int] | None = None,
-        initial_memory: Mapping[int, int] | None = None) -> Result:
+        initial_memory: Mapping[int, int] | None = None,
+        trace_pcs: bool = False, trace_execution: bool = False) -> Result:
     """Run an image from PC=0, returning status ``halted``, ``timeout``, or ``error``.
 
     The default state is eight zero registers and 65536 zero words. Optional
     initial memory patches apply after loading the image; callers must use only
     defined addresses. The result includes the full final memory for exact
-    observation. No output/result oracle is implemented in this interpreter.
+    observation. Optional traces record PC counts or ordered executed words
+    and actual control transfers. No output oracle is implemented here.
     """
     if not isinstance(max_steps, int) or max_steps < 0:
         raise SimulationError("max_steps must be a nonnegative integer")
@@ -74,10 +79,12 @@ def run(words: Sequence[int], *, max_steps: int = 100000,
             raise SimulationError("initial memory address outside [0,65535]")
         memory[address] = _word(value)
     pc = steps = loads = stores = 0
+    visits = Counter() if trace_pcs else None
+    execution = [] if trace_execution else None
 
     def result(status: str, error: str | None = None) -> Result:
         return Result(registers, memory, pc, steps, loads, stores,
-                      status == "halted", status, error)
+                      status == "halted", status, error, visits, execution)
 
     while steps < max_steps:
         if not 0 <= pc < 65536:
@@ -94,6 +101,7 @@ def run(words: Sequence[int], *, max_steps: int = 100000,
         if offset >= 0x8000:
             offset -= 0x10000
         next_pc = pc + 1
+        branch_taken = False
         if opcode == 0:
             destination = instruction & 7
             if destination:
@@ -116,11 +124,17 @@ def run(words: Sequence[int], *, max_steps: int = 100000,
         elif opcode == 4:
             if registers[a] == registers[b]:
                 next_pc += offset
+                branch_taken = True
         elif opcode == 5:
             if b:
                 registers[b] = next_pc
             # This ordering is observable when a==b. R0 writes are ignored.
             next_pc = _signed32(registers[a])
+            branch_taken = True
+        if visits is not None:
+            visits[pc] += 1
+        if execution is not None:
+            execution.append((pc, instruction, branch_taken))
         pc = next_pc
         steps += 1
         if opcode == 6:

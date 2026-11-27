@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 // Original project validator; APIs checked against llvmorg-20.1.8.
 #include "LC2KValidate.h"
+#include "LC2KRecipes.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/ConstantRange.h"
@@ -184,7 +185,7 @@ void attributes(const Function &F, bool Adapter) {
   }
 }
 
-void instruction(const Instruction &I) {
+void instruction(const Instruction &I, bool Synthesis) {
   SmallVector<std::pair<unsigned, MDNode *>, 4> MDs;
   I.getAllMetadata(MDs);
   for (const auto &MD : MDs)
@@ -207,6 +208,11 @@ void instruction(const Instruction &I) {
     // Their signed range and object bounds are checked structurally below.
     if (!isa<GetElementPtrInst>(I) || !isa<ConstantInt>(U.get()))
       value(U.get());
+  if (Synthesis) {
+    Operation Op = classifyLC2KOperation(I);
+    if (Op.Kind == Operation::Eligible || Op.Kind == Operation::Runtime)
+      return;
+  }
   switch (I.getOpcode()) {
   case Instruction::Add:
     if (!I.getType()->isIntegerTy(32))
@@ -323,7 +329,7 @@ void metadata(const Module &M, bool Adapter) {
 }
 } // namespace
 
-void llvm::validateLC2KModule(const Module &M, bool Adapter) {
+void llvm::validateLC2KModule(const Module &M, bool Adapter, bool Synthesis) {
   if (M.getTargetTriple() != (Adapter ? "riscv32-unknown-unknown-elf" : LC2KTriple))
     reject("target triple does not match the explicitly selected input route");
   if (M.getDataLayoutStr() !=
@@ -358,6 +364,6 @@ void llvm::validateLC2KModule(const Module &M, bool Adapter) {
     attributes(F, Adapter);
     for (const BasicBlock &B : F)
       for (const Instruction &I : B)
-        instruction(I);
+        instruction(I, Synthesis);
   }
 }

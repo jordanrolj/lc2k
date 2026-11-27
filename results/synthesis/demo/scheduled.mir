@@ -1,0 +1,89 @@
+--- |
+  ; ModuleID = 'tests/synthesis/and.ll'
+  source_filename = "tests/synthesis/and.ll"
+  target datalayout = "e-p:32:32-i32:32-n32-S32"
+  target triple = "lc2k-unknown-none"
+
+  define i32 @kernel(i32 %x, i32 %y) {
+  entry:
+    %0 = call i32 asm "lc2k.recipe.059c5bbdd72c44a5d8417e2060bd40a11086bdba7576b02f5e3b9d458584f2b1", "=r,r,r"(i32 %x, i32 %y)
+    ret i32 %0
+  }
+
+...
+---
+name:            kernel
+alignment:       1
+exposesReturnsTwice: false
+legalized:       false
+regBankSelected: false
+selected:        false
+failedISel:      false
+tracksRegLiveness: true
+hasWinCFI:       false
+noPhis:          true
+isSSA:           false
+noVRegs:         false
+hasFakeUses:     false
+callsEHReturn:   false
+callsUnwindInit: false
+hasEHCatchret:   false
+hasEHScopes:     false
+hasEHFunclets:   false
+isOutlined:      false
+debugInstrRef:   false
+failsVerification: false
+tracksDebugUserValues: false
+registers:
+  - { id: 0, class: gpr, preferred-register: '', flags: [  ] }
+  - { id: 1, class: gpr, preferred-register: '', flags: [  ] }
+  - { id: 2, class: gpr, preferred-register: '', flags: [  ] }
+  - { id: 3, class: gpr, preferred-register: '', flags: [  ] }
+  - { id: 4, class: gpr, preferred-register: '', flags: [  ] }
+  - { id: 5, class: gpr, preferred-register: '', flags: [  ] }
+  - { id: 6, class: gpr, preferred-register: '', flags: [  ] }
+liveins:
+  - { reg: '$r1', virtual-reg: '%0' }
+  - { reg: '$r2', virtual-reg: '%1' }
+frameInfo:
+  isFrameAddressTaken: false
+  isReturnAddressTaken: false
+  hasStackMap:     false
+  hasPatchPoint:   false
+  stackSize:       0
+  offsetAdjustment: 0
+  maxAlignment:    1
+  adjustsStack:    false
+  hasCalls:        false
+  stackProtector:  ''
+  functionContext: ''
+  maxCallFrameSize: 4294967295
+  cvBytesOfCalleeSavedRegisters: 0
+  hasOpaqueSPAdjustment: false
+  hasVAStart:      false
+  hasMustTailInVarArgFunc: false
+  hasTailCall:     false
+  isCalleeSavedInfoValid: false
+  localFrameSize:  0
+  savePoint:       ''
+  restorePoint:    ''
+fixedStack:      []
+stack:           []
+entry_values:    []
+callSites:       []
+debugValueSubstitutions: []
+constants:       []
+machineFunctionInfo: {}
+body:             |
+  bb.0.entry:
+    liveins: $r1, $r2
+
+    %1:gpr = COPY $r2
+    %0:gpr = COPY $r1
+    %5:gpr = NOR %1, %1
+    %6:gpr = NOR %0, %0
+    %2:gpr = NOR %5, %6
+    $r1 = COPY %2
+    RET implicit-def dead $r4, implicit $r1, implicit $r7
+
+...

@@ -45,7 +45,8 @@ def main(argv: list[str] | None = None) -> int:
         outcome = run(words, max_steps=args.max_steps)
         if any(not 0 <= address < 65536 for address in args.observe):
             raise SimulationError("observed address outside [0,65535]")
-        output = {key: value for key, value in vars(outcome).items() if key != "memory"}
+        output = {key: value for key, value in vars(outcome).items()
+                  if key not in ("memory", "visits", "execution")}
         output["memory"] = {str(address): outcome.memory[address] for address in args.observe}
         output["result"] = outcome.registers[1]
         print(json.dumps(output, sort_keys=True))

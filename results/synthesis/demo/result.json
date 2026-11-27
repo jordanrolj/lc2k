@@ -1,0 +1,18 @@
+{
+  "case": 4,
+  "configuration": 0,
+  "diagnostic": null,
+  "executed_instructions": 13,
+  "executed_reloads": 0,
+  "executed_spills": 0,
+  "expected_result": 2147483648,
+  "kind": "edge",
+  "loads": 5,
+  "loop_visits": [],
+  "memory": [],
+  "memory_traffic": 5,
+  "result": 2147483648,
+  "status": "pass",
+  "stores": 0,
+  "workload": "and"
+}

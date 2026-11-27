@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "seed": 583,
+  "edge_inputs": 8,
+  "random_inputs": {"smoke": 4, "full": 64},
+  "delta": 2,
+  "max_steps": 100000,
+  "compiler_timeout_seconds": 30,
+  "compiler_flags": ["-march=lc2k", "-O2", "-verify-machineinstrs", "-lc2k-synthesis-trace"],
+  "allocator": "greedy",
+  "workloads": ["and", "or", "mul15", "multiply", "and-pressure", "multiply-pressure", "masked-update", "dot", "dot-sparse", "rolling-hash"],
+  "applications": ["masked-update", "dot", "dot-sparse", "rolling-hash"],
+  "candidate_sweep": {"operation": "and", "workloads": ["and", "and-pressure"]},
+  "variant": {"baseline": "dot", "variant": "dot-sparse", "policy": "count-first", "benchmark_only": true}
+}

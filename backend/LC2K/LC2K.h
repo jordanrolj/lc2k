@@ -21,6 +21,10 @@ namespace llvm {
 Target &getTheLC2KTarget();
 class LC2KTargetMachine;
 FunctionPass *createLC2KISel(LC2KTargetMachine &TM, CodeGenOptLevel OL);
+FunctionPass *createLC2KExpandRecipes();
+bool lc2kSynthesisEnabled();
+bool lc2kSynthesisTrace();
+bool lowerLC2KSynthesis(Module &M);
 FunctionPass *createLC2KAsmPrinter(raw_ostream &OS);
 namespace LC2KISD { enum { RET = ISD::BUILTIN_OP_END, BR_CC, ADDR }; }
 class LC2KRegisterInfo : public LC2KGenRegisterInfo {
@@ -68,6 +72,8 @@ public:
   SDValue LowerReturn(SDValue, CallingConv::ID, bool,
       const SmallVectorImpl<ISD::OutputArg> &, const SmallVectorImpl<SDValue> &,
       const SDLoc &, SelectionDAG &) const override;
+  std::pair<unsigned, const TargetRegisterClass *>
+  getRegForInlineAsmConstraint(const TargetRegisterInfo *, StringRef, MVT) const override;
   SDValue LowerOperation(SDValue, SelectionDAG &) const override;
   const char *getTargetNodeName(unsigned) const override;
 };

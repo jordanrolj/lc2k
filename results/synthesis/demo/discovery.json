@@ -1,0 +1,30 @@
+{
+  "tests/synthesis/and.ll": [
+    {
+      "block": "entry",
+      "classification": "synthesis-eligible",
+      "constants": [],
+      "flags": [],
+      "function": "kernel",
+      "opcode": "and",
+      "operation": "and",
+      "recipe_key": "and",
+      "search_request": false,
+      "site": "b0i0",
+      "type": "i32"
+    },
+    {
+      "block": "entry",
+      "classification": "native",
+      "constants": [],
+      "flags": [],
+      "function": "kernel",
+      "opcode": "ret",
+      "operation": "ret",
+      "recipe_key": "",
+      "search_request": false,
+      "site": "b0i1",
+      "type": "void"
+    }
+  ]
+}
