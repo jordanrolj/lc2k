@@ -1,0 +1,408 @@
+{
+  "review_date": "2026-11-22",
+  "repository_commit": "7ff7e4c818da29ec9a85d3753ba7dcb19c40e88a",
+  "compiler_sources_match_commit": true,
+  "host": {
+    "architecture": "arm64",
+    "platform": "macOS",
+    "compiler": "AppleClang 21.0.0",
+    "sdk": "macOS 26.5"
+  },
+  "llvm": {
+    "version": "20.1.8",
+    "commit": "87f0227cb60147a26a1eeb4fb06e3b505e9c7261",
+    "archive_sha256": "ccd2521c73309446f3811ec78e5702e92c5fdf259ec4a82b067f7121da29db05",
+    "llc_patched_sha256": "f24de97b23ef5292cfe4f743ac56017653575397582295c26b7b1a5b77c31c3b",
+    "configuration": "Release",
+    "assertions": true,
+    "registered_target": "lc2k"
+  },
+  "build": {
+    "source_fetch_manifest": "build/logs/build-20261122T181007.423697Z/commands.jsonl",
+    "retry_command": "SDKROOT=<path-to-MacOSX26.5.sdk> bash scripts/build.sh --no-fetch --jobs 8",
+    "fresh_build_directory": true,
+    "manifest": "build/logs/build-20261122T181507.600348Z/commands.jsonl",
+    "exit_code": 0,
+    "default_sdk_failure": {
+      "sdk": "macOS 27.2",
+      "source": "llvm/lib/CodeGen/RDFGraph.cpp",
+      "diagnostic": "libc++ std::less comparator conversion",
+      "log": "build/logs/build-20261122T181128.943203Z/05-cmake.log",
+      "exit_code": 1
+    }
+  },
+  "checks": {
+    "doctor": {
+      "report": "build/logs/doctor-20261122T182351.986151Z.json",
+      "exit_code": 0,
+      "pinned_tools": [
+        "llc",
+        "opt",
+        "clang",
+        "llvm-config",
+        "lc2k-prepare"
+      ]
+    },
+    "backend": {
+      "manifest": "build/logs/test-20261122T181927.880772Z/manifest.json",
+      "manifest_sha256": "7488b414fa269d47c2e0311b1c42f4eab5adb47b18d314d0214962f302832274",
+      "exit_code": 0,
+      "passed_groups": 14,
+      "failed_groups": 0,
+      "unrun": [
+        {
+          "name": "C path",
+          "reason": "focused backend-only suite"
+        }
+      ],
+      "details": [
+        {
+          "name": "ISA",
+          "detail": "19 tests"
+        },
+        {
+          "name": "wrapper",
+          "detail": "7 tests"
+        },
+        {
+          "name": "identity",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "add",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "nor",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "branch",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "branch-ne",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "memory",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "constants",
+          "detail": "7 bit-pattern edges"
+        },
+        {
+          "name": "output checker negative",
+          "detail": "wrong expected result rejected"
+        },
+        {
+          "name": "backend rejection",
+          "detail": "foreign triple/layout, multiply, bytes, and object output rejected"
+        },
+        {
+          "name": "register pressure",
+          "detail": "45 static spill stores, 45 reloads; 171 runtime vectors; wrong-spill negative detected; MIR saved"
+        },
+        {
+          "name": "loop",
+          "detail": "35 bounded runs, including zero/one/several iterations"
+        },
+        {
+          "name": "backend timeout negative",
+          "detail": "backend loop instruction-limit failure detected"
+        }
+      ]
+    },
+    "smoke": {
+      "manifest": "build/logs/test-20261122T182357.349768Z/manifest.json",
+      "manifest_sha256": "7ce1648d63f7c93b02ec02f12ce89c72be33f474f1155cbfae8bbf72d4887631",
+      "exit_code": 0,
+      "passed_groups": 20,
+      "failed_groups": 0,
+      "unrun": [],
+      "details": [
+        {
+          "name": "ISA",
+          "detail": "19 tests"
+        },
+        {
+          "name": "wrapper",
+          "detail": "7 tests"
+        },
+        {
+          "name": "identity",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "add",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "nor",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "branch",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "branch-ne",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "memory",
+          "detail": "149 runtime vectors"
+        },
+        {
+          "name": "constants",
+          "detail": "7 bit-pattern edges"
+        },
+        {
+          "name": "output checker negative",
+          "detail": "wrong expected result rejected"
+        },
+        {
+          "name": "backend rejection",
+          "detail": "foreign triple/layout, multiply, bytes, and object output rejected"
+        },
+        {
+          "name": "register pressure",
+          "detail": "45 static spill stores, 45 reloads; 171 runtime vectors; wrong-spill negative detected; MIR saved"
+        },
+        {
+          "name": "loop",
+          "detail": "35 bounded runs, including zero/one/several iterations"
+        },
+        {
+          "name": "backend timeout negative",
+          "detail": "backend loop instruction-limit failure detected"
+        },
+        {
+          "name": "frontend validator",
+          "detail": "25 validator tests"
+        },
+        {
+          "name": "C identity",
+          "detail": "149 C runtime vectors"
+        },
+        {
+          "name": "C add",
+          "detail": "149 C runtime vectors"
+        },
+        {
+          "name": "C not",
+          "detail": "149 C runtime vectors"
+        },
+        {
+          "name": "C nor",
+          "detail": "149 C runtime vectors"
+        },
+        {
+          "name": "C globals",
+          "detail": "149 C runtime vectors"
+        }
+      ]
+    },
+    "full": {
+      "manifest": "build/logs/test-20261122T182357.352839Z/manifest.json",
+      "manifest_sha256": "151666915334f9474802f1eea6f9404e46a2ee5a36c3d810960909842ba022a3",
+      "exit_code": 0,
+      "passed_groups": 20,
+      "failed_groups": 0,
+      "unrun": [],
+      "details": [
+        {
+          "name": "ISA",
+          "detail": "19 tests"
+        },
+        {
+          "name": "wrapper",
+          "detail": "7 tests"
+        },
+        {
+          "name": "identity",
+          "detail": "1049 runtime vectors"
+        },
+        {
+          "name": "add",
+          "detail": "1049 runtime vectors"
+        },
+        {
+          "name": "nor",
+          "detail": "1049 runtime vectors"
+        },
+        {
+          "name": "branch",
+          "detail": "1049 runtime vectors"
+        },
+        {
+          "name": "branch-ne",
+          "detail": "1049 runtime vectors"
+        },
+        {
+          "name": "memory",
+          "detail": "1049 runtime vectors"
+        },
+        {
+          "name": "constants",
+          "detail": "7 bit-pattern edges"
+        },
+        {
+          "name": "output checker negative",
+          "detail": "wrong expected result rejected"
+        },
+        {
+          "name": "backend rejection",
+          "detail": "foreign triple/layout, multiply, bytes, and object output rejected"
+        },
+        {
+          "name": "register pressure",
+          "detail": "45 static spill stores, 45 reloads; 1071 runtime vectors; wrong-spill negative detected; MIR saved"
+        },
+        {
+          "name": "loop",
+          "detail": "35 bounded runs, including zero/one/several iterations"
+        },
+        {
+          "name": "backend timeout negative",
+          "detail": "backend loop instruction-limit failure detected"
+        },
+        {
+          "name": "frontend validator",
+          "detail": "25 validator tests"
+        },
+        {
+          "name": "C identity",
+          "detail": "1049 C runtime vectors"
+        },
+        {
+          "name": "C add",
+          "detail": "1049 C runtime vectors"
+        },
+        {
+          "name": "C not",
+          "detail": "1049 C runtime vectors"
+        },
+        {
+          "name": "C nor",
+          "detail": "1049 C runtime vectors"
+        },
+        {
+          "name": "C globals",
+          "detail": "1049 C runtime vectors"
+        }
+      ]
+    },
+    "abi_samples": {
+      "report": "build/logs/foundation-20261122/abi-review.json",
+      "results": {
+        "add": {
+          "args": [
+            5,
+            7
+          ],
+          "expected_u32": 12,
+          "result_u32": 12,
+          "return_pc": 7,
+          "steps": 11,
+          "loads": 5,
+          "stores": 0,
+          "global_words_checked": 0
+        },
+        "loop": {
+          "args": [
+            31,
+            2147483649
+          ],
+          "expected_u32": 2147483679,
+          "result_u32": 2147483679,
+          "return_pc": 7,
+          "steps": 199,
+          "loads": 36,
+          "stores": 0,
+          "global_words_checked": 0
+        },
+        "memory": {
+          "args": [
+            4294967295
+          ],
+          "expected_u32": 211,
+          "result_u32": 211,
+          "return_pc": 7,
+          "steps": 20,
+          "loads": 9,
+          "stores": 1,
+          "global_words_checked": 5
+        },
+        "pressure": {
+          "args": [
+            1901402027
+          ],
+          "expected_u32": 1901402609,
+          "result_u32": 1901402609,
+          "return_pc": 7,
+          "steps": 291,
+          "loads": 114,
+          "stores": 45,
+          "global_words_checked": 64,
+          "frame_bytes": 56,
+          "image_words": 360,
+          "spill_stores": 45,
+          "reload_loads": 45,
+          "stack_word_offsets": [
+            -14,
+            -13,
+            -12,
+            -11,
+            -10,
+            -9,
+            -8,
+            -7,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2,
+            -1
+          ]
+        },
+        "image_boundary": {
+          "accepted_words": 32768,
+          "rejected_words": 32769
+        }
+      }
+    },
+    "c_add_overflow": {
+      "pipeline_report": "build/logs/foundation-20261122/c-add.pipeline.json",
+      "arguments": [
+        4294967295,
+        1
+      ],
+      "result": {
+        "status": "halted",
+        "result_u32": 0,
+        "registers": [
+          0,
+          0,
+          1,
+          0,
+          16,
+          61440,
+          0,
+          6
+        ],
+        "dynamic_instructions": 11,
+        "loads": 5,
+        "stores": 0,
+        "static_instructions": 11,
+        "data_words": 5
+      }
+    }
+  },
+  "pending": {
+    "team_abi_signoff": true,
+    "teammate_reproduction": true,
+    "hosted_ci": "unverified; remote Actions endpoints were unavailable to this review"
+  }
+}

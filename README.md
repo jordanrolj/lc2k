@@ -45,6 +45,22 @@ flag. See the [synthesis guide](docs/SYNTHESIS.md) for reproduction, the IR-to-
 simulator demo, and the integration notes, and see the
 [benchmarks](results/synthesis/REPORT.md) for measured results.
 
+## Final deliverables
+
+- [Final project report (PDF)](deliverables/report/lc2k-final-report.pdf) and
+  [LaTeX source](deliverables/report/lc2k-final-report.tex).
+- [Presentation slides (PDF)](deliverables/lc2k%20final%20presentation.pdf) and
+  [PowerPoint with speaker notes and embedded demo](deliverables/lc2k%20final%20presentation.pptx).
+- [Standalone compiler and simulator demo](deliverables/lc2k%20compiler%20demo.mp4).
+
+The report evaluates the compiler at commit [`64cdb0a`](https://github.com/jordanrolj/lc2k/tree/64cdb0a).
+To rebuild the report, run the following command from the repository root with
+a TeX distribution that includes `acmart`, BibTeX, and `latexmk`.
+
+```sh
+latexmk -cd -pdf -outdir=../../build/report deliverables/report/lc2k-final-report.tex
+```
+
 ## Build
 
 Dependencies: Python 3.10+, CMake 3.20+, Ninja, Git, curl, tar, and a C++17-capable

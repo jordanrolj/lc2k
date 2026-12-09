@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-23",
+  "engine_url": "https://eecs370.github.io/simulators/lc2k_v2/lc2k-simulator.js",
+  "engine_sha256": "1e3e92a3aed0ca4dc905be4de5479da12fefef70b008edee92c8dfb2b86bd4b5",
+  "mode": "behavioral step()",
+  "assembly_adjustment": "Removed one indented frame_bytes comment from each standalone fixture. The local assembler emitted identical words before and after this change.",
+  "cases": [
+    {
+      "name": "add",
+      "raw_assembly": "Unknown opcode: #",
+      "result_u32": 12,
+      "halted": true,
+      "instructions": 11,
+      "course_halt_pc": 6,
+      "local_pc_after_halt": 7,
+      "machine_words_match": true,
+      "registers_match": true,
+      "full_memory_matches": true,
+      "raw_assembly_sha256": "59ae35bc22b2259b3b7e921035460e15f80725a68d4b2fdb8fddd64de6eb8021",
+      "course_assembly_sha256": "13dc15e378f0cf7337702b5e852f89aa532c811febc7948cd530cf6fe626ea89"
+    },
+    {
+      "name": "add-overflow",
+      "raw_assembly": "Unknown opcode: #",
+      "result_u32": 0,
+      "halted": true,
+      "instructions": 11,
+      "course_halt_pc": 6,
+      "local_pc_after_halt": 7,
+      "machine_words_match": true,
+      "registers_match": true,
+      "full_memory_matches": true,
+      "raw_assembly_sha256": "9f0b19e6cfb1a1067bf9a4efe9bae30b73b66884a1f4b385cee03e3f2222a7a5",
+      "course_assembly_sha256": "ac4319eb155df5d02cb2ca495bbcc226363019e1be9b7149a6ed161741c7d0f4"
+    },
+    {
+      "name": "loop",
+      "raw_assembly": "Unknown opcode: #",
+      "result_u32": 35,
+      "halted": true,
+      "instructions": 55,
+      "course_halt_pc": 6,
+      "local_pc_after_halt": 7,
+      "machine_words_match": true,
+      "registers_match": true,
+      "full_memory_matches": true,
+      "raw_assembly_sha256": "51bce89917a67d463887fa9a26ae4ef08c38ae1812a239f471e43d08507cdc14",
+      "course_assembly_sha256": "2a32c21a34686f332ef4ece9ebd9261c1795d2ddf82c1979759de419be272ed8"
+    },
+    {
+      "name": "memory",
+      "raw_assembly": "Unknown opcode: #",
+      "result_u32": 217,
+      "halted": true,
+      "instructions": 20,
+      "course_halt_pc": 6,
+      "local_pc_after_halt": 7,
+      "machine_words_match": true,
+      "registers_match": true,
+      "full_memory_matches": true,
+      "raw_assembly_sha256": "f0cb6ee7547d2ad879b4b1f12896dd01705dfe2e09bd21da4f350be2347c3b10",
+      "course_assembly_sha256": "9e64bebf70f0412861ad322364b8c1b00bc9b86b4dc5438ef194d21ec4b558ab"
+    },
+    {
+      "name": "pressure",
+      "raw_assembly": "Unknown opcode: #",
+      "result_u32": 1901402609,
+      "halted": true,
+      "instructions": 291,
+      "course_halt_pc": 6,
+      "local_pc_after_halt": 7,
+      "machine_words_match": true,
+      "registers_match": true,
+      "full_memory_matches": true,
+      "raw_assembly_sha256": "0f04ee6a465f89bc05b918cc3327c4fc6298345c92446d2132a7a58f8506ed7b",
+      "course_assembly_sha256": "ce0df4b813135fd26b47b9ea2d983e25be63553fdbbec4ba9b38447234d7fc8c"
+    }
+  ],
+  "repository_commit": "7ff7e4c818da29ec9a85d3753ba7dcb19c40e88a"
+}

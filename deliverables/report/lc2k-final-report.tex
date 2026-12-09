@@ -1,0 +1,237 @@
+\documentclass[sigconf,nonacm,balance=false]{acmart}
+\usepackage{needspace}
+\settopmatter{printacmref=false,printfolios=true}
+
+\begin{document}
+\title{Verified Instruction Synthesis for LC2K}
+\subtitle{CSE 583 Final Project Report, Group 5}
+\author{Jordan Jones}
+\author{Angela Li}
+\author{Andrew Koss}
+\author{Donghua Zhang}
+\author{Marie Yu}
+\affiliation{%
+  \institution{University of Michigan}
+  \city{Ann Arbor}
+  \state{Michigan}
+  \country{USA}
+}
+\renewcommand{\shortauthors}{Jones et al.}
+
+\begin{abstract}
+An instruction sequence that saves an arithmetic operation can lose that advantage when register allocation adds a spill store and a reload. We extended LLVM 20.1.8 for LC2K, an eight-register teaching architecture, to test this tradeoff. Bounded search produced 20 recipes for 32-bit AND, OR, and multiplication by 15. We replayed their bit-vector equivalence checks in Z3 and integrated the recipes into LLVM before scheduling and register allocation. We also implemented a 32-round lowering for multiplication by a runtime value. All 3,312 full benchmark observations passed their output and memory checks. Ranking a shared recipe pool by estimated register demand selected the same recipes as ranking by instruction count at both tested length allowances. A pressure fixture still showed seven static spill stores and seven reloads around the same AND recipe. In a separate application comparison, skipping zero products reduced mean executed instructions from 1,413.08 to 877.33, a 37.9\% reduction on the tested dot-product inputs.
+\end{abstract}
+
+\keywords{instruction selection, program synthesis, register allocation, LLVM, LC2K}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+LC2K lacks native instructions for several operations common in compiler intermediate representations. A backend can express these operations using short sequences of the instructions the target provides. Choosing among equivalent sequences requires more than counting the instructions in each sequence. A temporary that remains live can compete with values already in registers. If the allocator spills a value, the resulting store and reload can consume more instructions than a shorter sequence saves.
+
+Our project proposal used multiplication by 15 to motivate this problem and proposed comparing instruction count with a register-aware ranking~\cite{proposal}. We ask two questions. Can an offline search supply verified instruction sequences to a working LLVM backend? Does an inexpensive recipe-level estimate of register demand change the choice enough to reduce executed instructions or allocator spill traffic? The first question concerns whether synthesis can feed the compiler. The second concerns the cost of a choice after the rest of the function has been allocated and executed.
+
+We implement a restricted LLVM target and execution harness, a proof-checked search for missing operations, and a benchmark that holds the recipe pool, allocator, and inputs fixed across rankings. A paired sweep forces each available AND recipe in two contexts. The whole-program comparison covers ten workloads. A separate pair of dot-product kernels tests the effect of avoiding work at the application level while keeping the selection policy fixed. The backend and the archived measurements are available at the evaluated revision~\cite{artifact,results}.
+
+\section{Background}\label{sec:background}
+\subsection{LC2K and register allocation}
+LC2K (Little Computer 2000) defines eight 32-bit registers and word-addressed memory. Its arithmetic and logic instructions are ADD and NOR. The remaining instructions load, store, branch on equality, jump and link, halt, or perform no operation~\cite{lc2kisa}. ADD wraps modulo $2^{32}$, and NOR computes the bitwise complement of OR. Because NOR is functionally complete, one can form AND by first inverting each operand and then taking the NOR of the two inversions. OR takes two NOR instructions, one to compute NOR and a second to invert it.
+
+Our leaf calling convention reserves \texttt{r0} for zero, \texttt{r5} as a frame base, and \texttt{r7} for the return address. The five allocatable registers are \texttt{r1}--\texttt{r4} and \texttt{r6}. Arguments enter in \texttt{r1}--\texttt{r3}, and the result is returned in \texttt{r1}. The assembler and simulator see physical registers after LLVM has assigned them. Register demand inside a recipe and liveness in scheduled machine IR describe different quantities. A recipe can fit in five registers by itself while the surrounding function still spills.
+
+Multiplication by 15 provides a concrete example. Let $c_i$ denote the coefficient of the $i$th value produced by ADD. Starting with the coefficient 1 for $x$, the proposal's fixed example computes
+\[
+  2,\ 3,\ 6,\ 7,\ 14,\ 15.
+\]
+The verified five-add recipe instead computes
+\[
+  2,\ 3,\ 6,\ 12,\ 15.
+\]
+The final addition in the five-add chain uses $12x$ and $3x$, so $3x$ has to remain available across the intervening doublings. These counts describe only the recipe body. Measuring allocator effects requires compiling a complete function that uses it.
+
+\subsection{Related work}
+Drescher and Engelke synthesize LLVM instruction-selection rules from formal descriptions of an ISA and an intermediate representation~\cite{drescher2026}. Their work checks the synthesized rules against the target semantics and demonstrates automatic rule generation on larger backends. We study a small instruction set where we can enumerate short alternatives and trace how individual choices affect register allocation and simulated execution. LLVM's existing SelectionDAG and machine-code pipeline supply instruction selection, virtual registers, and register allocation~\cite{llvmbackend}. Our target contributes a restricted ABI, lowering rules, and an expansion step for synthesized recipes.
+
+\section{Methodology}\label{sec:methods}
+\subsection{Controlled comparisons}
+We froze the program sources, input and memory words, reference implementations, generated recipe header, and proof pool in a manifest. All benchmark configurations use the pinned LLVM 20.1.8 toolchain, \texttt{-O2}, machine-instruction verification, and LLVM's greedy allocator. Each workload uses eight edge cases and 64 pseudorandom inputs in the full suite. Smoke keeps the eight edges and four random inputs. Seed 583 and the exact input vectors are recorded~\cite{results}.
+
+We ran three experiments. First, we varied the maximum recipe length over 1, 2, 3, and 5 while holding the requested operations and per-operation search budgets fixed. We recorded whether each operation had a proved recipe, how many candidates the search examined, and why each search stopped. Second, we forced each of the eight verified AND recipes at a single original IR site in the plain AND and AND-under-pressure fixtures. Within each fixture, compiler settings and surrounding code stay fixed. Third, we ran each workload under count-first, register-first with zero additional instructions, and register-first with two additional instructions. Count-first is shared as the baseline for both comparisons. The ten workloads comprise AND, OR, multiplication by 15, runtime multiplication, pressure variants of AND and runtime multiplication, a masked update, dense and zero-skipping dot products, and a rolling hash. This gives 30 policy configurations and 16 forced configurations. At 72 cases per configuration, the full suite contains 3,312 observations.
+
+The dot-product comparison varies the IR while fixing count-first and using exactly the same cases. Several generated cases deliberately contain zero factors. The reference checks both the return word and observed global memory. This comparison measures the behavior of the fast path on the chosen input distribution.
+
+\subsection{Correctness and measurement}
+The Python runner assembles emitted LC2K with an entry wrapper that loads arguments, sets the frame base, calls the kernel, and halts. It checks the return register and initialized memory against independent reference code. Tests also check ABI behavior, loop visits, and error handling. For example, a wrong expected result, a nonterminating program, a stale proof, and a global load mislabeled as a reload must each be detected. Two freestanding \texttt{uint32\_t} C fixtures exercise the restricted Clang path on 72 inputs each.
+
+We distinguish the number of static instructions from the number actually executed. Static totals exclude data words. Whole-program execution totals include the wrapper and HALT. We report spill stores and reloads separately from general memory accesses. To classify spills, we trace allocator frame slots through frame-index elimination into emitted offsets and assembled instruction addresses. The runner checks that the opcode, base register, and offset match the recorded spill address and counts dynamic visits to those addresses. It also records peak live virtual registers in scheduled machine IR as a separate indicator of pressure.
+
+\begin{figure}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}c@{\hspace{1.5em}}c@{}}
+  \textbf{Offline search} & \textbf{Compilation and execution}\\
+  Discover missing operation & Validate leaf LLVM IR \\
+  $\downarrow$ & $\downarrow$\\
+  Enumerate and filter candidates & Rank and select a recipe \\
+  $\downarrow$ & $\downarrow$\\
+  Prove equivalence with Z3 & Expand before allocation \\
+  $\downarrow$ & $\downarrow$\\
+  Freeze verified recipe pool & Assemble and simulate \\
+  \end{tabular}
+  \caption{Compilation uses the verified pool produced offline. The simulator checks the allocated assembly and records execution counts.}
+  \Description{Two pipelines. The offline pipeline discovers, enumerates, proves and freezes recipes. The compiler validates IR, selects a recipe from that pool, expands it before allocation, and then runs the generated assembly in the simulator.}
+  \label{fig:pipeline}
+\end{figure}
+
+\section{Implementation Details}\label{sec:impl}
+\subsection{LLVM integration and supported inputs}
+The backend accepts a leaf function named \texttt{kernel} with at most three \texttt{i32} arguments and one \texttt{i32} result. It supports modular addition, NOR and NOT, equality and inequality branches, PHI nodes, simple loops, and aligned global words accessed with constant indices. Clang supplies a restricted C path. A preparation tool validates the frontend's IR before setting the LC2K target triple and data layout. The backend converts byte offsets to word offsets when legalizing global accesses and allocator frame slots~\cite{artifact}. The ABI deliberately leaves general calls, dynamic indexing, and unrestricted C outside the supported subset.
+
+Figure~\ref{fig:pipeline} shows where search fits into code generation. The discovery tool walks original IR before optimization can rewrite the operations of interest. Each record contains the operation, type, flags, constants, and a stable site description. An eligible operation with no verified candidate produces a search request. A shared classifier lets the compiler diagnose the same missing recipe at the original site. The published backend uses a checked-in recipe pool. Synthesis is opt-in through \texttt{-lc2k-synthesis}. Omitting the flag keeps the Week~1 validation and lowering behavior.
+
+An early IR pass records the chosen recipe as an internal marker carrying the original inputs. SelectionDAG selects the marker, and a target MachineFunction pass expands it into normal ADD and NOR machine instructions with virtual registers. Expansion precedes scheduling and allocation, so the allocator sees the recipe temporaries alongside surrounding values. The selection trace ties the recipe ID back to the original IR site. A subsequent assembly trace ties spills and the runtime multiply loop to final addresses.
+
+\subsection{Bounded enumeration and proof replay}
+For AND and OR, the generator enumerates straight-line ADD/NOR sequences over the inputs, architectural zero, and earlier values, exploiting commutativity to avoid symmetric operand orders. It discards instructions that do not contribute to the output and checks candidates on edge and seeded values. For a constant multiply it instead searches ADD-only chains, tracking the accumulated coefficient modulo $2^{32}$. The search caps each operation at 100,000 examined candidates and eight successful proofs per bound. The SMT solver has a five-second timeout per query.
+
+For each surviving candidate $R$, the verifier asks Z3 whether
+\[
+  \exists \boldsymbol{x}\in(\{0,1\}^{32})^k
+  \quad R(\boldsymbol{x}) \ne f(\boldsymbol{x}),
+\]
+where $f$ is the independently encoded source operation and $k$ is its input count. Only \textsc{unsat} admits a recipe~\cite{z3}. The saved evidence includes the SMT-LIB query, stable recipe ID, solver version, and hashes of the operation model and configuration. Replay reconstructs and checks each query before accepting it for export. These proofs establish bit-vector equivalence for individual recipes. The surrounding LLVM pipeline, legalization, and simulator are exercised by separate tests.
+
+\subsection{Ranking and runtime multiplication}
+For each recipe we walk backward from the output and a specified mask of live-through inputs. The maximum size of the live set, excluding architectural zero, is the local demand estimate. The search retains non-dominated alternatives for these masks and equal-cost variants for forced comparisons. The compiled pool also keeps longer OR alternatives that exercise the length cut-off. Both measured rankings use the conservative mask in which all original inputs remain live. They do not add the values already live elsewhere in the function to the recipe estimate.
+
+Let $L$ denote recipe length, $D$ estimated demand, and $L_{\min}$ the shortest verified length for that operation. Count-first orders by $(L,D,\mathrm{ID})$. Register-first filters to $L\le L_{\min}+\Delta$ and orders by $(D,L,\mathrm{ID})$. This definition makes $\Delta=0$ an agreement check. At $\Delta=2$ a longer recipe can win if it has a lower estimated demand. A forced candidate must match the site and operation as well as the length bound.
+
+The addition chain uses a known multiplier. The runtime lowering starts with \texttt{sum = 0}, \texttt{addend = x}, and \texttt{mask = 1}. At each iteration, verified AND tests a bit of $y$. A set bit adds the current addend to the partial sum. ADD doubles both the addend and the mask. At the start of round $i$, the sum is $x(y\bmod 2^i)$ and the addend is $x2^i$, modulo $2^{32}$. The mask becomes zero when doubled after bit 31. We check the invariant and the simulator's loop visits separately from verifying the AND used in the loop.
+
+\begin{table}[t]
+  \caption{Search coverage and cost for the three requested operations. Time sums one search per operation at each length bound.}
+  \label{tab:search}
+  \centering
+  \begin{tabular}{@{}rrrr@{}}
+  \toprule
+  Length bound & Covered & Candidates & Time (ms)\\
+  \midrule
+  1 & 0/3 & 27 & 0.06\\
+  2 & 1/3 & 525 & 22.53\\
+  3 & 2/3 & 7,509 & 99.65\\
+  5 & 3/3 & 66,909 & 137.09\\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \caption{Length and estimated demand pairs in the frozen pool under the all-inputs-live assumption. Repeated pairs are shown once.}
+  \label{tab:costs}
+  \centering
+  \begin{tabular}{@{}lrl@{}}
+  \toprule
+  Operation & Recipes & $(L,D)$ pairs\\
+  \midrule
+  AND & 8 & $(3,4)$\\
+  OR & 8 & $(2,3), (3,3), (3,4)$\\
+  Multiply by 15 & 4 & $(5,3)$\\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Results}\label{sec:results}
+\subsection{Search and correctness}
+Table~\ref{tab:search} shows that OR first appeared at length 2, AND at length 3, and multiplication by 15 at length 5 in this search language. At the largest bound, AND and OR hit the eight-proof limit, and the constant-multiply search reached its length limit. The final pool contains eight AND, eight OR, and four multiply-by-15 recipes. The elapsed times are from single offline runs with unrecorded cache state. The separate build of the pinned LLVM tools took 711.83 seconds with the source already cached and checked~\cite{results}. These times answer different questions about the cost of using the toolchain.
+
+All 20 proof checks replayed with Z3 5.4.1. The full benchmark passed all 3,312 observations, and smoke passed 552. A December 9 rerun on Apple Silicon passed all 20 compiler regression groups and all 13 synthesis and timing tests, and reproduced the 3,312 decompressed benchmark rows byte for byte.
+
+The AND demo connects the checks across compilation and execution. LLVM logs the proof-pool ID \texttt{059c5bbdd72c} at the original AND site. After register allocation, the emitted arithmetic body is:
+
+\begin{verbatim}
+        nor 2 2 2
+        nor 1 1 1
+        nor 2 1 1
+\end{verbatim}
+
+The first two operations invert the inputs in place. The third computes AND and puts the result directly in the return register. For \texttt{0x80000000} and \texttt{0xFFFFFFFF}, the oracle and simulator both return \texttt{0x80000000}. The three NOR instructions account for only three of the 13 executed instructions. The rest include wrapper loads, control transfer, entry instructions, return, and halt. This example shows why comparing a recipe's length with a complete simulation count would mix two units of measurement.
+
+\subsection{Recipe rankings and register pressure}
+The two rankings selected the same IDs at every measured site for both values of $\Delta$. At each allowance, there were 720 paired cases, and every pair tied on executed instructions, allocator spill stores, and reloads. The result also held for the masked update, both dot-product variants, and the rolling hash. Their mean executed counts were 63.00, 1,413.08, 877.33, and 53.00, respectively, under both policies. The forced sweep also measured zero changes to these counts between the eight candidate IDs within each AND context.
+
+The cost pairs in Table~\ref{tab:costs} explain the agreement. All eight AND recipes have the same length and demand under the policy's live-through assumption, as do the four constant-multiply recipes. The longer OR recipes have equal or greater demand than the shortest OR recipe, so they lose even when the length bound admits them. The AND sweep can still detect a downstream effect of equal-cost alternatives, such as an opportunity for the allocator to reuse a register. In this case it found no difference. Thus the whole-program tie and the forced-candidate tie answer different questions. The first tests the ranking's choices. The second tests the allocator's response to changing a choice within a fixture.
+
+The two AND fixtures show why allocation context still matters. Plain AND and pressure AND choose the same three-NOR recipe, yet peak scheduled liveness increases from 2 to 12 virtual registers. LLVM emits no allocator stores or reloads in the plain case. The pressure case emits seven of each. Across its measured inputs, it executes a mean of 7.00 spill stores and 6.82 reloads. The two functions do different work, so the difference in their complete instruction totals does not isolate a spill penalty. The measured allocator traffic establishes that the same recipe can coexist with substantially different allocation costs.
+
+\begin{table}[t]
+  \caption{Runtime multiplication with and without surrounding register pressure. Dynamic counts are means for 72 inputs per fixture.}
+  \label{tab:mul}
+  \centering
+  \begin{tabular}{@{}lrr@{}}
+  \toprule
+  Metric & Plain & Pressure\\
+  \midrule
+  Peak live virtual registers & 5 & 14\\
+  Static instructions & 27 & 78\\
+  Static spill stores / reloads & 0 / 0 & 9 / 9\\
+  Executed instructions & 320.42 & 425.19\\
+  Executed spill stores & 0.00 & 8.97\\
+  Executed reloads & 0.00 & 39.33\\
+  Memory accesses & 6.00 & 63.29\\
+  Cases with 32 loop visits & 72 & 71\\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Runtime multiplication}
+Table~\ref{tab:mul} shows the pressure effect for multiplication of two runtime words. The plain kernel completed 32 rounds on all 72 cases. In the pressure function, one case took a branch that bypassed multiplication, and the other 71 completed the loop. The pressure case emitted nine reload instructions, which were executed a mean of 39.33 times per run. A reload executed inside a loop can contribute repeatedly to the dynamic cost even if only one copy exists in the assembly.
+
+\begin{table}[t]
+  \caption{Dense and zero-skipping dot product using count-first and identical inputs. Return values and global memory agreed in all 72 pairs.}
+  \label{tab:dot}
+  \centering
+  \begin{tabular}{@{}lrr@{}}
+  \toprule
+  Metric & Dense & Skip zeros\\
+  \midrule
+  Static instructions & 97 & 118\\
+  Mean executed instructions & 1,413.08 & 877.33\\
+  Mean memory accesses & 122.00 & 19.19\\
+  Mean spill stores & 6.00 & 2.00\\
+  Mean reloads & 99.00 & 2.00\\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Zero-skipping dot product}
+The application variant tests each pair of factors and skips the multiply loop when either factor is zero. It is a hand-written benchmark variant. Table~\ref{tab:dot} records the cost of the added code and the savings at run time. The variant executed fewer instructions on all 72 paired cases. Its mean fell by 535.75 instructions, or 37.9\%, even though the emitted program grew by 21 instructions. Mean memory traffic fell by 102.81 accesses. These numbers describe inputs that intentionally exercise the zero case, and their magnitude will depend on how often the guard succeeds.
+
+\section{Discussion}\label{sec:discussion}
+\subsection{What the experiment establishes}
+The search produced usable, verified sequences and the backend ran them through its normal allocator. The policy experiment found no useful choice under the tested pool and all-inputs-live estimate. The result applies to the ranked pool and tested live-through mask. The context fixtures expose allocation effects beyond the local model. A follow-up could pass the compiler's actual live-through mask into the ranking and compare it with the all-inputs-live setting. To isolate the benefit of changing the ranking, it would first need a verified pool containing candidates whose instruction count and demand trade off. The forced-candidate experiment could then vary how many surrounding values stay live while keeping the selected operation, expected output, and fixture control flow fixed.
+
+The application comparison addresses a different mechanism. It skips work before the runtime multiply loop, while sharing the verified recipe pool and the count-first ranking. Varying the proportion and placement of zero factors would show when the guard recovers its cost, including on all-nonzero inputs. The optional five-stage model estimated mean dense and zero-skipping dot-product costs of 1,796.08 and 1,082.88 cycles with one-cycle data memory. With three-cycle data memory the model estimated 2,040.08 and 1,121.26 cycles. The memory assumption changes the size of the estimated improvement. We report instruction, load, store, and spill counts as the primary results because those counts come from functional simulation. The cycle estimates describe the specified pipeline model.
+
+\subsection{Comparison with the proposal}
+The project delivers the proposed backend, automated sequence search, simulator runner, and workload benchmarks for a restricted 32-bit subset. We implemented general 32-bit runtime multiplication with a separate loop in addition to the bounded operation search. The proposal's six-add multiply-by-15 sequence is a reference example. The controlled benchmark instead uses count-first on the shared verified pool. A whole-program comparison against the original fixed lowering remains an open experiment. The final search covers AND, OR, and one constant multiplier. General XOR, subtraction, automatic multi-operation fragment search, and broader C support remain outside the delivered scope. The paired and forced experiments still test the central question about choosing a recipe under limited register availability.
+
+\Needspace{12\baselineskip}
+\section{Reproduction}\label{sec:repro}
+The measured backend and archived inputs are pinned to revision \texttt{64cdb0a}~\cite{artifact,results}. Set up the pinned compiler and simulator using the repository README. On the affected macOS SDK, the README documents a compatible SDK selection. The benchmark and proof tools require Python and Z3 available on \texttt{PATH}. From the repository root, the main checks are:
+
+\begin{verbatim}
+bash scripts/build.sh
+python3 scripts/test.py --suite full
+python3 scripts/synthesis.py replay
+python3 -m unittest discover -s tests/synthesis
+python3 scripts/benchmark_synthesis.py full \
+    --out build/final-full
+\end{verbatim}
+
+The runner saves one compressed row per input and configuration, recording the observed result, selected recipe IDs, and counts. To validate a rerun, compare the decompressed \texttt{rows.jsonl.gz} with the archived full rows. Compiler versions, generated-source hashes, and proof-pool hashes provide a separate check that the files represent the intended configuration. Archive inputs are useful for exact reproduction. A second input distribution and an independent backend build would test how well the findings transfer. The archive also preserves per-configuration metadata so an observed difference can be traced back to code generation or to the simulator inputs. The archived standalone assembly demo can also run without compiling LLVM. From the repository root, run \texttt{python3 -m harness exec} with \texttt{results/synthesis/demo/standalone.as} to see the halted state and return register.
+
+\newpage
+\section{Conclusion}\label{sec:conclusion}
+An LLVM backend for LC2K can use offline, proof-checked instruction recipes for operations absent from its ISA. In our benchmark the two rankings chose the same recipes, so the tested demand estimate did not reduce instructions or spills. The pressure cases show that surrounding liveness can change allocation costs independently of the chosen recipe. The zero-skipping dot product demonstrates a measurable application improvement under the tested input distribution. A wider candidate pool and per-site liveness would let a follow-up study test when a longer verified recipe can actually reduce whole-program work.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
