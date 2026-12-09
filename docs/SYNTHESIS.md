@@ -7,14 +7,6 @@ unflagged `and i32`, `or i32`, `mul i32` by the verified constant 15, and
 reports eligible constants outside the frozen pool and the compiler diagnoses
 a missing verified rule at the original instruction site. [Benchmark results](../results/synthesis/REPORT.md)
 
-## Two-sentence explanation
-
-We extended LLVM to compile 32-bit AND, OR, multiplication by 15, and
-multiplication of two runtime words to LC2K, a teaching ISA that provides
-ADD and NOR. We proved the short ADD/NOR sequences with Z3 and measured
-LLVM register allocation, spill traffic, and simulated instruction counts
-to test whether picking recipes for lower register demand helped whole programs.
-
 ```mermaid
 flowchart LR
     IR["LLVM IR operations"] --> Select["Choose a verified recipe"]
@@ -24,7 +16,7 @@ flowchart LR
     Alloc --> Run["LC2K assembly and simulator"]
 ```
 
-## Files in this update
+## Implementation map
 
 - **Operation discovery and code generation.** `LC2KRecipes.h` and
   `LC2KRecipes.cpp` classify operations and emit discovery records.
@@ -228,9 +220,9 @@ build/llvm/bin/llc -march=lc2k -O2 -verify-machineinstrs \
 python3 scripts/run.py build/and.as --args 0x80000000 0xffffffff
 ```
 
-The trace prints `b0i0` and the selected ID. Open `build/and-scheduled.mir`
-to show the three NORs with virtual registers, then open `build/and.as`
-to show their allocated registers. The simulator should print
+The trace prints `b0i0` and the selected ID. The three NORs use virtual
+registers in `build/and-scheduled.mir` and physical registers in
+`build/and.as`. The simulator prints
 `"status": "halted"`, `"result_u32": 2147483648`, and
 `"dynamic_instructions": 13`. The simulator count includes the wrapper
 and HALT. To run the same example with only Python, use its archived
@@ -251,76 +243,12 @@ The higher-pressure example includes [allocated MIR](../results/synthesis/demo/p
 [frame-finalized MIR](../results/synthesis/demo/pressure.finalized.mir),
 and the [verified spill address map](../results/synthesis/demo/pressure.mapping.json).
 
-### 90-second presentation sequence
+The [final report](../deliverables/report/lc2k-final-report.pdf) and
+[presentation PDF](../deliverables/lc2k%20final%20presentation.pdf) describe
+the measured outcomes. The [benchmark report](../results/synthesis/REPORT.md)
+links the figures and archived rows.
 
-1. **Show the problem.** Point to the LLVM `and i32` and explain that LC2K
-   can implement it with three NORs. Show the proof replay and the matching
-   proof ID in the compiler trace.
-2. **Show the result.** Point to the three virtual NORs in MIR and their
-   registers in assembly. Run the high-bit input and identify
-   `0x80000000` in the returned word.
-3. **Show what the allocator changed.** The plain AND fixture has zero
-   spill stores and reloads. The pressure fixture has seven static stores
-   and seven static reloads using the same selected recipe and local cost.
-   Open the pressure map and trace its first store from the slot number
-   to an assembled instruction address.
-4. **Show the outcome.** Both policies chose the same recipes at Δ=0 and
-   Δ=2. End with the application comparison. Skipping zero products cut
-   mean executed instructions from 1,413 to 877 on the study inputs.
-
-The live smoke runner recreates all 46 configurations and saves
-`mapping.json`, the selection trace, and scheduled and allocated MIR per
-configuration. Expect 552 passes. Save full runs separately to retain
-their 3,312 observation rows.
-
-```sh
-python3 scripts/benchmark_synthesis.py smoke --out build/synthesis-demo-smoke
-python3 scripts/benchmark_synthesis.py full --out build/synthesis-report-full
-```
-
-## Final report and poster
-
-### Suggested title
-
-Proof-Checked Instruction Synthesis for LLVM on LC2K
-
-### Research question
-
-Does choosing verified recipes for lower local register demand reduce
-whole-program instruction counts or spill traffic on LC2K?
-
-### Methods
-
-We generated bounded ADD/NOR sequences for 32-bit AND, OR, and
-multiplication by 15, then replayed their equivalence proofs with Z3.
-LLVM 20.1.8 allocated registers using the same settings for both policies.
-We used eight edge inputs and 64 seeded cases per full configuration and
-compared the simulated return and relevant memory against independent
-references. We linked spills to frame slots and counted their executions
-at the corresponding assembly addresses.
-
-### Results
-
-All 3,312 full observations passed. With both policies assuming every
-recipe input remains live, count-first and register-first chose the same
-sequences at both tested allowances. The pressure fixtures still spilled,
-showing that a recipe's local register demand alone does not describe the
-whole function. The sparse dot-product variant increased static size from
-97 to 118 instructions while reducing mean executed instructions by 38%
-and total memory accesses from 122.00 to 19.19 per input. The workload
-mix includes seeded zero factors, which the variant can skip.
-
-Use the pipeline diagram for the left panel, the recipe-cost figure for
-the center, and paired counts for the right. In the chart caption,
-distinguish the policy comparison from the application-specific sparse
-variant. Use “simulated instructions” and label any cycle numbers with
-the optional timing model. Keep the research question and the observed
-policy tie visible beside the sparse result.
-[Recipe costs](../results/synthesis/recipe-costs.svg) ·
-[Search coverage](../results/synthesis/search-coverage.svg) ·
-[Paired counts](../results/synthesis/paired-counts.svg)
-
-## Optional extensions
+## Timing model and restricted C examples
 
 The timing model is an in-order five-stage pipeline with one base issue per
 executed instruction and four fill/drain cycles, EX forwarding, a one-cycle
@@ -344,42 +272,3 @@ operations through explicit opt-in validation. The pinned frontend tests
 check all 72 frozen cases for each kernel, including the masked writes and
 untouched words. Dynamic indexing and general C loop lowering remain outside
 the documented C subset.
-
-## Integration with Jordan
-
-The synthesis changes build on Week 1 commit `7ff7e4c`. Publish the
-synthesis review branch and compare against Jordan's changes once his
-branch or commit is available.
-
-1. Keep the shared pin, leaf ABI, assembler, and simulator contracts as the
-   merge baseline. Review overlaps first in `LC2KValidate.cpp`,
-   `LC2KTargetMachine.cpp`, `LC2KISelLowering.cpp`, the allocator/emitter
-   boundary, and the harness. Preserve the default-mode regression tests
-   while resolving overlaps in those places.
-2. If Jordan has alternative recipes for the same operations, normalize the
-   candidates to the existing ADD/NOR recipe schema, verify their exact
-   32-bit queries, and merge the newly exported pool and manifest as one
-   change. If Jordan has fixed lowering or a different multiply loop,
-   keep it as a separately named comparator with the same leaf ABI,
-   inputs, run flags, and correctness oracle.
-3. Reproduce the current commit before adding new candidates or allocator
-   settings. Freeze a new manifest for the integrated study and archive
-   both runs. Use the site/ID traces and spill provenance maps when
-   explaining any changes. Cross-review the benchmark inputs, exact proof
-   evidence, and results before treating the integrated run as team evidence.
-
-## Next steps and reach goals
-
-1. Have a teammate rerun proof replay, the full regression suite, and the
-   benchmark smoke test from the review branch. Check the hosted CI run and
-   agree on the baseline with Jordan before merging.
-2. Use actual site liveness to rank recipes and widen the bounded search to
-   look for verified options with a real instruction-count versus
-   register-demand tradeoff. Compare emitted spills and instructions on
-   identical inputs and retain ties and regressions.
-3. Vary the fraction of zero factors in the dot-product inputs. Use
-   the paired results to identify when sparse execution offsets its
-   larger static instruction count.
-4. Extend verified operation coverage and compiled C beyond the current
-   constant multipliers and fully unrolled fixed-size kernels. Keep the timing
-   model optional while comparing its estimates with a cycle-accurate runner.

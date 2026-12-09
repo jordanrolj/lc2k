@@ -19,3 +19,12 @@ cmake-build-*/
 .DS_Store
 *.core
 core
+
+# LaTeX intermediates from compiling the report in place
+/deliverables/report/*.aux
+/deliverables/report/*.bbl
+/deliverables/report/*.blg
+/deliverables/report/*.fdb_latexmk
+/deliverables/report/*.fls
+/deliverables/report/*.out
+/deliverables/report/*.synctex.gz

@@ -328,15 +328,12 @@ These are snapshots for review, not inputs that implement the compiler.
 | [results/week1/c-demo.json](../results/week1/c-demo.json) | Recorded C pipeline and execution demonstration. |
 | [results/week1/evidence.json](../results/week1/evidence.json) | Summary of checks, source provenance, corrected failures, spill evidence, and outstanding review/reproduction work. |
 
-Rerun the relevant tests after changing code; saved successful results do not
-establish that a later version works.
-
 ## Project documentation
 
 | File | Why to read it |
 |---|---|
 | [README.md](../README.md) | Main entry point for setup, compilation, testing, and project scope. |
-| [docs/STATUS.md](STATUS.md) | Current results, limitations, pending review, and next action. |
+| [docs/STATUS.md](STATUS.md) | Tested configurations and recorded verification results. |
 | [docs/CONTRACT.md](CONTRACT.md) | ISA/ABI/data-layout assumptions that implementation and tests must preserve. |
 | [docs/SUPPORT.md](SUPPORT.md) | Exact supported input subset and exclusions. |
 | [docs/SOURCES.md](SOURCES.md) | Reused/reference source provenance and licensing information. |
@@ -363,8 +360,7 @@ establish that a later version works.
 | `build/demo/`, `build/manual/` | Working outputs created by example commands. |
 | `__pycache__/` | Python bytecode caches; not source. |
 
-Do not fix generated `.inc` files directly: rebuilding regenerates them from
-`LC2K.td`. MIR is LLVM's machine-instruction representation and is useful for
+The build regenerates the TableGen `.inc` files from `LC2K.td`. MIR is LLVM's machine-instruction representation and is useful for
 inspecting register allocation and spills.
 
 ## Follow one example yourself
