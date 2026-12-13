@@ -248,6 +248,13 @@ The [final report](../deliverables/report/lc2k-final-report.pdf) and
 the measured outcomes. The [benchmark report](../results/synthesis/REPORT.md)
 links the figures and archived rows.
 
+**Fused masked update.** The benchmark uses a Z3-verified four-NOR
+expression per word. With identical inputs and the same selection policy,
+the four-word update executed 45 instructions, down from 63, and produced
+the same return value and memory on all 72 inputs.
+[Proof](../results/synthesis/integration/masked-update-proof.json) ·
+[Benchmark results](../results/synthesis/integration/summary.json)
+
 ## Timing model and restricted C examples
 
 The timing model is an in-order five-stage pipeline with one base issue per

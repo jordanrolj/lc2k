@@ -9,10 +9,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from synthesis import recipes
+from synthesis import masked_update, recipes
 
 CONFIG = ROOT / "configs/synthesis.json"
 POOL = ROOT / "results/synthesis/proofs.json"
+MASK_PROOF = ROOT / "results/synthesis/integration/masked-update-proof.json"
 HEADER = ROOT / "backend/LC2K/LC2KRecipePool.inc"
 TOOLS = ROOT / "build/llvm/bin"
 
@@ -39,6 +40,8 @@ def main():
     parser.add_argument("--header", type=Path, default=HEADER)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("replay").add_argument("--export", action="store_true")
+    sub.add_parser("import-candidates", help="prove ADD/NOR candidates and add them to a pool").add_argument(
+        "candidates", type=Path)
     sub.add_parser("discover").add_argument("sources", type=Path, nargs="+")
     search = sub.add_parser("search")
     search.add_argument("sources", type=Path, nargs="*")
@@ -75,7 +78,27 @@ def main():
                             "command": sys.argv, "runs": archive})
         print(f"Verified {len(records)} recipes for {len({r['operation'] for r in records})} operations")
         return
-    records = recipes.replay(json.loads((args.pool or POOL).read_text()), config, args.z3)
+    pool = args.pool or POOL
+    bundle = json.loads(pool.read_text())
+    if args.action == "import-candidates":
+        records = {r["id"]: r for r in recipes.replay(bundle, config, args.z3)}
+        version = recipes.solver_version(args.z3)
+        for proposal in json.loads(args.candidates.read_text())["candidates"]:
+            record = recipes.candidate(proposal["operation"], proposal["code"], config, version)
+            records.setdefault(record["id"], record)
+        original_count = len(bundle["recipes"])
+        bundle["recipes"] = sorted(records.values(), key=lambda r: (r["operation"], r["id"]))
+        recipes.replay(bundle, config, args.z3)
+        save(pool, bundle)
+        print(f"Added {len(records) - original_count} verified recipes. Run replay --export before rebuilding.")
+        return
+
+    records = recipes.replay(bundle, config, args.z3)
+    if pool.resolve() == POOL:
+        fixtures = ROOT / "tests/synthesis"
+        masked_update.replay(json.loads(MASK_PROOF.read_text()), (fixtures / "masked-update.ll").read_text(),
+                             (fixtures / "masked-update-fused.ll").read_text(), config, args.z3)
+        print("Replayed the verified four-NOR masked-update benchmark")
     generated = recipes.header(records)
     if args.export:
         args.header.write_text(generated)

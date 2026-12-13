@@ -1,0 +1,275 @@
+{
+  "base_commit": "4373b8926ed95e02b306cbfa07f933c8a73bf67a",
+  "benchmark": {
+    "benchmark_proofs_sha256": {
+      "masked-update-fused": "e5d8a4bcd2d4e0902802e6ad3a2c8e01e57dfc50c7786dc31f47c1d59af75d9a"
+    },
+    "compiler_configurations": 78,
+    "full": {
+      "observations_passed": 5616,
+      "repeat_matches": true
+    },
+    "manifest_sha256": "0569eb858ad8fa3361616d32f47e142335c7021ab1b9ff5273d63dc7f577564e",
+    "original_study": {
+      "configurations": 46,
+      "matching_reference_observations": 3312
+    },
+    "smoke": {
+      "archived_in_full_run": {
+        "cases_per_configuration": 12
+      },
+      "observations_passed": 936,
+      "repeat_matches": true
+    }
+  },
+  "candidate_source_revision": "0317a75",
+  "checks": {
+    "benchmark_full": {
+      "argv": [
+        "python3",
+        "scripts/benchmark_synthesis.py",
+        "full",
+        "--out",
+        "build/integration-full"
+      ],
+      "exit_code": 0,
+      "log": "build/integration-full.log"
+    },
+    "benchmark_smoke": {
+      "argv": [
+        "python3",
+        "scripts/benchmark_synthesis.py",
+        "smoke",
+        "--out",
+        "build/integration-smoke"
+      ],
+      "exit_code": 0,
+      "log": "build/integration-smoke.log"
+    },
+    "clean_build": {
+      "argv": [
+        "bash",
+        "scripts/build.sh",
+        "--jobs",
+        "8"
+      ],
+      "environment": {
+        "SDKROOT": "/Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk"
+      },
+      "evidence": "build/logs/build-20261213T155210.424613Z",
+      "exit_code": 0,
+      "log": "build/integration-build.log"
+    },
+    "doctor": {
+      "argv": [
+        "python3",
+        "scripts/doctor.py"
+      ],
+      "evidence": "build/logs/doctor-20261213T161043.912462Z.json",
+      "exit_code": 0,
+      "log": "build/integration-doctor.log"
+    },
+    "missing_rule_search": {
+      "argv": [
+        "python3",
+        "scripts/synthesis.py",
+        "--pool",
+        "build/integration-missing-proposal.json",
+        "search",
+        "--archive",
+        "build/integration-missing-search.json",
+        "tests/synthesis/missing.ll"
+      ],
+      "exit_code": 0,
+      "log": "build/integration-missing-search.log"
+    },
+    "proof_replay": {
+      "argv": [
+        "python3",
+        "scripts/synthesis.py",
+        "replay"
+      ],
+      "exit_code": 0,
+      "log": "build/integration-proof-replay.log"
+    },
+    "regression_full": {
+      "argv": [
+        "python3",
+        "scripts/test.py",
+        "--suite",
+        "full"
+      ],
+      "evidence": "build/logs/test-20261213T161045.887158Z",
+      "exit_code": 0,
+      "log": "build/integration-regression-full.log"
+    },
+    "regression_smoke": {
+      "argv": [
+        "python3",
+        "scripts/test.py",
+        "--suite",
+        "smoke"
+      ],
+      "evidence": "build/logs/test-20261213T161043.975258Z",
+      "exit_code": 0,
+      "log": "build/integration-regression-smoke.log"
+    },
+    "synthesis_and_timing": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/synthesis",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "build/integration-unit.log"
+    }
+  },
+  "cycle_estimates": {
+    "comparisons": {
+      "dot-sparse/count-first/delta-0": {
+        "cycles_by_memory_latency": {
+          "1": {
+            "mean": 1082.88,
+            "sum": 77967
+          },
+          "3": {
+            "mean": 1121.26,
+            "sum": 80731
+          }
+        },
+        "observations": 72
+      },
+      "dot/count-first/delta-0": {
+        "cycles_by_memory_latency": {
+          "1": {
+            "mean": 1796.08,
+            "sum": 129318
+          },
+          "3": {
+            "mean": 2040.08,
+            "sum": 146886
+          }
+        },
+        "observations": 72
+      },
+      "mul15-pressure/count-first/delta-0": {
+        "cycles_by_memory_latency": {
+          "1": {
+            "mean": 39.81,
+            "sum": 2866
+          },
+          "3": {
+            "mean": 59.72,
+            "sum": 4300
+          }
+        },
+        "observations": 72
+      },
+      "mul15-pressure/register-first/delta-1": {
+        "cycles_by_memory_latency": {
+          "1": {
+            "mean": 36.85,
+            "sum": 2653
+          },
+          "3": {
+            "mean": 52.82,
+            "sum": 3803
+          }
+        },
+        "observations": 72
+      }
+    },
+    "model": "five-stage-in-order-v1",
+    "replay_argv": [
+      "python3",
+      "scripts/synthesis_cycles.py",
+      "build/integration-full",
+      "--out",
+      "build/integration-full/cycles.json"
+    ]
+  },
+  "date": "2026-12-13",
+  "directed_mul15_pressure_case": {
+    "index": 1,
+    "input": {
+      "args": [
+        6,
+        7,
+        11
+      ],
+      "kind": "edge",
+      "memory": [
+        244751178
+      ]
+    },
+    "policies": {
+      "count-first": {
+        "executed_instructions": 30,
+        "executed_reloads": 1,
+        "executed_spills": 1,
+        "local_demand": 3,
+        "memory": [
+          90
+        ],
+        "recipe_length": 5,
+        "result": 4050215818,
+        "scheduled_mir_pressure": 6,
+        "selected_recipe": "0c3c51747feef3bf62734e395d415491029bd30dc51bb56f4af541461b619fc5",
+        "spill_pcs": [
+          {
+            "base": 5,
+            "kind": "spill",
+            "offset": -1,
+            "pc": 20,
+            "register": 3,
+            "slot": 0,
+            "stack_address": 61439,
+            "word": 8
+          },
+          {
+            "base": 5,
+            "kind": "reload",
+            "offset": -1,
+            "pc": 26,
+            "register": 6,
+            "slot": 0,
+            "stack_address": 61439,
+            "word": 14
+          }
+        ]
+      },
+      "register-first": {
+        "executed_instructions": 28,
+        "executed_reloads": 0,
+        "executed_spills": 0,
+        "local_demand": 2,
+        "memory": [
+          90
+        ],
+        "recipe_length": 6,
+        "result": 4050215818,
+        "scheduled_mir_pressure": 5,
+        "selected_recipe": "0a3b88a0429ed350358f6be9c4713cad7de029b461f96008fd6d98fd7721e0b0",
+        "spill_pcs": []
+      }
+    }
+  },
+  "setup_retries": [
+    "The SDK named macosx26.5 was unavailable on this host. The fresh build completed with the installed macOS 15.5 SDK.",
+    "An interim smoke preflight with cached tools reported missing opt and llvm-config. Smoke and full passed after completing the tool set, and passed again after the fresh build."
+  ],
+  "toolchain": {
+    "fresh_llvm_and_clang_build": true,
+    "host": "macOS-15.7.4-arm64-arm-64bit-Mach-O",
+    "llc_sha256": "1162d1170bf8ba4a5e8bbf4476bbd86783ede8600904d3333ff43b5304619b75",
+    "llvm_commit": "87f0227cb60147a26a1eeb4fb06e3b505e9c7261",
+    "solver": "Z3 version 5.1.0 - 64 bit"
+  },
+  "unrun": [
+    "GitHub Actions for the unpushed integration"
+  ]
+}

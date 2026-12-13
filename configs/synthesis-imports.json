@@ -1,0 +1,15 @@
+{
+  "source_revision": "0317a75",
+  "candidates": [
+    {
+      "source_candidate_id": "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8",
+      "operation": "mul:15",
+      "code": [["ADD", 0, 0], ["ADD", 0, 2], ["ADD", 3, 3], ["ADD", 0, 4], ["ADD", 5, 5], ["ADD", 0, 6]]
+    },
+    {
+      "source_candidate_id": "5c15e5adaf51a086aea4752e40385b28aaa960dfd0ba252b71cd150b7ad73ba9",
+      "operation": "mul:4294967293",
+      "code": [["NOR", 1, 1], ["ADD", 0, 2], ["ADD", 0, 3], ["ADD", 0, 4], ["NOR", 1, 5]]
+    }
+  ]
+}

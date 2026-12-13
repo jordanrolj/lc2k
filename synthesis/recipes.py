@@ -58,22 +58,26 @@ def demand(code, n, live_inputs):
     return peak
 
 
-def query(operation, code, timeout):
-    n = arity(operation)
-    values = ["x", "y"][:n] + ["#x00000000"]
+def inequivalence_query(inputs, code, expected, timeout):
+    values = [*inputs, "#x00000000"]
     lines = ["(set-logic QF_BV)", f"(set-option :timeout {timeout})"]
-    lines += [f"(declare-fun {x} () (_ BitVec 32))" for x in values[:n]]
+    lines += [f"(declare-fun {x} () (_ BitVec 32))" for x in inputs]
     for i, (op, a, b) in enumerate(code):
         x, y = values[a], values[b]
         expr = f"(bvadd {x} {y})" if op == "ADD" else f"(bvnot (bvor {x} {y}))"
         values.append(f"t{i}")
         lines.append(f"(define-fun t{i} () (_ BitVec 32) {expr})")
+    lines += [f"(assert (distinct {values[-1]} {expected}))", "(check-sat)"]
+    return "\n".join(lines) + "\n"
+
+
+def query(operation, code, timeout):
+    n = arity(operation)
     if operation.startswith("mul:"):
         expected = f"(bvmul x #x{int(operation[4:]):08x})"
     else:
         expected = f"(bv{operation} x y)"
-    lines += [f"(assert (distinct {values[-1]} {expected}))", "(check-sat)"]
-    return "\n".join(lines) + "\n"
+    return inequivalence_query(("x", "y")[:n], code, expected, timeout)
 
 
 def solve(z3, smt, timeout):

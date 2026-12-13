@@ -1,15 +1,21 @@
 {
-  "schema": 1,
+  "schema": 2,
   "seed": 583,
   "edge_inputs": 8,
   "random_inputs": {"smoke": 4, "full": 64},
-  "delta": 2,
+  "register_first_deltas": [0, 1, 2],
   "max_steps": 100000,
   "compiler_timeout_seconds": 30,
   "compiler_flags": ["-march=lc2k", "-O2", "-verify-machineinstrs", "-lc2k-synthesis-trace"],
   "allocator": "greedy",
-  "workloads": ["and", "or", "mul15", "multiply", "and-pressure", "multiply-pressure", "masked-update", "dot", "dot-sparse", "rolling-hash"],
+  "workloads": ["and", "or", "mul15", "multiply", "and-pressure", "multiply-pressure", "masked-update", "dot", "dot-sparse", "rolling-hash", "mul-neg3", "mul15-pressure", "masked-update-fused"],
   "applications": ["masked-update", "dot", "dot-sparse", "rolling-hash"],
-  "candidate_sweep": {"operation": "and", "workloads": ["and", "and-pressure"]},
-  "variant": {"baseline": "dot", "variant": "dot-sparse", "policy": "count-first", "benchmark_only": true}
+  "candidate_sweeps": [
+    {"operation": "and", "workloads": ["and", "and-pressure"], "policy": "count-first", "delta": 0},
+    {"operation": "mul:15", "workloads": ["mul15", "mul15-pressure"], "policy": "register-first", "delta": 1}
+  ],
+  "variants": [
+    {"baseline": "dot", "variant": "dot-sparse", "policy": "count-first"},
+    {"baseline": "masked-update", "variant": "masked-update-fused", "policy": "count-first"}
+  ]
 }

@@ -276,6 +276,51 @@
         ],
         [
           "ADD",
+          0,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          0,
+          6
+        ]
+      ],
+      "configuration_sha256": "3bfc6b1509542794d9e49a0e1dc4c56d63cf8afc16d98d25b0fddfb47b99f353",
+      "demand_by_live_mask": [
+        2,
+        2
+      ],
+      "id": "0a3b88a0429ed350358f6be9c4713cad7de029b461f96008fd6d98fd7721e0b0",
+      "length": 6,
+      "operation": "mul:15",
+      "query": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun x () (_ BitVec 32))\n(define-fun t0 () (_ BitVec 32) (bvadd x x))\n(define-fun t1 () (_ BitVec 32) (bvadd x t0))\n(define-fun t2 () (_ BitVec 32) (bvadd t1 t1))\n(define-fun t3 () (_ BitVec 32) (bvadd x t2))\n(define-fun t4 () (_ BitVec 32) (bvadd t3 t3))\n(define-fun t5 () (_ BitVec 32) (bvadd x t4))\n(assert (distinct t5 (bvmul x #x0000000f)))\n(check-sat)\n",
+      "semantics_sha256": "704a928b943ebe81ff21027b46b0a95f59bde2ce4298fb1810f5fb043a3a984d",
+      "solver": "Z3 version 5.1.0 - 64 bit"
+    },
+    {
+      "code": [
+        [
+          "ADD",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          0,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
           4,
           4
         ],
@@ -416,6 +461,46 @@
       "query": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun x () (_ BitVec 32))\n(define-fun t0 () (_ BitVec 32) (bvadd x x))\n(define-fun t1 () (_ BitVec 32) (bvadd t0 t0))\n(define-fun t2 () (_ BitVec 32) (bvadd x t1))\n(define-fun t3 () (_ BitVec 32) (bvadd t2 t2))\n(define-fun t4 () (_ BitVec 32) (bvadd t2 t3))\n(assert (distinct t4 (bvmul x #x0000000f)))\n(check-sat)\n",
       "semantics_sha256": "704a928b943ebe81ff21027b46b0a95f59bde2ce4298fb1810f5fb043a3a984d",
       "solver": "Z3 version 5.4.1 - 64 bit"
+    },
+    {
+      "code": [
+        [
+          "NOR",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          0,
+          2
+        ],
+        [
+          "ADD",
+          0,
+          3
+        ],
+        [
+          "ADD",
+          0,
+          4
+        ],
+        [
+          "NOR",
+          1,
+          5
+        ]
+      ],
+      "configuration_sha256": "3bfc6b1509542794d9e49a0e1dc4c56d63cf8afc16d98d25b0fddfb47b99f353",
+      "demand_by_live_mask": [
+        2,
+        2
+      ],
+      "id": "49dfc38f7a321532a9f4ffe50a1753d3ab11ffb8405e01a982c56b970c64ba89",
+      "length": 5,
+      "operation": "mul:4294967293",
+      "query": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun x () (_ BitVec 32))\n(define-fun t0 () (_ BitVec 32) (bvnot (bvor #x00000000 #x00000000)))\n(define-fun t1 () (_ BitVec 32) (bvadd x t0))\n(define-fun t2 () (_ BitVec 32) (bvadd x t1))\n(define-fun t3 () (_ BitVec 32) (bvadd x t2))\n(define-fun t4 () (_ BitVec 32) (bvnot (bvor #x00000000 t3)))\n(assert (distinct t4 (bvmul x #xfffffffd)))\n(check-sat)\n",
+      "semantics_sha256": "704a928b943ebe81ff21027b46b0a95f59bde2ce4298fb1810f5fb043a3a984d",
+      "solver": "Z3 version 5.1.0 - 64 bit"
     },
     {
       "code": [

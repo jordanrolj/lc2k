@@ -1,0 +1,37 @@
+{
+  "code": [
+    [
+      "NOR",
+      2,
+      3
+    ],
+    [
+      "NOR",
+      0,
+      4
+    ],
+    [
+      "NOR",
+      1,
+      2
+    ],
+    [
+      "NOR",
+      5,
+      6
+    ]
+  ],
+  "configuration_sha256": "3bfc6b1509542794d9e49a0e1dc4c56d63cf8afc16d98d25b0fddfb47b99f353",
+  "input_order": [
+    "new",
+    "old",
+    "mask"
+  ],
+  "query": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun new () (_ BitVec 32))\n(declare-fun old () (_ BitVec 32))\n(declare-fun mask () (_ BitVec 32))\n(define-fun t0 () (_ BitVec 32) (bvnot (bvor mask #x00000000)))\n(define-fun t1 () (_ BitVec 32) (bvnot (bvor new t0)))\n(define-fun t2 () (_ BitVec 32) (bvnot (bvor old mask)))\n(define-fun t3 () (_ BitVec 32) (bvnot (bvor t1 t2)))\n(assert (distinct t3 (bvor (bvand old (bvnot mask)) (bvand new mask))))\n(check-sat)\n",
+  "query_sha256": "4c770e42e8e26909a0e53a02c5c993aaa1dfaf84269c073955f72b37c42bd63e",
+  "reference": "(bvor (bvand old (bvnot mask)) (bvand new mask))",
+  "semantics_sha256": "704a928b943ebe81ff21027b46b0a95f59bde2ce4298fb1810f5fb043a3a984d",
+  "solver": "Z3 version 5.1.0 - 64 bit",
+  "source_revision": "0317a75",
+  "verification_status": "unsat"
+}

@@ -16,12 +16,12 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from harness.backend import ExecutionFailure, check_result, execute, wrap
-from synthesis import measure, workloads
+from scripts.synthesis import MASK_PROOF, POOL as PROOFS
+from synthesis import masked_update, measure, workloads
 
 TOOLS = ROOT / "build/llvm/bin"
 CONFIG = ROOT / "configs/synthesis-benchmark.json"
-PROOFS = ROOT / "results/synthesis/proofs.json"
-MANIFEST = ROOT / "results/synthesis/manifest.json"
+MANIFEST = ROOT / "results/synthesis/integration/manifest.json"
 FIXTURES = ROOT / "tests/synthesis"
 
 
@@ -31,17 +31,26 @@ def sha(path):
 
 def frozen():
     config = json.loads(CONFIG.read_text())
+    if 0 not in config["register_first_deltas"]:
+        raise ValueError("the policy comparison requires a zero-allowance control")
+    baseline_ir = (FIXTURES / "masked-update.ll").read_text()
+    if (FIXTURES / "masked-update-fused.ll").read_text() != masked_update.fused_fixture(baseline_ir):
+        raise ValueError("fused masked-update fixture differs from the proved sequence")
     sources = {name: sha(FIXTURES / f"{name}.ll") for name in config["workloads"]}
+    cases = {
+        name: workloads.cases_for(name, config["seed"], config["edge_inputs"], config["random_inputs"]["full"])
+        for name in config["workloads"]
+    }
+    for variant in config["variants"]:
+        if cases[variant["baseline"]] != cases[variant["variant"]]:
+            raise ValueError(f"application variant uses different inputs: {variant['variant']}")
     return {
         "config": config, "sources_sha256": sources, "pool_sha256": sha(PROOFS),
         "header_sha256": sha(ROOT / "backend/LC2K/LC2KRecipePool.inc"),
         "oracle_sha256": sha(ROOT / "synthesis/workloads.py"),
+        "benchmark_proofs_sha256": {"masked-update-fused": sha(MASK_PROOF)},
         "llvm_commit": json.loads((ROOT / "configs/toolchain.json").read_text())["llvm"]["commit"],
-        "cases": {
-            workload: workloads.cases_for(workload, config["seed"], config["edge_inputs"],
-                                         config["random_inputs"]["full"])
-            for workload in config["workloads"]
-        },
+        "cases": cases,
     }
 
 
@@ -91,6 +100,7 @@ def compile_workload(name, policy, delta, forced, config, tools, directory, disc
         "static_instructions": len(program.code_addresses),
         "static_kernel_instructions": sum(pc >= program.symbols["kentry"] for pc in program.code_addresses),
         "static_spills": len(spills["spill"]), "static_reloads": len(spills["reload"]),
+        "static_nors": sum(program.words[pc] >> 22 & 7 == 1 for pc in program.code_addresses),
         "static_loads": sum(program.words[pc] >> 22 & 7 == 2 for pc in program.code_addresses),
         "static_stores": sum(program.words[pc] >> 22 & 7 == 3 for pc in program.code_addresses),
     }
@@ -103,17 +113,23 @@ def compile_workload(name, policy, delta, forced, config, tools, directory, disc
             "pressure": pressure}
 
 
+def eligible_recipes(records, operation, policy, delta):
+    choices = [r for r in records if r["operation"] == operation]
+    shortest = min(r["length"] for r in choices)
+    bound = shortest + (delta if policy == "register-first" else 0)
+    return [r for r in choices if r["length"] <= bound]
+
+
 def check_selection(compiled, discovered, records, policy, delta, forced):
     expected = []
     for instruction in discovered:
         if instruction["classification"] != "synthesis-eligible":
             continue
         site, key = instruction["site"], instruction["recipe_key"]
-        choices = [r for r in records if r["operation"] == key]
-        shortest = min(r["length"] for r in choices)
+        choices = eligible_recipes(records, key, policy, delta)
         forcing = forced is not None and forced.startswith(site + "=")
-        choices = [r for r in choices if r["length"] <= shortest + delta
-                   and (not forcing or r["id"] == forced.split("=")[1])]
+        if forcing:
+            choices = [r for r in choices if r["id"] == forced.split("=")[1]]
 
         def rank(r):
             length, demand = r["length"], r["demand_by_live_mask"][-1]
@@ -183,18 +199,19 @@ def main():
     tools = args.tools.resolve()
     jobs = []
     discovery = {}
-    sweep = config["candidate_sweep"]
+    sweeps = {name: sweep for sweep in config["candidate_sweeps"] for name in sweep["workloads"]}
     for name in config["workloads"]:
         ir = command([tools / "lc2k-prepare", "--discover", FIXTURES / f"{name}.ll"],
                      config["compiler_timeout_seconds"])
         ir.check_returncode()
         discovery[name] = json.loads(ir.stdout)
-        jobs += [(name, "count-first", 0, None), (name, "register-first", 0, None),
-                 (name, "register-first", config["delta"], None)]
-        if name in sweep["workloads"]:
+        jobs.append((name, "count-first", 0, None))
+        jobs.extend((name, "register-first", delta, None) for delta in config["register_first_deltas"])
+        if sweep := sweeps.get(name):
             site, = [i["site"] for i in discovery[name] if i["operation"] == sweep["operation"]]
-            jobs += [(name, "count-first", 0, f"{site}={r['id']}") for r in records
-                     if r["operation"] == sweep["operation"]]
+            policy, delta = sweep["policy"], sweep["delta"]
+            jobs.extend((name, policy, delta, f"{site}={r['id']}")
+                        for r in eligible_recipes(records, sweep["operation"], policy, delta))
     write_json(args.out / "discovery.json", discovery)
     compiler_version = command([tools / "llc", "--version"], config["compiler_timeout_seconds"])
     compiler_version.check_returncode()
@@ -207,6 +224,7 @@ def main():
     rows = []
     problems = []
     baselines = {}
+    unforced_selections = {}
     for number, (name, policy, delta, forced) in enumerate(jobs):
         tag = f"{name}-{policy}-d{delta}" + (f"-{forced.split('=')[1][:12]}" if forced else "")
         directory = args.out / tag
@@ -217,6 +235,14 @@ def main():
             compiled = compile_workload(name, policy, delta, forced, config, tools, directory, discovery[name])
             if compiled["status"] == "pass":
                 check_selection(compiled, discovery[name], records, policy, delta, forced)
+                key = (name, policy, delta)
+                ids = {row["site"]: row["id"] for row in compiled["selection"]}
+                if forced:
+                    site, candidate = forced.split("=")
+                    if ids != (unforced_selections[key] | {site: candidate}):
+                        raise ValueError("forced recipe changed selection at another site")
+                else:
+                    unforced_selections[key] = ids
                 if not forced and policy == "count-first":
                     baselines[name] = compiled
                 if policy == "register-first" and delta == 0:
@@ -224,7 +250,7 @@ def main():
                     if (baseline is None or baseline["assembly"] != compiled["assembly"] or
                             [r["id"] for r in baseline["selection"]] != [r["id"] for r in compiled["selection"]]):
                         raise ValueError("delta=0 changed selected IDs or assembly")
-                if name in sweep["workloads"] and name.endswith("-pressure"):
+                if name == "and-pressure":
                     through = [b["live_through_virtual"] for b in compiled["pressure"]["blocks"].values()
                                if b["name"] == "apply"]
                     if (len(through) != 1 or len(through[0]) < 6 or

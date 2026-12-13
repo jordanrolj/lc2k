@@ -11,7 +11,8 @@ import unittest
 
 from harness import assemble
 from harness.backend import wrap
-from synthesis import measure, recipes
+from synthesis import masked_update, measure, recipes
+from scripts.synthesis import MASK_PROOF
 from scripts import benchmark_synthesis as bench
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,9 +26,20 @@ class ProofTests(unittest.TestCase):
     def test_proofs_and_generated_header(self):
         records = recipes.replay(PROOFS, CONFIG, Z3)
         self.assertEqual(recipes.header(records), (ROOT / "backend/LC2K/LC2KRecipePool.inc").read_text())
-        self.assertEqual({r["operation"] for r in records}, {"and", "or", "mul:15"})
+        self.assertEqual({r["operation"] for r in records}, {"and", "or", "mul:15", "mul:4294967293"})
         for operation in ("and", "or", "mul:15"):
             self.assertGreater(len(recipes.frontier([r for r in records if r["operation"] == operation])), 1)
+
+    def test_fused_masked_update_replays_and_rejects_changed_ir(self):
+        record = json.loads(MASK_PROOF.read_text())
+        baseline = (bench.FIXTURES / "masked-update.ll").read_text()
+        fused = (bench.FIXTURES / "masked-update-fused.ll").read_text()
+        masked_update.replay(record, baseline, fused, CONFIG, Z3)
+        changed = fused.replace("or i32 %new0,", "or i32 %old0,", 1)
+        with self.assertRaisesRegex(ValueError, "IR differs from the proved sequence"):
+            masked_update.replay(record, baseline, changed, CONFIG, Z3)
+        with self.assertRaisesRegex(ValueError, "stale masked-update proof evidence"):
+            masked_update.replay({**record, "query": "(assert false)"}, baseline, fused, CONFIG, Z3)
 
     def test_stale_configuration_and_stale_query_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "stale proof bundle hashes"):
@@ -42,6 +54,21 @@ class ProofTests(unittest.TestCase):
         self.assertEqual(recipes.solve(Z3, bad["query"], CONFIG["solver_timeout_ms"]), "sat")
         with self.assertRaisesRegex(ValueError, "proof replay failed"):
             recipes.replay({**PROOFS, "recipes": [bad]}, CONFIG, Z3)
+
+    def test_import_rejects_a_false_candidate_without_changing_the_pool(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pool = Path(directory) / "pool.json"
+            candidates = Path(directory) / "candidates.json"
+            original = bench.PROOFS.read_bytes()
+            pool.write_bytes(original)
+            candidates.write_text(json.dumps({"candidates": [{"operation": "mul:23", "code": [["ADD", 0, 0]]}]}))
+            result = subprocess.run(
+                [os.sys.executable, str(ROOT / "scripts/synthesis.py"), "--z3", Z3, "--pool", str(pool),
+                 "import-candidates", str(candidates)], capture_output=True, text=True, timeout=30,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("proof replay failed", result.stderr)
+            self.assertEqual(pool.read_bytes(), original)
 
     def test_runtime_invariants_at_every_round(self):
         cap = recipes.MASK
@@ -81,6 +108,42 @@ class PipelineRejections(unittest.TestCase):
     def discover(self, source):
         return json.loads(subprocess.check_output([str(TOOLS / "lc2k-prepare"), "--discover",
                                                    str(bench.FIXTURES / source)], text=True))
+
+    def test_negative_constant_uses_verified_recipe_and_wraps(self):
+        source = "mul-neg3"
+        discovery = self.discover(f"{source}.ll")
+        self.assertEqual(discovery[0]["recipe_key"], "mul:4294967293")
+        self.assertFalse(discovery[0]["search_request"])
+        self.assertNotEqual(self.compile(f"{source}.ll").returncode, 0)
+        with tempfile.TemporaryDirectory() as directory:
+            compiled = bench.compile_workload(source, "count-first", 0, None,
+                                              json.loads(bench.CONFIG.read_text()), TOOLS,
+                                              Path(directory), discovery)
+            self.assertEqual(compiled["status"], "pass", compiled)
+            bench.check_selection(compiled, discovery, PROOFS["recipes"], "count-first", 0, None)
+            for x in (*recipes.EDGE, 7):
+                outcome = bench.test_case(compiled["assembly"], compiled["spills"], [],
+                                          {"args": [x], "memory": []}, (-3 * x & recipes.MASK, [], []), 1000)
+                self.assertEqual(outcome["status"], "pass", outcome)
+
+    def test_pressure_mul15_selects_the_longer_recipe_only_with_allowance(self):
+        source = "mul15-pressure"
+        discovery = self.discover(f"{source}.ll")
+        config = json.loads(bench.CONFIG.read_text())
+        choices = []
+        for policy, delta in (("count-first", 0), ("register-first", 0), ("register-first", 1)):
+            with tempfile.TemporaryDirectory() as directory:
+                compiled = bench.compile_workload(source, policy, delta, None, config, TOOLS,
+                                                  Path(directory), discovery)
+                self.assertEqual(compiled["status"], "pass", compiled)
+                bench.check_selection(compiled, discovery, PROOFS["recipes"], policy, delta, None)
+                selected, = compiled["selection"]
+                choices.append((selected, compiled["assembly"]))
+        short, zero, long = choices
+        self.assertEqual(short[0]["id"], zero[0]["id"])
+        self.assertEqual(short[1], zero[1])
+        self.assertEqual((short[0]["length"], short[0]["demand"]), (5, 3))
+        self.assertEqual((long[0]["length"], long[0]["demand"]), (6, 2))
 
     def test_missing_rule_is_discovered_and_rejected(self):
         op = self.discover("missing.ll")[0]
