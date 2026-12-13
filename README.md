@@ -117,38 +117,6 @@ The [benchmark report](results/synthesis/REPORT.md) includes the archived result
 See the [file guide](docs/FILE_GUIDE.md) for the source map and the
 [verification record](docs/STATUS.md) for tested configurations.
 
-## Extended instruction selection study
-
-The [extended study](extended/README.md) includes a larger verified recipe
-pool, proofs for the runtime multiply loop, and the compiler and simulator
-used for the extended benchmarks. Its pressure fixture shows how the longer
-`15×` recipe removed a spill store and reload. Its application benchmarks
-cover a fused masked update, an alternative multiply loop, a filter, and
-rolling hashes.
-
-Run the extended study from `extended/` with its own build directory and
-pinned solver. Follow the [Week 4 reproduction guide](extended/docs/WEEK4.md)
-to replay its proofs and regenerate the tables and figures. The setup above
-runs the compiler used in the final report, including its C benchmarks and
-cycle estimates. Each study uses the compiler and input manifest recorded in
-its results.
-
-- [Extended Week 2 synthesis](extended/docs/WEEK2.md)
-- [Extended Week 3 policy comparison](extended/docs/WEEK3.md)
-- [Extended Week 4 results](extended/results/week4/summary.md)
-- [Extended compiler trace](extended/results/week4/demo.md)
-
-After building the extended compiler, run the root timing model on its frozen
-`15×` pressure example from the repository root.
-
-```sh
-python3 scripts/extended_pressure_cycles.py
-```
-
-The example reproduces 30 versus 28 executed instructions and one versus zero
-spill store/reload pairs. The model estimates 40 versus 37 cycles at one-cycle
-memory latency and 60 versus 53 at three-cycle memory latency. [Timing output](results/integration/pressure-cycles.json)
-
 ## Final project deliverables
 
 - [Final project report](deliverables/report/lc2k-final-report.pdf) and
