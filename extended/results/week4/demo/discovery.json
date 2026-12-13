@@ -1,0 +1,258 @@
+{
+  "boundary": "lc2k-target-ir-before-generic-codegen",
+  "command": [
+    "lc2k-prepare",
+    "--discover",
+    "build/week4-reproduction.5MuwtA/report/demo/ir.ll"
+  ],
+  "exit_code": 0,
+  "observations": [
+    {
+      "basic_block": "entry",
+      "candidate_ids": [
+        "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+      ],
+      "constants": [
+        31
+      ],
+      "flags": [],
+      "function": "kernel",
+      "input_count": 1,
+      "instruction_index": 3,
+      "ir_opcode": "mul",
+      "native_match": false,
+      "occurrence_count": 1,
+      "operand_count": 2,
+      "operand_widths": [
+        32,
+        32
+      ],
+      "operands": [
+        "%initial0",
+        "31"
+      ],
+      "operation_key": "mul:31",
+      "reason": "",
+      "search_status": "verified_pool",
+      "status": "generated",
+      "word_bits": 32
+    },
+    {
+      "basic_block": "entry",
+      "candidate_ids": [
+        "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+      ],
+      "constants": [
+        31
+      ],
+      "flags": [],
+      "function": "kernel",
+      "input_count": 1,
+      "instruction_index": 6,
+      "ir_opcode": "mul",
+      "native_match": false,
+      "occurrence_count": 1,
+      "operand_count": 2,
+      "operand_widths": [
+        32,
+        32
+      ],
+      "operands": [
+        "%initial1",
+        "31"
+      ],
+      "operation_key": "mul:31",
+      "reason": "",
+      "search_status": "verified_pool",
+      "status": "generated",
+      "word_bits": 32
+    },
+    {
+      "basic_block": "entry",
+      "candidate_ids": [
+        "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+      ],
+      "constants": [
+        31
+      ],
+      "flags": [],
+      "function": "kernel",
+      "input_count": 1,
+      "instruction_index": 9,
+      "ir_opcode": "mul",
+      "native_match": false,
+      "occurrence_count": 1,
+      "operand_count": 2,
+      "operand_widths": [
+        32,
+        32
+      ],
+      "operands": [
+        "%next0",
+        "31"
+      ],
+      "operation_key": "mul:31",
+      "reason": "",
+      "search_status": "verified_pool",
+      "status": "generated",
+      "word_bits": 32
+    },
+    {
+      "basic_block": "entry",
+      "candidate_ids": [
+        "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+      ],
+      "constants": [
+        31
+      ],
+      "flags": [],
+      "function": "kernel",
+      "input_count": 1,
+      "instruction_index": 12,
+      "ir_opcode": "mul",
+      "native_match": false,
+      "occurrence_count": 1,
+      "operand_count": 2,
+      "operand_widths": [
+        32,
+        32
+      ],
+      "operands": [
+        "%next1",
+        "31"
+      ],
+      "operation_key": "mul:31",
+      "reason": "",
+      "search_status": "verified_pool",
+      "status": "generated",
+      "word_bits": 32
+    },
+    {
+      "basic_block": "entry",
+      "candidate_ids": [
+        "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+      ],
+      "constants": [
+        31
+      ],
+      "flags": [],
+      "function": "kernel",
+      "input_count": 1,
+      "instruction_index": 15,
+      "ir_opcode": "mul",
+      "native_match": false,
+      "occurrence_count": 1,
+      "operand_count": 2,
+      "operand_widths": [
+        32,
+        32
+      ],
+      "operands": [
+        "%next2",
+        "31"
+      ],
+      "operation_key": "mul:31",
+      "reason": "",
+      "search_status": "verified_pool",
+      "status": "generated",
+      "word_bits": 32
+    },
+    {
+      "basic_block": "entry",
+      "candidate_ids": [
+        "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+      ],
+      "constants": [
+        31
+      ],
+      "flags": [],
+      "function": "kernel",
+      "input_count": 1,
+      "instruction_index": 18,
+      "ir_opcode": "mul",
+      "native_match": false,
+      "occurrence_count": 1,
+      "operand_count": 2,
+      "operand_widths": [
+        32,
+        32
+      ],
+      "operands": [
+        "%next3",
+        "31"
+      ],
+      "operation_key": "mul:31",
+      "reason": "",
+      "search_status": "verified_pool",
+      "status": "generated",
+      "word_bits": 32
+    },
+    {
+      "basic_block": "entry",
+      "candidate_ids": [
+        "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+      ],
+      "constants": [
+        31
+      ],
+      "flags": [],
+      "function": "kernel",
+      "input_count": 1,
+      "instruction_index": 21,
+      "ir_opcode": "mul",
+      "native_match": false,
+      "occurrence_count": 1,
+      "operand_count": 2,
+      "operand_widths": [
+        32,
+        32
+      ],
+      "operands": [
+        "%next4",
+        "31"
+      ],
+      "operation_key": "mul:31",
+      "reason": "",
+      "search_status": "verified_pool",
+      "status": "generated",
+      "word_bits": 32
+    },
+    {
+      "basic_block": "entry",
+      "candidate_ids": [
+        "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+      ],
+      "constants": [
+        31
+      ],
+      "flags": [],
+      "function": "kernel",
+      "input_count": 1,
+      "instruction_index": 24,
+      "ir_opcode": "mul",
+      "native_match": false,
+      "occurrence_count": 1,
+      "operand_count": 2,
+      "operand_widths": [
+        32,
+        32
+      ],
+      "operands": [
+        "%next5",
+        "31"
+      ],
+      "operation_key": "mul:31",
+      "reason": "",
+      "search_status": "verified_pool",
+      "status": "generated",
+      "word_bits": 32
+    }
+  ],
+  "operation": "mul:31",
+  "regenerated_request": {
+    "occurrence_count": 8,
+    "operation_key": "mul:31"
+  },
+  "source_sha256": "5e9dcefcd709189c68094e7125901f5303aaab22527434e7f0a7c8de4c7ed22a",
+  "structured_requests": []
+}

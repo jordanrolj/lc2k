@@ -1,0 +1,7 @@
+(set-logic QF_BV)
+(set-option :timeout 2000)
+(define-fun v0 () (_ BitVec 32) #x00000000)
+(declare-fun v1 () (_ BitVec 32))
+(declare-fun v2 () (_ BitVec 32))
+(assert (distinct (= (bvxor v1 v2) v0) (= v1 v2)))
+(check-sat)

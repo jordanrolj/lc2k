@@ -1,0 +1,3063 @@
+{
+  "files": {
+    "backend/LC2K/CMakeLists.txt": "a777697207dbd9afbda11687ee253a672b08de922a150e325d9a0fe389bf94ce",
+    "backend/LC2K/LC2K.h": "6dc1789e83857ed8c7ea696123a75268ec5f0f1f1ecb82db06828135215172a7",
+    "backend/LC2K/LC2K.td": "e2df10f6f3abd86bd2468bf5cf742709e9ab65688a4f30576ab9adaa4ce87375",
+    "backend/LC2K/LC2KAsmPrinter.cpp": "121b03e0df7013874919a75b00cad916428019f9d9bfac711596012dd69dae79",
+    "backend/LC2K/LC2KGeneratedConfig.h.in": "89b9386946a11f5890d35d5bd5a34c141acdd52c7b8a4bd2cd79a7cf7f0ed797",
+    "backend/LC2K/LC2KGeneratedRules.cmake": "fdb79671cb62ef7064b56300df2ec8ce7708a796de02b587dbd6a7e1313bae79",
+    "backend/LC2K/LC2KISelDAGToDAG.cpp": "1da12850c05065663aa213123b5486dde1e7fb47c6c93bbced69c53f43bea611",
+    "backend/LC2K/LC2KISelLowering.cpp": "52e8428d56d091574e11fb6369edf0eb636a6aaa6b9b54780ca31aa3cb96c10e",
+    "backend/LC2K/LC2KInstrInfo.cpp": "b271ea089870a1c22bda9526c75840ab2f66e7d05cbf45f14a89e5bd4035b299",
+    "backend/LC2K/LC2KMul32.cpp": "69eef483ec9a995b4eb77f67fce6999d9f151e290e0214bea2b841b90593d80b",
+    "backend/LC2K/LC2KRecipes.cpp": "03d2bf40874e4c268c931b7ed9735f26e74d57b923c394faaf0298e36591f2d6",
+    "backend/LC2K/LC2KRecipes.h": "46be38f70ee9ff8225163460c8b267ee0e273363ca166d6f268a5235550e6dac",
+    "backend/LC2K/LC2KTargetMachine.cpp": "f9dfab95f33eafee83adfebaacc9248a92cc764b057a8ec65452c004c1a5ba5e",
+    "backend/LC2K/LC2KValidate.cpp": "6e7fb9b5e7647dc612f1750125c5ce50804b160a0317c5087e93540497bbc077",
+    "backend/LC2K/LC2KValidate.h": "21077b0141151d3212157de08ec322976a129a499a67ea3743b2164b13706c74",
+    "backend/LC2K/MCTargetDesc/CMakeLists.txt": "310b95c322ad0b92438300dad00d675d0b3016b7adf811dda88c51c849ca04fe",
+    "backend/LC2K/MCTargetDesc/LC2KMCTargetDesc.cpp": "c93be393db9d6cb45920089ca27444ad4ecac1b050176f7018363e1cf920ce96",
+    "backend/LC2K/TargetInfo/CMakeLists.txt": "bf8abd8914b4686fc4b7b463580cf43c2799fd3dad9f97645dd60cd12d921779",
+    "backend/LC2K/TargetInfo/LC2KTargetInfo.cpp": "cfcc2e5a7aff5cd11cb413db66fc16855146365d83f5fc0fd3e5f36969a1253a",
+    "backend/generated/manifest.json": "dde964d8151d7bbc2a84ac7c27be70316fbd5911b9713b3f409271c6f864681c",
+    "backend/patches/llc-input-contract.inc": "bedcceb44f32e1d820eca9c5242b57ba1078974c3d87081cca2f392fe9c5eba3",
+    "backend/patches/manifest.json": "2e8515a2540fb2af378f25a20b60da131fc661dcb6d3ce9ba969c5096026fee6",
+    "backend/tools/check_generated_export.py": "0f1a9600e6317783695646eb6a8cfd44fa029b3965dd5f19ccad8dc5d1dbf145",
+    "configs/toolchain.json": "e3aa325e7b20c475da9bb9d0b2b14e02e410c996068ba5c652913c215c6975e3",
+    "harness/__init__.py": "4f02a51efce9539027487f52e78b47c2f296a3a4509c9717b65d08debb7ba7ae",
+    "harness/assembler.py": "6bb4401edacba89a64eea3a3e6c41a4874e741a8b20dae8420e7b65d825e8f9f",
+    "harness/backend.py": "b42e89eaf26db6380d8c3b786bb06b4aee992fc8afaa6beb367f140d29485875",
+    "harness/benchmark_mir.py": "34a03b2ba09f0e7e57231100d8f06d6d565479b2b214f19ac992ba067e12eea8",
+    "harness/inputs.py": "aaeb459f0e5a6e9c92f88af16643e6e256a6ded6c0312df3f684fe22aec93f65",
+    "harness/metrics.py": "00cda2afe944557b856dbada9f53a964f7615c4278818e6c248bd294e349a705",
+    "harness/simulator.py": "0dfa524ceb0421d606b1c22dc7350787dc6536514563fabf9240fa1a840ea1c4",
+    "recipes/generated/pool.json": "24364ae9400672baddd7fbd990cfa997d53ae5237bca58bb55e8aeee7d6f5c08",
+    "results/week3/long-sequences.json": "969f5bc2b5de5dcaa794483b8d2c01d6c717b55f8349391748248f9ce17761b1",
+    "results/week3/pattern-exploration/bit-select.smt2": "18b363a701ac49417e0146e6c852655c76a243475cdaed2065d8a4bacae9cc59",
+    "results/week3/pattern-exploration/discovery.json": "970ceff1f743d6d67bbcf193b4e4d222045c536b7e245ead6c09574f1699f89a",
+    "results/week4/search-coverage.json": "82c5e2505746ac7c575fecd41c8cb964a47a985fca1fc33029559bbed868c334",
+    "scripts/apply_llvm_patches.py": "349a669177239848f6ff0ad0d24ee82077c8d3d98c5ddbe6e5aa8005a7c49e52",
+    "scripts/bench.py": "3e4bc207c01e39712c6e9f5abe8e9989d0e3e08137b4d916036b9c0f4fe5296a",
+    "scripts/bench_week4.py": "6ab1ca1a03dd92048c62c70ff271f856f54d6e57d958fbc58c2e79ef756a8468",
+    "scripts/build_llvm.py": "d600950ab13e155f43aaf864ccdf453be07abb226016786a56e87afa7a750d47",
+    "scripts/compare_patterns.py": "b7d58015a148647913b0cb822a8c39714fdd895e59914f88a3a4479ce81dad75",
+    "scripts/discover.py": "3123649db7eb388d8cce78da28d92de32ed3571f5e4c3b0b4cb8b487030e1732",
+    "scripts/verify_week4.py": "da9e17491272e47e3ab26772b815a11b73eadf6424fd34f38f218f125b3634d3",
+    "scripts/week4_mul.py": "b1a35d9b9f9eb323bdfb8cad27ce653682f659d0a3178cd060b0f00d2e426273",
+    "scripts/week4_workloads.py": "a20d277420377904f6a76db2977b6b30966636331bbcc7488e02a5d5b9b1a958"
+  },
+  "pool_hash": "165913b92b6790800a8c375c72bbd5846fb0a527102d67f28db7268a783117fe",
+  "schema_version": 1,
+  "settings": {
+    "abi": {
+      "allocatable": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "frame_base_word": 61440,
+      "inputs": [
+        1,
+        2,
+        3
+      ],
+      "reserved": [
+        0,
+        5,
+        7
+      ],
+      "return": 1
+    },
+    "global_seed_base": 58307,
+    "input_seed_base": 583,
+    "max_steps": 100000,
+    "mir_stops": {
+      "allocated.mir": "-stop-after=stackmap-liveness",
+      "scheduled.mir": "-stop-before=greedy"
+    },
+    "opt_flags": [
+      "-march=lc2k",
+      "-verify-machineinstrs",
+      "-O2",
+      "-lc2k-synth"
+    ],
+    "pipeline": "SelectionDAG and LLVM optimized codegen with greedy register allocation",
+    "policies": [
+      [
+        "synth-count",
+        0
+      ],
+      [
+        "synth-regs",
+        0
+      ],
+      [
+        "synth-regs",
+        1
+      ],
+      [
+        "synth-regs",
+        2
+      ]
+    ],
+    "preservation": "all recipe inputs",
+    "program_boundary": "wrapper entry through its HALT, excluding data from static code size",
+    "random_inputs_per_workload": {
+      "full": 1000,
+      "smoke": 100
+    },
+    "timed_compiles": 5,
+    "timing": "serial warm filesystem, one warm-up process then five fresh llc processes"
+  },
+  "suites": {
+    "full": [
+      {
+        "cases": 1007,
+        "family": "mask",
+        "input_hash": "fb3f3f05973df63b266b14bd445b9e1cbc3d7ee8256f9fd709485a934d237628",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or"
+        ],
+        "oracle_hash": "266601a66071f922245be6f699b142479a43c957a35bc61e395469d98ef33584",
+        "shape": null,
+        "source_hash": "9210d416a482080b9c8ed55131e761b6fb40ba3586c68cde05e853387b798031",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mask-4-separate"
+      },
+      {
+        "cases": 1007,
+        "family": "mask",
+        "input_hash": "fb3f3f05973df63b266b14bd445b9e1cbc3d7ee8256f9fd709485a934d237628",
+        "llvm_recipe_keys": [],
+        "oracle_hash": "266601a66071f922245be6f699b142479a43c957a35bc61e395469d98ef33584",
+        "shape": null,
+        "source_hash": "821eda9850dacb6eec71f3aaddf382903cc476fa6e07ec657e6464df17c90565",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ]
+        ],
+        "workload": "mask-4-fused"
+      },
+      {
+        "cases": 1007,
+        "family": "mask",
+        "input_hash": "6249aec13fce0fbc819073c46cf1fcef39e1992fae5315eebe6df51dc1bce85b",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or"
+        ],
+        "oracle_hash": "70efe6a97694a17e2ab53f1e41f5445b3ebc36f33b10fbaf11c60567b0e486a6",
+        "shape": null,
+        "source_hash": "aae0364aedda151e35fed2973d80819489c8b165e83c638863cbd6dd0804d46a",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mask-8-separate"
+      },
+      {
+        "cases": 1007,
+        "family": "mask",
+        "input_hash": "6249aec13fce0fbc819073c46cf1fcef39e1992fae5315eebe6df51dc1bce85b",
+        "llvm_recipe_keys": [],
+        "oracle_hash": "70efe6a97694a17e2ab53f1e41f5445b3ebc36f33b10fbaf11c60567b0e486a6",
+        "shape": null,
+        "source_hash": "db9b7a4d084b210a248a81ee179125f249d11fa85b763b1afd5888eb79c9f15b",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ]
+        ],
+        "workload": "mask-8-fused"
+      },
+      {
+        "cases": 1007,
+        "family": "runtime",
+        "input_hash": "2f61f11b53dece3ab1cea8bba0c79439fabc93114760586217e80d060eba7ac0",
+        "llvm_recipe_keys": [
+          "and",
+          "and"
+        ],
+        "oracle_hash": "cf37586cdd1cf337f9cd9828b336814caed529c2a7c17c5a7aa664b7363b4f38",
+        "shape": null,
+        "source_hash": "554284e22a74ec51c6f7d26f7e9a9958e1925ed190ba4acdcc41d60b17cebf8c",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "dot-2-one-bit"
+      },
+      {
+        "cases": 1007,
+        "family": "runtime",
+        "input_hash": "2f61f11b53dece3ab1cea8bba0c79439fabc93114760586217e80d060eba7ac0",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "cf37586cdd1cf337f9cd9828b336814caed529c2a7c17c5a7aa664b7363b4f38",
+        "shape": null,
+        "source_hash": "9e7f065d8d45bd638f11eeb80361ace00a7fda371318f3105075ab1bb1568545",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ]
+        ],
+        "workload": "dot-2-two-bit"
+      },
+      {
+        "cases": 1007,
+        "family": "runtime",
+        "input_hash": "d854480912c1ea4a7032c96106e84f3b14b12765ead00f6e71b16a0f11702dfe",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "01c050e46d84b5fa7c5e4add4e55cdb8d603831776b2a548750fac133100686b",
+        "shape": null,
+        "source_hash": "422b56978d012146add2017d8341eba20aecdce6f8da64e9b4df52720ae180a4",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "dot-4-one-bit"
+      },
+      {
+        "cases": 1007,
+        "family": "runtime",
+        "input_hash": "d854480912c1ea4a7032c96106e84f3b14b12765ead00f6e71b16a0f11702dfe",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "01c050e46d84b5fa7c5e4add4e55cdb8d603831776b2a548750fac133100686b",
+        "shape": null,
+        "source_hash": "27a13b324b5880ae2fd5f6936db309f483dda513b90c8732e3855c86eaf44e8e",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ]
+        ],
+        "workload": "dot-4-two-bit"
+      },
+      {
+        "cases": 1007,
+        "family": "sparse",
+        "input_hash": "76e55c5f8017271c42a3ab4b4e11acb4432b4638875e16f0e113095417495f69",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "5d9e25f018e40718d3c30533d1a105609a387291f389c9eea28ac0ca93109ce7",
+        "shape": null,
+        "source_hash": "409efe89a7e1fe97864e89ac7d7359edcfc3be3076e68abdaaa60602a437b9e6",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z0-dense"
+      },
+      {
+        "cases": 1007,
+        "family": "sparse",
+        "input_hash": "76e55c5f8017271c42a3ab4b4e11acb4432b4638875e16f0e113095417495f69",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "5d9e25f018e40718d3c30533d1a105609a387291f389c9eea28ac0ca93109ce7",
+        "shape": null,
+        "source_hash": "6ed5d461a48d5c2186f16c6302366e4fbfd7a6be719547af1325c96da761ddbc",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z0-skip"
+      },
+      {
+        "cases": 1007,
+        "family": "sparse",
+        "input_hash": "6b119f20997b384ba80200ef068962deb4a806499bad933970cdeb516b950136",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "c50fbb6f343031bb7d8cc5e79a3fc9dbf27c06d0f5b96cca8d21cc231eb95a41",
+        "shape": null,
+        "source_hash": "409efe89a7e1fe97864e89ac7d7359edcfc3be3076e68abdaaa60602a437b9e6",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z2-dense"
+      },
+      {
+        "cases": 1007,
+        "family": "sparse",
+        "input_hash": "6b119f20997b384ba80200ef068962deb4a806499bad933970cdeb516b950136",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "c50fbb6f343031bb7d8cc5e79a3fc9dbf27c06d0f5b96cca8d21cc231eb95a41",
+        "shape": null,
+        "source_hash": "6ed5d461a48d5c2186f16c6302366e4fbfd7a6be719547af1325c96da761ddbc",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z2-skip"
+      },
+      {
+        "cases": 1007,
+        "family": "sparse",
+        "input_hash": "9a84fd0b2a7ff1a7a133db4f1ee193e74a83ab08e5538fd749c767c5f3cb4096",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "c582b2e53cb935287fc290451e60494104b8d4be9c9b2d24ca06154e379add2f",
+        "shape": null,
+        "source_hash": "409efe89a7e1fe97864e89ac7d7359edcfc3be3076e68abdaaa60602a437b9e6",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z4-dense"
+      },
+      {
+        "cases": 1007,
+        "family": "sparse",
+        "input_hash": "9a84fd0b2a7ff1a7a133db4f1ee193e74a83ab08e5538fd749c767c5f3cb4096",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "c582b2e53cb935287fc290451e60494104b8d4be9c9b2d24ca06154e379add2f",
+        "shape": null,
+        "source_hash": "6ed5d461a48d5c2186f16c6302366e4fbfd7a6be719547af1325c96da761ddbc",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z4-skip"
+      },
+      {
+        "cases": 1007,
+        "family": "sparse",
+        "input_hash": "6a810d52420626b1bccb9589d5228a48b9e57897196c09e79095c5d162a489ac",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "abafd2db1fe9a4c9945b4c276bf2d9f9010b0f8aab70f9d37db981a88e73e27e",
+        "shape": null,
+        "source_hash": "409efe89a7e1fe97864e89ac7d7359edcfc3be3076e68abdaaa60602a437b9e6",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z6-dense"
+      },
+      {
+        "cases": 1007,
+        "family": "sparse",
+        "input_hash": "6a810d52420626b1bccb9589d5228a48b9e57897196c09e79095c5d162a489ac",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "abafd2db1fe9a4c9945b4c276bf2d9f9010b0f8aab70f9d37db981a88e73e27e",
+        "shape": null,
+        "source_hash": "6ed5d461a48d5c2186f16c6302366e4fbfd7a6be719547af1325c96da761ddbc",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z6-skip"
+      },
+      {
+        "cases": 1007,
+        "family": "sparse",
+        "input_hash": "06da1f0402a148d314fe510a6c769d75e059ee6ab4cb8785c14332cd86535a3f",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "d3dadfd7860798847f86721b6e62adb6bbba7154be1e29e630d6eb4744ab9371",
+        "shape": null,
+        "source_hash": "409efe89a7e1fe97864e89ac7d7359edcfc3be3076e68abdaaa60602a437b9e6",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z8-dense"
+      },
+      {
+        "cases": 1007,
+        "family": "sparse",
+        "input_hash": "06da1f0402a148d314fe510a6c769d75e059ee6ab4cb8785c14332cd86535a3f",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "d3dadfd7860798847f86721b6e62adb6bbba7154be1e29e630d6eb4744ab9371",
+        "shape": null,
+        "source_hash": "6ed5d461a48d5c2186f16c6302366e4fbfd7a6be719547af1325c96da761ddbc",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z8-skip"
+      },
+      {
+        "cases": 1007,
+        "family": "filter",
+        "input_hash": "1360bbd48be4aeb215b3311ced66ab6a416c006f76ae4e08177c15bc9a41c6df",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "e1ca2ca5f2446ea85741948eb362bc0994be9c50b1e1cb4314185ea128f95390",
+        "shape": null,
+        "source_hash": "a1dbafa60d4657c244085f7822d591c3238c56bbed108ddd79c0ea454b111ea0",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "filter-3tap-2out-one-bit"
+      },
+      {
+        "cases": 1007,
+        "family": "filter",
+        "input_hash": "1360bbd48be4aeb215b3311ced66ab6a416c006f76ae4e08177c15bc9a41c6df",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "e1ca2ca5f2446ea85741948eb362bc0994be9c50b1e1cb4314185ea128f95390",
+        "shape": null,
+        "source_hash": "3d9f96a974959be1bd19ed5964179e671a1dde0d584232590f019658006c0e4f",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ]
+        ],
+        "workload": "filter-3tap-2out-two-bit"
+      },
+      {
+        "cases": 1007,
+        "family": "hash",
+        "input_hash": "58ee360a54c633565a6c714e6ee23d09f6b26f988c3cb0025fde708e284ab199",
+        "llvm_recipe_keys": [
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31"
+        ],
+        "oracle_hash": "4c3ae154242252846a0056c2be0179a7cfb3599c3252f243699a6ee7284e8d7e",
+        "shape": null,
+        "source_hash": "cbfa096a9fc4957a46e8b39384dc1ddfcdce7128661c5c634a6d78ef326d9dd4",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "hash31-single"
+      },
+      {
+        "cases": 1007,
+        "family": "hash",
+        "input_hash": "88e3d56c8b8b284c092e53fc93818fd09e814f6e32bdb529c83097426c9d5feb",
+        "llvm_recipe_keys": [
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31"
+        ],
+        "oracle_hash": "51c423051463c8aed7bb57b1394789c530a91c724ba6afd990da9773c892756e",
+        "shape": null,
+        "source_hash": "5e9dcefcd709189c68094e7125901f5303aaab22527434e7f0a7c8de4c7ed22a",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "hash31-interleaved"
+      },
+      {
+        "cases": 1050,
+        "family": "control",
+        "input_hash": "1e112382265fb8c85a0b3e5576591882b5f650396edc4377af1f7393c9ba2fe7",
+        "llvm_recipe_keys": [
+          "mul:15"
+        ],
+        "oracle_hash": "ae80ad8c244c8bfeadb7e1cdbe1b03dc501a6a0dcb5250afed031e2d1cbe335b",
+        "shape": "pressure-4",
+        "source_hash": "8c3a651808cdef43d45bb03d15c5c0ba8387cfb2d8f871850ef459a51d97d2c4",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "pressure-15"
+      },
+      {
+        "cases": 1050,
+        "family": "control",
+        "input_hash": "864fef78aeec246bb967214b3fabc2ed6178c0b4b6d0e2b93b4d75416937db05",
+        "llvm_recipe_keys": [
+          "mul:63"
+        ],
+        "oracle_hash": "a6a84d1017c9293613238a0e7231f0b3af17249875d713a8b7c422dcd45c3e2e",
+        "shape": "pressure-5",
+        "source_hash": "e05d8f5f6418da335501c08adaa4ae63eea8919d37b8363bd87576b692ee3502",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "pressure-63"
+      },
+      {
+        "cases": 1115,
+        "family": "multiply-context",
+        "input_hash": "df20800388e427e6e68c304fe7e76c4e5020ff5cc54f17b2684ae26003de21da",
+        "llvm_recipe_keys": [
+          "and"
+        ],
+        "oracle_hash": "32f4431f5d634654749a52546df9184052ca6bbdb10d5380e66be4d4c0ec3dae",
+        "shape": "structured",
+        "source_hash": "7d1c7cbb42daa037ca44a99aef65cb6f5e29d7553386597c0f92c3670ecb4ade",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mul-variable"
+      },
+      {
+        "cases": 1115,
+        "family": "multiply-context",
+        "input_hash": "df20800388e427e6e68c304fe7e76c4e5020ff5cc54f17b2684ae26003de21da",
+        "llvm_recipe_keys": [
+          "and"
+        ],
+        "oracle_hash": "5900329f0539d8a49f37d35380d9053f5fe06380643df50d1cf7d6a2d12d9bd5",
+        "shape": "structured",
+        "source_hash": "fe22a7a35ffeb14bac63d70906d35bc19af85c7c435274d07efa69dac9611756",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mul-variable-reuse"
+      },
+      {
+        "cases": 1115,
+        "family": "multiply-context",
+        "input_hash": "54e71ff9151f8e9bdd00515b7cc40411766cc9518e6945d53ac16bdcf14b4b8a",
+        "llvm_recipe_keys": [
+          "and"
+        ],
+        "oracle_hash": "458b56011fb1b27ca121d02b3be6d07a3c0811cf1497e54e042443af2ebf8479",
+        "shape": "structured",
+        "source_hash": "c9a6be988af936e5834e586ee8be7131b962f8a01f0d63e3ad834a1bce171b7a",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mul-variable-live"
+      },
+      {
+        "cases": 1115,
+        "family": "multiply-context",
+        "input_hash": "16d7ff6e2a0e62169ceab09b3d2d1950dc9e2d96db0d7cbb191cdf08b069770b",
+        "llvm_recipe_keys": [
+          "and"
+        ],
+        "oracle_hash": "89788228ccc68b317dc4a19db21c96864d4765a3c37d2368ceaf758e06755c07",
+        "shape": "structured",
+        "source_hash": "64725e7a7abdb88d1064d6d48d26183c1662d94f3cc047d46eed6e36036b2464",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mul-variable-extra-live"
+      },
+      {
+        "cases": 1007,
+        "family": "sweep",
+        "input_hash": "9cd77009367c1914b38340b4b0280021b77bbe2a642a2ecb1eec4cfe494c4ddf",
+        "llvm_recipe_keys": [
+          "mul:15"
+        ],
+        "oracle_hash": "b87234d08addb7f5421c4c2881b0a9ae4fd0e049a7585107701a21cbc7559f65",
+        "shape": null,
+        "source_hash": "a2a1dc9a6bae445f6e48a8f44760c8d13fd147bff274a83f393b398afb381d95",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "139c621ec38413c1de46ac2b6c9c064eea03d9984bc05fc81068b0f363963c2f"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a2f2cb049861fe8124429bfd290ec94d82c1eae846c3d72f28058efae7d732c1"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d2f1251978745c2ed5185d067c3ea833aab019013e41ef53a29cfd7c8ce9e4ac"
+          ],
+          [
+            "synth-regs",
+            2,
+            "f94dcefbb00ae4c7d0484b312d1b194389db91e74cd1f1f4e0530f43f7b808b4"
+          ],
+          [
+            "synth-regs",
+            2,
+            "02f0678b61f127db6152f22ffe50f3080b688242dde3fb4caca35e9177205cfa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1e5decfffdadf766692bfc8b0353285d8bedd88bae8c7da4d3cf22e2d4a05d32"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1f7ff26fa30c9d9077db4c29e1c10fc4fc4f0da41788489456b5047d409ba92d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "651e427182da6a2e96228fae18011548b2dd61edc26955daec520722bca56439"
+          ],
+          [
+            "synth-regs",
+            2,
+            "7232b16f72e1903597ae92d68d739bf8c3209e0e99fc704c2f30cd38fd3c206e"
+          ],
+          [
+            "synth-regs",
+            2,
+            "735e0e61fa1a5a30f293f8a43d6d848b60d0f94cd9d76e943a64e19402f7bc30"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a08ac1f8d0d376aa8c7b8b6f9193d8aeeb2f64f11c1524b2b7d52889275cc701"
+          ],
+          [
+            "synth-regs",
+            2,
+            "be7dffef7517ee7fa0e8e96252e732f53b399d915dd2864e04c7c48aaed29efa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8"
+          ]
+        ],
+        "workload": "sweep-15-low"
+      },
+      {
+        "cases": 1007,
+        "family": "sweep",
+        "input_hash": "fc42c7f6f519cc374c602958c9c5c131e5d197576c7b505ab94ec7da80c6be50",
+        "llvm_recipe_keys": [
+          "mul:15"
+        ],
+        "oracle_hash": "b0f0c22e5d5eaeae154b4b755e4f923837a7a630ef7dd0d180e6d09fc31268b3",
+        "shape": null,
+        "source_hash": "23881a2bddbadc807731af3397cb50eaade619f9c7a6ea68fbd275d5bbde2491",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "139c621ec38413c1de46ac2b6c9c064eea03d9984bc05fc81068b0f363963c2f"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a2f2cb049861fe8124429bfd290ec94d82c1eae846c3d72f28058efae7d732c1"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d2f1251978745c2ed5185d067c3ea833aab019013e41ef53a29cfd7c8ce9e4ac"
+          ],
+          [
+            "synth-regs",
+            2,
+            "f94dcefbb00ae4c7d0484b312d1b194389db91e74cd1f1f4e0530f43f7b808b4"
+          ],
+          [
+            "synth-regs",
+            2,
+            "02f0678b61f127db6152f22ffe50f3080b688242dde3fb4caca35e9177205cfa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1e5decfffdadf766692bfc8b0353285d8bedd88bae8c7da4d3cf22e2d4a05d32"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1f7ff26fa30c9d9077db4c29e1c10fc4fc4f0da41788489456b5047d409ba92d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "651e427182da6a2e96228fae18011548b2dd61edc26955daec520722bca56439"
+          ],
+          [
+            "synth-regs",
+            2,
+            "7232b16f72e1903597ae92d68d739bf8c3209e0e99fc704c2f30cd38fd3c206e"
+          ],
+          [
+            "synth-regs",
+            2,
+            "735e0e61fa1a5a30f293f8a43d6d848b60d0f94cd9d76e943a64e19402f7bc30"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a08ac1f8d0d376aa8c7b8b6f9193d8aeeb2f64f11c1524b2b7d52889275cc701"
+          ],
+          [
+            "synth-regs",
+            2,
+            "be7dffef7517ee7fa0e8e96252e732f53b399d915dd2864e04c7c48aaed29efa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8"
+          ]
+        ],
+        "workload": "sweep-15-medium"
+      },
+      {
+        "cases": 1007,
+        "family": "sweep",
+        "input_hash": "e6fa443cda1855d66a0f8062bb044a3a4d220ca553c5a1ba92875d3fffb646a0",
+        "llvm_recipe_keys": [
+          "mul:15"
+        ],
+        "oracle_hash": "ee71d0780a0241d0de768c84a67c8cba4889be1a69a4637196e22218e18bb5b0",
+        "shape": null,
+        "source_hash": "20c021cd86a4dba33c3fdf2020cfd18668e663dc6777bf3e58d41a949ca327f3",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "139c621ec38413c1de46ac2b6c9c064eea03d9984bc05fc81068b0f363963c2f"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a2f2cb049861fe8124429bfd290ec94d82c1eae846c3d72f28058efae7d732c1"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d2f1251978745c2ed5185d067c3ea833aab019013e41ef53a29cfd7c8ce9e4ac"
+          ],
+          [
+            "synth-regs",
+            2,
+            "f94dcefbb00ae4c7d0484b312d1b194389db91e74cd1f1f4e0530f43f7b808b4"
+          ],
+          [
+            "synth-regs",
+            2,
+            "02f0678b61f127db6152f22ffe50f3080b688242dde3fb4caca35e9177205cfa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1e5decfffdadf766692bfc8b0353285d8bedd88bae8c7da4d3cf22e2d4a05d32"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1f7ff26fa30c9d9077db4c29e1c10fc4fc4f0da41788489456b5047d409ba92d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "651e427182da6a2e96228fae18011548b2dd61edc26955daec520722bca56439"
+          ],
+          [
+            "synth-regs",
+            2,
+            "7232b16f72e1903597ae92d68d739bf8c3209e0e99fc704c2f30cd38fd3c206e"
+          ],
+          [
+            "synth-regs",
+            2,
+            "735e0e61fa1a5a30f293f8a43d6d848b60d0f94cd9d76e943a64e19402f7bc30"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a08ac1f8d0d376aa8c7b8b6f9193d8aeeb2f64f11c1524b2b7d52889275cc701"
+          ],
+          [
+            "synth-regs",
+            2,
+            "be7dffef7517ee7fa0e8e96252e732f53b399d915dd2864e04c7c48aaed29efa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8"
+          ]
+        ],
+        "workload": "sweep-15-high"
+      },
+      {
+        "cases": 1007,
+        "family": "sweep",
+        "input_hash": "1996b4d9c7e79d61aad1ccf76976742d1e2b3ab61c119e8ce4b84782587f4589",
+        "llvm_recipe_keys": [
+          "mul:31"
+        ],
+        "oracle_hash": "f6f67091064a31ffff261ac7abd5aff281cdd34e36236e6a49d53e82727f3291",
+        "shape": null,
+        "source_hash": "bd5f5209b3fa740f1928f98d30acd5111f38297f5aa1b6ff0fcd0ffdada4a43e",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6b6c94f234dcff2676715ef240e66fe2963c6763f1e1584831a85838db4a45f0"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8508150e4d08dfb5fd3b03adffefc4575c2e2d253cdd30336d21530d9d06fb3d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8afb9bcf0a6c1328fcec799255b053de398687dfe5893c6b4e82e3968be9d2a3"
+          ]
+        ],
+        "workload": "sweep-31-low"
+      },
+      {
+        "cases": 1007,
+        "family": "sweep",
+        "input_hash": "abe00298d7900bd31f63d26e69f0eac0f0d7a869123f6d5370cef5bc1683fc8a",
+        "llvm_recipe_keys": [
+          "mul:31"
+        ],
+        "oracle_hash": "974764c3108b2309f5e9374e615db35868bf15b086bd9241bad30d8f460ba698",
+        "shape": null,
+        "source_hash": "7e37aa930f3d164a47b3cfc301bdff3f8222fe6ffde87102da72a6fcdf8b2bde",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6b6c94f234dcff2676715ef240e66fe2963c6763f1e1584831a85838db4a45f0"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8508150e4d08dfb5fd3b03adffefc4575c2e2d253cdd30336d21530d9d06fb3d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8afb9bcf0a6c1328fcec799255b053de398687dfe5893c6b4e82e3968be9d2a3"
+          ]
+        ],
+        "workload": "sweep-31-medium"
+      },
+      {
+        "cases": 1007,
+        "family": "sweep",
+        "input_hash": "74ea1f5c80c35ed202723b1c7bcfb4b61da550f54d6363fb8b5aa952874d9256",
+        "llvm_recipe_keys": [
+          "mul:31"
+        ],
+        "oracle_hash": "d9e716e178f944a96df6357a7e1bd7cf433c8fd6c59c72f66baada5349767fe5",
+        "shape": null,
+        "source_hash": "4e68aa495cb9b4b9e9f36cf895586a47ee20babdce066314afbeb5eae48ca381",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6b6c94f234dcff2676715ef240e66fe2963c6763f1e1584831a85838db4a45f0"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8508150e4d08dfb5fd3b03adffefc4575c2e2d253cdd30336d21530d9d06fb3d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8afb9bcf0a6c1328fcec799255b053de398687dfe5893c6b4e82e3968be9d2a3"
+          ]
+        ],
+        "workload": "sweep-31-high"
+      },
+      {
+        "cases": 1007,
+        "family": "sweep",
+        "input_hash": "5a20d9d29f7d417ef6a169b3c1af56aae793fad5d5e69aa7f525b6bb0c8aca25",
+        "llvm_recipe_keys": [
+          "mul:63"
+        ],
+        "oracle_hash": "0d08cc2779651f62eb049f2ad9626af0721b2fabf25dc95185b933af409cd11d",
+        "shape": null,
+        "source_hash": "078a1c785cfce608ffcf1e6110aabfd4cd1d6aaab8e4411282745ee57b5d25f3",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1c3fab412f802632270027c667decd62d3c32059ea0653876f2c4207ff558789"
+          ],
+          [
+            "synth-regs",
+            2,
+            "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8"
+          ]
+        ],
+        "workload": "sweep-63-low"
+      },
+      {
+        "cases": 1007,
+        "family": "sweep",
+        "input_hash": "d7dbcfb457bbb153317e3e3741254011236857db7f363e430454c3ff562d802d",
+        "llvm_recipe_keys": [
+          "mul:63"
+        ],
+        "oracle_hash": "544d0bc4686dc504586297426c2dd15031a2e30210fcac2e6c1850446e36e4d9",
+        "shape": null,
+        "source_hash": "fdafd9c8185b0fdbccd6eba814e41c7fae96ac9b18953685c5ad1ff1c1b475bc",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1c3fab412f802632270027c667decd62d3c32059ea0653876f2c4207ff558789"
+          ],
+          [
+            "synth-regs",
+            2,
+            "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8"
+          ]
+        ],
+        "workload": "sweep-63-medium"
+      },
+      {
+        "cases": 1007,
+        "family": "sweep",
+        "input_hash": "24602ae9dc150d85b816c23ab6a2d79f2029f7d23013f1e50766a4208c4a7a43",
+        "llvm_recipe_keys": [
+          "mul:63"
+        ],
+        "oracle_hash": "bdc8a57c55806e1372bdfbb950bffead912d377f08be7d779d7ef3b48da1ab16",
+        "shape": null,
+        "source_hash": "cd76e93813180b1e5469c731acd5f14c15bf560829119925db8d42a24e1ef66b",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1c3fab412f802632270027c667decd62d3c32059ea0653876f2c4207ff558789"
+          ],
+          [
+            "synth-regs",
+            2,
+            "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8"
+          ]
+        ],
+        "workload": "sweep-63-high"
+      }
+    ],
+    "smoke": [
+      {
+        "cases": 107,
+        "family": "mask",
+        "input_hash": "6ac31543a5db9b9506edda2de848844c63b2773ab28b3a702d8e4be3b4f1ca33",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or"
+        ],
+        "oracle_hash": "61740314cfa32c463113e771b465a9042de6d42a051be1e14f07f2bc5eba5fc3",
+        "shape": null,
+        "source_hash": "9210d416a482080b9c8ed55131e761b6fb40ba3586c68cde05e853387b798031",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mask-4-separate"
+      },
+      {
+        "cases": 107,
+        "family": "mask",
+        "input_hash": "6ac31543a5db9b9506edda2de848844c63b2773ab28b3a702d8e4be3b4f1ca33",
+        "llvm_recipe_keys": [],
+        "oracle_hash": "61740314cfa32c463113e771b465a9042de6d42a051be1e14f07f2bc5eba5fc3",
+        "shape": null,
+        "source_hash": "821eda9850dacb6eec71f3aaddf382903cc476fa6e07ec657e6464df17c90565",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ]
+        ],
+        "workload": "mask-4-fused"
+      },
+      {
+        "cases": 107,
+        "family": "mask",
+        "input_hash": "9bd396f7297382ffbd375d9a824ebe46daa7941388a32d5403530e87eefa5008",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or",
+          "and",
+          "and",
+          "or"
+        ],
+        "oracle_hash": "f70bc680a690a5112b06cae61bfbd2b8ce1b70b40bc0ec066e6a7c3a42c5c487",
+        "shape": null,
+        "source_hash": "aae0364aedda151e35fed2973d80819489c8b165e83c638863cbd6dd0804d46a",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mask-8-separate"
+      },
+      {
+        "cases": 107,
+        "family": "mask",
+        "input_hash": "9bd396f7297382ffbd375d9a824ebe46daa7941388a32d5403530e87eefa5008",
+        "llvm_recipe_keys": [],
+        "oracle_hash": "f70bc680a690a5112b06cae61bfbd2b8ce1b70b40bc0ec066e6a7c3a42c5c487",
+        "shape": null,
+        "source_hash": "db9b7a4d084b210a248a81ee179125f249d11fa85b763b1afd5888eb79c9f15b",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ]
+        ],
+        "workload": "mask-8-fused"
+      },
+      {
+        "cases": 107,
+        "family": "runtime",
+        "input_hash": "02158850b8fdaa456bdd28ce2f1d44653088f677fd18064b286dd043b7b755c1",
+        "llvm_recipe_keys": [
+          "and",
+          "and"
+        ],
+        "oracle_hash": "62ee855c53e24d31993744382c80d71401f8fe3a112ab06a71d03e5f5c2a1683",
+        "shape": null,
+        "source_hash": "554284e22a74ec51c6f7d26f7e9a9958e1925ed190ba4acdcc41d60b17cebf8c",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "dot-2-one-bit"
+      },
+      {
+        "cases": 107,
+        "family": "runtime",
+        "input_hash": "02158850b8fdaa456bdd28ce2f1d44653088f677fd18064b286dd043b7b755c1",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "62ee855c53e24d31993744382c80d71401f8fe3a112ab06a71d03e5f5c2a1683",
+        "shape": null,
+        "source_hash": "9e7f065d8d45bd638f11eeb80361ace00a7fda371318f3105075ab1bb1568545",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ]
+        ],
+        "workload": "dot-2-two-bit"
+      },
+      {
+        "cases": 107,
+        "family": "runtime",
+        "input_hash": "d061b391339ef2a396c1833c17ec2a24b7ba597f7b90bfa00bdfd488081867b1",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "47ddc9d0645dfd605b2acad86d2f9012588df6fe2623cbd90c100795f7394557",
+        "shape": null,
+        "source_hash": "422b56978d012146add2017d8341eba20aecdce6f8da64e9b4df52720ae180a4",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "dot-4-one-bit"
+      },
+      {
+        "cases": 107,
+        "family": "runtime",
+        "input_hash": "d061b391339ef2a396c1833c17ec2a24b7ba597f7b90bfa00bdfd488081867b1",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "47ddc9d0645dfd605b2acad86d2f9012588df6fe2623cbd90c100795f7394557",
+        "shape": null,
+        "source_hash": "27a13b324b5880ae2fd5f6936db309f483dda513b90c8732e3855c86eaf44e8e",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ]
+        ],
+        "workload": "dot-4-two-bit"
+      },
+      {
+        "cases": 107,
+        "family": "sparse",
+        "input_hash": "df91a3147ba9a26441fe0f934d0408eb72831304286c33a8527d2604a0ee7c0e",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "cd3e6d5d1cb760163463cfaf8294c3de003168001476db5ac56510bdd8752562",
+        "shape": null,
+        "source_hash": "409efe89a7e1fe97864e89ac7d7359edcfc3be3076e68abdaaa60602a437b9e6",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z0-dense"
+      },
+      {
+        "cases": 107,
+        "family": "sparse",
+        "input_hash": "df91a3147ba9a26441fe0f934d0408eb72831304286c33a8527d2604a0ee7c0e",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "cd3e6d5d1cb760163463cfaf8294c3de003168001476db5ac56510bdd8752562",
+        "shape": null,
+        "source_hash": "6ed5d461a48d5c2186f16c6302366e4fbfd7a6be719547af1325c96da761ddbc",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z0-skip"
+      },
+      {
+        "cases": 107,
+        "family": "sparse",
+        "input_hash": "bd8c6f8e1c42661dfb2a3b1749b0e5ee91cfeb1a18460ff5c5906091e604d541",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "54fe4bcf7388590063110ae1069f61047e69f8cdbe2a592fa401bc0d5f32ace8",
+        "shape": null,
+        "source_hash": "409efe89a7e1fe97864e89ac7d7359edcfc3be3076e68abdaaa60602a437b9e6",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z2-dense"
+      },
+      {
+        "cases": 107,
+        "family": "sparse",
+        "input_hash": "bd8c6f8e1c42661dfb2a3b1749b0e5ee91cfeb1a18460ff5c5906091e604d541",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "54fe4bcf7388590063110ae1069f61047e69f8cdbe2a592fa401bc0d5f32ace8",
+        "shape": null,
+        "source_hash": "6ed5d461a48d5c2186f16c6302366e4fbfd7a6be719547af1325c96da761ddbc",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z2-skip"
+      },
+      {
+        "cases": 107,
+        "family": "sparse",
+        "input_hash": "e2b4e6ebe6487f2b81561b0d57985c0e834d01e82f2e9c8fb85c106ca9daf16c",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "ed9a52f62f40f3e6a94c26bbc4e889df75bc2dae0553f75ce69d3174d5e83f19",
+        "shape": null,
+        "source_hash": "409efe89a7e1fe97864e89ac7d7359edcfc3be3076e68abdaaa60602a437b9e6",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z4-dense"
+      },
+      {
+        "cases": 107,
+        "family": "sparse",
+        "input_hash": "e2b4e6ebe6487f2b81561b0d57985c0e834d01e82f2e9c8fb85c106ca9daf16c",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "ed9a52f62f40f3e6a94c26bbc4e889df75bc2dae0553f75ce69d3174d5e83f19",
+        "shape": null,
+        "source_hash": "6ed5d461a48d5c2186f16c6302366e4fbfd7a6be719547af1325c96da761ddbc",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z4-skip"
+      },
+      {
+        "cases": 107,
+        "family": "sparse",
+        "input_hash": "7e8bb54c33ff7337cad4d67a6f29217a88edb18dff6bfe2bd92299b2e8740663",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "5957320a21fc53e197f4368dac4d9e1a41e3d62306a547cd598a67ee6fd86555",
+        "shape": null,
+        "source_hash": "409efe89a7e1fe97864e89ac7d7359edcfc3be3076e68abdaaa60602a437b9e6",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z6-dense"
+      },
+      {
+        "cases": 107,
+        "family": "sparse",
+        "input_hash": "7e8bb54c33ff7337cad4d67a6f29217a88edb18dff6bfe2bd92299b2e8740663",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "5957320a21fc53e197f4368dac4d9e1a41e3d62306a547cd598a67ee6fd86555",
+        "shape": null,
+        "source_hash": "6ed5d461a48d5c2186f16c6302366e4fbfd7a6be719547af1325c96da761ddbc",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z6-skip"
+      },
+      {
+        "cases": 107,
+        "family": "sparse",
+        "input_hash": "b985ccdd20c45034f42e7eec7221d76214e619bd82e1bc4499b34dd054296061",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "4ade8a6bad5ea0a2fd591b1c83e68f86acc6654ca5c323f57d4deccedc11cc32",
+        "shape": null,
+        "source_hash": "409efe89a7e1fe97864e89ac7d7359edcfc3be3076e68abdaaa60602a437b9e6",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z8-dense"
+      },
+      {
+        "cases": 107,
+        "family": "sparse",
+        "input_hash": "b985ccdd20c45034f42e7eec7221d76214e619bd82e1bc4499b34dd054296061",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "4ade8a6bad5ea0a2fd591b1c83e68f86acc6654ca5c323f57d4deccedc11cc32",
+        "shape": null,
+        "source_hash": "6ed5d461a48d5c2186f16c6302366e4fbfd7a6be719547af1325c96da761ddbc",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "sparse-z8-skip"
+      },
+      {
+        "cases": 107,
+        "family": "filter",
+        "input_hash": "d22d94667f9379886cb669ff835449562e0837e70b1b9ae59f81afef4a2f1cce",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "9266c4e9297bc2bcd5a92fe0372335e83c4d6cb280865278786917d787da4adb",
+        "shape": null,
+        "source_hash": "a1dbafa60d4657c244085f7822d591c3238c56bbed108ddd79c0ea454b111ea0",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "filter-3tap-2out-one-bit"
+      },
+      {
+        "cases": 107,
+        "family": "filter",
+        "input_hash": "d22d94667f9379886cb669ff835449562e0837e70b1b9ae59f81afef4a2f1cce",
+        "llvm_recipe_keys": [
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and",
+          "and"
+        ],
+        "oracle_hash": "9266c4e9297bc2bcd5a92fe0372335e83c4d6cb280865278786917d787da4adb",
+        "shape": null,
+        "source_hash": "3d9f96a974959be1bd19ed5964179e671a1dde0d584232590f019658006c0e4f",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ]
+        ],
+        "workload": "filter-3tap-2out-two-bit"
+      },
+      {
+        "cases": 107,
+        "family": "hash",
+        "input_hash": "8d0a901911bf21fcde94fd2e283ce1ec7ec6ed0fa163d4a55a6dd2692b923505",
+        "llvm_recipe_keys": [
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31"
+        ],
+        "oracle_hash": "f37baaad22ad812d8ef84778d8815492a8b5314270556d2db55d2e704716bb8b",
+        "shape": null,
+        "source_hash": "cbfa096a9fc4957a46e8b39384dc1ddfcdce7128661c5c634a6d78ef326d9dd4",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "hash31-single"
+      },
+      {
+        "cases": 107,
+        "family": "hash",
+        "input_hash": "1a98a7efb487a78e3dc31e37ba81c0624c3fa1ae7936598c69659e13d4d0a4c8",
+        "llvm_recipe_keys": [
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31",
+          "mul:31"
+        ],
+        "oracle_hash": "3a16aada9d4a0ea40e689ac19e99ce8327cc22122e8e62970381d38015364dff",
+        "shape": null,
+        "source_hash": "5e9dcefcd709189c68094e7125901f5303aaab22527434e7f0a7c8de4c7ed22a",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "hash31-interleaved"
+      },
+      {
+        "cases": 150,
+        "family": "control",
+        "input_hash": "4c670768dc5a84d47224c0dc421913660e6a9010624b62f0ee8c2e7358069050",
+        "llvm_recipe_keys": [
+          "mul:15"
+        ],
+        "oracle_hash": "d435abb4da21ae7c26be9241b2c7eebb8649f5223b82d123e758abf47b53660c",
+        "shape": "pressure-4",
+        "source_hash": "8c3a651808cdef43d45bb03d15c5c0ba8387cfb2d8f871850ef459a51d97d2c4",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "pressure-15"
+      },
+      {
+        "cases": 150,
+        "family": "control",
+        "input_hash": "515b89a904dfb4b28f1421d3c48bedc5bafb8e4f0e00738433db4945cde8bef9",
+        "llvm_recipe_keys": [
+          "mul:63"
+        ],
+        "oracle_hash": "b5ec84e54c0ef30e9563721234fa4de77b701cdef2ac9b24691fb820b7020a75",
+        "shape": "pressure-5",
+        "source_hash": "e05d8f5f6418da335501c08adaa4ae63eea8919d37b8363bd87576b692ee3502",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "pressure-63"
+      },
+      {
+        "cases": 215,
+        "family": "multiply-context",
+        "input_hash": "b0c197aa4473bb7c240a9de8e75adceac91cb820267953942cdd3f16b0ca4200",
+        "llvm_recipe_keys": [
+          "and"
+        ],
+        "oracle_hash": "e40d728b42f59086dd4b341d4cf4855bbedaf1912c4176158dda3e3e135fe055",
+        "shape": "structured",
+        "source_hash": "7d1c7cbb42daa037ca44a99aef65cb6f5e29d7553386597c0f92c3670ecb4ade",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mul-variable"
+      },
+      {
+        "cases": 215,
+        "family": "multiply-context",
+        "input_hash": "b0c197aa4473bb7c240a9de8e75adceac91cb820267953942cdd3f16b0ca4200",
+        "llvm_recipe_keys": [
+          "and"
+        ],
+        "oracle_hash": "5722ed4b1236e7d71aac7af2a575efd98035eca4b714e6fed2c5d323cefda235",
+        "shape": "structured",
+        "source_hash": "fe22a7a35ffeb14bac63d70906d35bc19af85c7c435274d07efa69dac9611756",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mul-variable-reuse"
+      },
+      {
+        "cases": 215,
+        "family": "multiply-context",
+        "input_hash": "06ead6b6d20f572404e3f2fe254d8c05045810997585410ed087c0acc29e3350",
+        "llvm_recipe_keys": [
+          "and"
+        ],
+        "oracle_hash": "6b858370725bc802705a0d4d85cd39cd2fee63fd604265e769ba3372f328fad2",
+        "shape": "structured",
+        "source_hash": "c9a6be988af936e5834e586ee8be7131b962f8a01f0d63e3ad834a1bce171b7a",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mul-variable-live"
+      },
+      {
+        "cases": 215,
+        "family": "multiply-context",
+        "input_hash": "e25e6898186e5e673b9abb250a5d885d40af5296678962dfe5e0cf7239817099",
+        "llvm_recipe_keys": [
+          "and"
+        ],
+        "oracle_hash": "809dc6215fc8556a333929c7bbcd14f8e7c679f69bc11ebb72bf115d12da4501",
+        "shape": "structured",
+        "source_hash": "64725e7a7abdb88d1064d6d48d26183c1662d94f3cc047d46eed6e36036b2464",
+        "variants": [
+          [
+            "synth-count",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            0,
+            null
+          ],
+          [
+            "synth-regs",
+            1,
+            null
+          ],
+          [
+            "synth-regs",
+            2,
+            null
+          ]
+        ],
+        "workload": "mul-variable-extra-live"
+      },
+      {
+        "cases": 107,
+        "family": "sweep",
+        "input_hash": "97b5104493ae00b5ba861dda6495c99a301d4223b84c8e99ca65211987b8140a",
+        "llvm_recipe_keys": [
+          "mul:15"
+        ],
+        "oracle_hash": "fb3dcd5c5df9a8c7ab12a1a48ce5d54e404c363525a61230ccd9ad8ba24d1cae",
+        "shape": null,
+        "source_hash": "a2a1dc9a6bae445f6e48a8f44760c8d13fd147bff274a83f393b398afb381d95",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "139c621ec38413c1de46ac2b6c9c064eea03d9984bc05fc81068b0f363963c2f"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a2f2cb049861fe8124429bfd290ec94d82c1eae846c3d72f28058efae7d732c1"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d2f1251978745c2ed5185d067c3ea833aab019013e41ef53a29cfd7c8ce9e4ac"
+          ],
+          [
+            "synth-regs",
+            2,
+            "f94dcefbb00ae4c7d0484b312d1b194389db91e74cd1f1f4e0530f43f7b808b4"
+          ],
+          [
+            "synth-regs",
+            2,
+            "02f0678b61f127db6152f22ffe50f3080b688242dde3fb4caca35e9177205cfa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1e5decfffdadf766692bfc8b0353285d8bedd88bae8c7da4d3cf22e2d4a05d32"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1f7ff26fa30c9d9077db4c29e1c10fc4fc4f0da41788489456b5047d409ba92d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "651e427182da6a2e96228fae18011548b2dd61edc26955daec520722bca56439"
+          ],
+          [
+            "synth-regs",
+            2,
+            "7232b16f72e1903597ae92d68d739bf8c3209e0e99fc704c2f30cd38fd3c206e"
+          ],
+          [
+            "synth-regs",
+            2,
+            "735e0e61fa1a5a30f293f8a43d6d848b60d0f94cd9d76e943a64e19402f7bc30"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a08ac1f8d0d376aa8c7b8b6f9193d8aeeb2f64f11c1524b2b7d52889275cc701"
+          ],
+          [
+            "synth-regs",
+            2,
+            "be7dffef7517ee7fa0e8e96252e732f53b399d915dd2864e04c7c48aaed29efa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8"
+          ]
+        ],
+        "workload": "sweep-15-low"
+      },
+      {
+        "cases": 107,
+        "family": "sweep",
+        "input_hash": "530775ebba91b570f61d9d5d562be4ff4ddff449bc5764312d0628655e34c7ec",
+        "llvm_recipe_keys": [
+          "mul:15"
+        ],
+        "oracle_hash": "2a25c1e62fd64dbc0038283840f5e65a56f4a29e49ddbe1ca36cd9e7f063abce",
+        "shape": null,
+        "source_hash": "23881a2bddbadc807731af3397cb50eaade619f9c7a6ea68fbd275d5bbde2491",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "139c621ec38413c1de46ac2b6c9c064eea03d9984bc05fc81068b0f363963c2f"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a2f2cb049861fe8124429bfd290ec94d82c1eae846c3d72f28058efae7d732c1"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d2f1251978745c2ed5185d067c3ea833aab019013e41ef53a29cfd7c8ce9e4ac"
+          ],
+          [
+            "synth-regs",
+            2,
+            "f94dcefbb00ae4c7d0484b312d1b194389db91e74cd1f1f4e0530f43f7b808b4"
+          ],
+          [
+            "synth-regs",
+            2,
+            "02f0678b61f127db6152f22ffe50f3080b688242dde3fb4caca35e9177205cfa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1e5decfffdadf766692bfc8b0353285d8bedd88bae8c7da4d3cf22e2d4a05d32"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1f7ff26fa30c9d9077db4c29e1c10fc4fc4f0da41788489456b5047d409ba92d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "651e427182da6a2e96228fae18011548b2dd61edc26955daec520722bca56439"
+          ],
+          [
+            "synth-regs",
+            2,
+            "7232b16f72e1903597ae92d68d739bf8c3209e0e99fc704c2f30cd38fd3c206e"
+          ],
+          [
+            "synth-regs",
+            2,
+            "735e0e61fa1a5a30f293f8a43d6d848b60d0f94cd9d76e943a64e19402f7bc30"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a08ac1f8d0d376aa8c7b8b6f9193d8aeeb2f64f11c1524b2b7d52889275cc701"
+          ],
+          [
+            "synth-regs",
+            2,
+            "be7dffef7517ee7fa0e8e96252e732f53b399d915dd2864e04c7c48aaed29efa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8"
+          ]
+        ],
+        "workload": "sweep-15-medium"
+      },
+      {
+        "cases": 107,
+        "family": "sweep",
+        "input_hash": "711c2848c04d916e02be19d308bb3ea5ebec3c83efccbfde4e881e25ca5e1769",
+        "llvm_recipe_keys": [
+          "mul:15"
+        ],
+        "oracle_hash": "504275d165c30f3c686eec93872552545a645f945e6049ec8204c5da71f8d406",
+        "shape": null,
+        "source_hash": "20c021cd86a4dba33c3fdf2020cfd18668e663dc6777bf3e58d41a949ca327f3",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "139c621ec38413c1de46ac2b6c9c064eea03d9984bc05fc81068b0f363963c2f"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a2f2cb049861fe8124429bfd290ec94d82c1eae846c3d72f28058efae7d732c1"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d2f1251978745c2ed5185d067c3ea833aab019013e41ef53a29cfd7c8ce9e4ac"
+          ],
+          [
+            "synth-regs",
+            2,
+            "f94dcefbb00ae4c7d0484b312d1b194389db91e74cd1f1f4e0530f43f7b808b4"
+          ],
+          [
+            "synth-regs",
+            2,
+            "02f0678b61f127db6152f22ffe50f3080b688242dde3fb4caca35e9177205cfa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1e5decfffdadf766692bfc8b0353285d8bedd88bae8c7da4d3cf22e2d4a05d32"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1f7ff26fa30c9d9077db4c29e1c10fc4fc4f0da41788489456b5047d409ba92d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "651e427182da6a2e96228fae18011548b2dd61edc26955daec520722bca56439"
+          ],
+          [
+            "synth-regs",
+            2,
+            "7232b16f72e1903597ae92d68d739bf8c3209e0e99fc704c2f30cd38fd3c206e"
+          ],
+          [
+            "synth-regs",
+            2,
+            "735e0e61fa1a5a30f293f8a43d6d848b60d0f94cd9d76e943a64e19402f7bc30"
+          ],
+          [
+            "synth-regs",
+            2,
+            "a08ac1f8d0d376aa8c7b8b6f9193d8aeeb2f64f11c1524b2b7d52889275cc701"
+          ],
+          [
+            "synth-regs",
+            2,
+            "be7dffef7517ee7fa0e8e96252e732f53b399d915dd2864e04c7c48aaed29efa"
+          ],
+          [
+            "synth-regs",
+            2,
+            "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8"
+          ]
+        ],
+        "workload": "sweep-15-high"
+      },
+      {
+        "cases": 107,
+        "family": "sweep",
+        "input_hash": "e140ac43f47f44177e44f64107d619ba02e42ec33b2d245cbbb4729839d0b38a",
+        "llvm_recipe_keys": [
+          "mul:31"
+        ],
+        "oracle_hash": "0211773dab57cd66a9666ec90be5ce22051219e79d9a199806e52564db17dca9",
+        "shape": null,
+        "source_hash": "bd5f5209b3fa740f1928f98d30acd5111f38297f5aa1b6ff0fcd0ffdada4a43e",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6b6c94f234dcff2676715ef240e66fe2963c6763f1e1584831a85838db4a45f0"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8508150e4d08dfb5fd3b03adffefc4575c2e2d253cdd30336d21530d9d06fb3d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8afb9bcf0a6c1328fcec799255b053de398687dfe5893c6b4e82e3968be9d2a3"
+          ]
+        ],
+        "workload": "sweep-31-low"
+      },
+      {
+        "cases": 107,
+        "family": "sweep",
+        "input_hash": "b6814dda327b4cd1d219a5240d689efbb0fe074b15e565ea4d386b21ee408124",
+        "llvm_recipe_keys": [
+          "mul:31"
+        ],
+        "oracle_hash": "db9310dcbdfe83d1fd4cfdd46c4e255dee22af7c8021923c4c3e0c601e41a040",
+        "shape": null,
+        "source_hash": "7e37aa930f3d164a47b3cfc301bdff3f8222fe6ffde87102da72a6fcdf8b2bde",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6b6c94f234dcff2676715ef240e66fe2963c6763f1e1584831a85838db4a45f0"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8508150e4d08dfb5fd3b03adffefc4575c2e2d253cdd30336d21530d9d06fb3d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8afb9bcf0a6c1328fcec799255b053de398687dfe5893c6b4e82e3968be9d2a3"
+          ]
+        ],
+        "workload": "sweep-31-medium"
+      },
+      {
+        "cases": 107,
+        "family": "sweep",
+        "input_hash": "ee017ea92fe07a5a689874c35a68b81bd1f1329158d76fb24add2a36d2aeefde",
+        "llvm_recipe_keys": [
+          "mul:31"
+        ],
+        "oracle_hash": "3cef42ef6a8ad5b2b31996e7202de1127355ba34538b8b7429b4dc60f090f723",
+        "shape": null,
+        "source_hash": "4e68aa495cb9b4b9e9f36cf895586a47ee20babdce066314afbeb5eae48ca381",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6b6c94f234dcff2676715ef240e66fe2963c6763f1e1584831a85838db4a45f0"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8508150e4d08dfb5fd3b03adffefc4575c2e2d253cdd30336d21530d9d06fb3d"
+          ],
+          [
+            "synth-regs",
+            2,
+            "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a"
+          ],
+          [
+            "synth-regs",
+            2,
+            "8afb9bcf0a6c1328fcec799255b053de398687dfe5893c6b4e82e3968be9d2a3"
+          ]
+        ],
+        "workload": "sweep-31-high"
+      },
+      {
+        "cases": 107,
+        "family": "sweep",
+        "input_hash": "dc93a8e1d90810cbb2961790789f2c50cbb1c4e84071da1ea7e6a8ff37c65965",
+        "llvm_recipe_keys": [
+          "mul:63"
+        ],
+        "oracle_hash": "2b915c3ab54b279a48b07992f8e77ebdd23490f07ca3124783fcc302524f7946",
+        "shape": null,
+        "source_hash": "078a1c785cfce608ffcf1e6110aabfd4cd1d6aaab8e4411282745ee57b5d25f3",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1c3fab412f802632270027c667decd62d3c32059ea0653876f2c4207ff558789"
+          ],
+          [
+            "synth-regs",
+            2,
+            "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8"
+          ]
+        ],
+        "workload": "sweep-63-low"
+      },
+      {
+        "cases": 107,
+        "family": "sweep",
+        "input_hash": "a15399201f7b8b642dd50fd1fd2111f65c61803b8092c47422c639edbe0db505",
+        "llvm_recipe_keys": [
+          "mul:63"
+        ],
+        "oracle_hash": "ce26ac0d06665ab7170ec7681249ccd1c3516c5935b1573d53205c1457cafccd",
+        "shape": null,
+        "source_hash": "fdafd9c8185b0fdbccd6eba814e41c7fae96ac9b18953685c5ad1ff1c1b475bc",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1c3fab412f802632270027c667decd62d3c32059ea0653876f2c4207ff558789"
+          ],
+          [
+            "synth-regs",
+            2,
+            "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8"
+          ]
+        ],
+        "workload": "sweep-63-medium"
+      },
+      {
+        "cases": 107,
+        "family": "sweep",
+        "input_hash": "7d1d380b5da12c889f01a311962572d18cf87dd7cd5154573f2f2440eb2ba55f",
+        "llvm_recipe_keys": [
+          "mul:63"
+        ],
+        "oracle_hash": "1336c43416d98ca914fc552b859c547d26fae1550184f6ab04a275e63dea4f5e",
+        "shape": null,
+        "source_hash": "cd76e93813180b1e5469c731acd5f14c15bf560829119925db8d42a24e1ef66b",
+        "variants": [
+          [
+            "synth-regs",
+            2,
+            "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186"
+          ],
+          [
+            "synth-regs",
+            2,
+            "1c3fab412f802632270027c667decd62d3c32059ea0653876f2c4207ff558789"
+          ],
+          [
+            "synth-regs",
+            2,
+            "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8"
+          ]
+        ],
+        "workload": "sweep-63-high"
+      }
+    ]
+  },
+  "toolchain": {
+    "build": {
+      "assertions": true,
+      "configuration": "Release",
+      "default_jobs": 2,
+      "projects": [
+        "clang"
+      ],
+      "targets": [
+        "LC2K"
+      ]
+    },
+    "llvm": {
+      "archive_sha256": "ccd2521c73309446f3811ec78e5702e92c5fdf259ec4a82b067f7121da29db05",
+      "archive_url": "https://codeload.github.com/llvm/llvm-project/tar.gz/87f0227cb60147a26a1eeb4fb06e3b505e9c7261",
+      "commit": "87f0227cb60147a26a1eeb4fb06e3b505e9c7261",
+      "repository": "https://github.com/llvm/llvm-project.git",
+      "tag": "llvmorg-20.1.8",
+      "version": "20.1.8"
+    },
+    "python": {
+      "dependencies": [],
+      "minimum_version": "3.10"
+    },
+    "schema_version": 1
+  },
+  "z3_version": "5.1.0"
+}

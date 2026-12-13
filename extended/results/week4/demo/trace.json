@@ -1,0 +1,675 @@
+{
+  "discovery_occurrences": 8,
+  "input_hash": "88e3d56c8b8b284c092e53fc93818fd09e814f6e32bdb529c83097426c9d5feb",
+  "language": "controlled LLVM IR",
+  "paired_example": {
+    "allocator_reload_change": 0,
+    "allocator_spill_store_change": 0,
+    "executed_instruction_change_registers_minus_count": 8
+  },
+  "policies": {
+    "count": {
+      "candidate_id": "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39",
+      "cases": 1007,
+      "dynamic_totals": {
+        "allocator_loads": 0,
+        "allocator_stores": 0,
+        "constant_loads": 0,
+        "constant_stores": 0,
+        "dynamic_add": 66462,
+        "dynamic_allocator_reload_loads": 0,
+        "dynamic_allocator_spill_stores": 0,
+        "dynamic_beq": 0,
+        "dynamic_complete_program_instructions": 88616,
+        "dynamic_kernel_instructions": 81567,
+        "dynamic_loads": 15105,
+        "dynamic_nor": 0,
+        "dynamic_stores": 2014,
+        "executed_products": 0,
+        "global_loads": 10070,
+        "global_stores": 2014,
+        "multiply_header_visits": 0,
+        "other_loads": 0,
+        "other_stores": 0,
+        "wrapper_loads": 5035,
+        "wrapper_stores": 0
+      },
+      "example": {
+        "actual_memory": [
+          2105375876,
+          3705457989,
+          33686018,
+          50529027,
+          67372036,
+          84215045,
+          101058054,
+          117901063,
+          134744072,
+          151587081
+        ],
+        "expected_memory": [
+          2105375876,
+          3705457989,
+          33686018,
+          50529027,
+          67372036,
+          84215045,
+          101058054,
+          117901063,
+          134744072,
+          151587081
+        ],
+        "expected_return": 1515866569,
+        "input": {
+          "args": [
+            0
+          ],
+          "memory": [
+            0,
+            16843009,
+            33686018,
+            50529027,
+            67372036,
+            84215045,
+            101058054,
+            117901063,
+            134744072,
+            151587081
+          ]
+        },
+        "memory_provenance": {
+          "frame_slots_word_offsets": {},
+          "sites": [
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 14,
+              "word_offset": 93
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 22,
+              "word_offset": 95
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 24,
+              "word_offset": 94
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 39,
+              "word_offset": 96
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 41,
+              "word_offset": 97
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 57,
+              "word_offset": 98
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 59,
+              "word_offset": 99
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 75,
+              "word_offset": 100
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 77,
+              "word_offset": 101
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 86,
+              "word_offset": 102
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "store",
+              "pc": 88,
+              "word_offset": 94
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "store",
+              "pc": 89,
+              "word_offset": 93
+            }
+          ]
+        },
+        "metrics": {
+          "allocator_loads": 0,
+          "allocator_stores": 0,
+          "constant_loads": 0,
+          "constant_stores": 0,
+          "dynamic_add": 66,
+          "dynamic_allocator_reload_loads": 0,
+          "dynamic_allocator_spill_stores": 0,
+          "dynamic_beq": 0,
+          "dynamic_complete_program_instructions": 88,
+          "dynamic_kernel_instructions": 81,
+          "dynamic_loads": 15,
+          "dynamic_nor": 0,
+          "dynamic_stores": 2,
+          "executed_products": 0,
+          "global_loads": 10,
+          "global_stores": 2,
+          "multiply_header_visits": 0,
+          "other_loads": 0,
+          "other_stores": 0,
+          "wrapper_loads": 5,
+          "wrapper_stores": 0
+        },
+        "return_word": 1515866569
+      },
+      "extra_instructions": 0,
+      "llvm_selection_diagnostic": {
+        "boundary": "selectiondag-marker-lowering-before-allocation",
+        "candidate_id": "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39",
+        "extra_instructions": 0,
+        "instruction_count": 7,
+        "mode": "synth-count",
+        "operation_key": "mul:31",
+        "pool_hash": "165913b92b6790800a8c375c72bbd5846fb0a527102d67f28db7268a783117fe",
+        "preservation_mask": 1,
+        "register_demand": 3,
+        "selection_scope": "policy"
+      },
+      "local_instruction_count": 7,
+      "local_register_demand": 3,
+      "mode": "synth-count",
+      "preservation_mask": 1,
+      "scheduled_mir_peak_virtual_gprs": 4,
+      "static": {
+        "static_allocator_reload_loads": 0,
+        "static_allocator_spill_stores": 0,
+        "static_complete_program_instructions": 88,
+        "static_kernel_instructions": 81
+      }
+    },
+    "registers_delta_one": {
+      "candidate_id": "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a",
+      "cases": 1007,
+      "dynamic_totals": {
+        "allocator_loads": 0,
+        "allocator_stores": 0,
+        "constant_loads": 0,
+        "constant_stores": 0,
+        "dynamic_add": 58406,
+        "dynamic_allocator_reload_loads": 0,
+        "dynamic_allocator_spill_stores": 0,
+        "dynamic_beq": 0,
+        "dynamic_complete_program_instructions": 96672,
+        "dynamic_kernel_instructions": 89623,
+        "dynamic_loads": 15105,
+        "dynamic_nor": 16112,
+        "dynamic_stores": 2014,
+        "executed_products": 0,
+        "global_loads": 10070,
+        "global_stores": 2014,
+        "multiply_header_visits": 0,
+        "other_loads": 0,
+        "other_stores": 0,
+        "wrapper_loads": 5035,
+        "wrapper_stores": 0
+      },
+      "example": {
+        "actual_memory": [
+          2105375876,
+          3705457989,
+          33686018,
+          50529027,
+          67372036,
+          84215045,
+          101058054,
+          117901063,
+          134744072,
+          151587081
+        ],
+        "expected_memory": [
+          2105375876,
+          3705457989,
+          33686018,
+          50529027,
+          67372036,
+          84215045,
+          101058054,
+          117901063,
+          134744072,
+          151587081
+        ],
+        "expected_return": 1515866569,
+        "input": {
+          "args": [
+            0
+          ],
+          "memory": [
+            0,
+            16843009,
+            33686018,
+            50529027,
+            67372036,
+            84215045,
+            101058054,
+            117901063,
+            134744072,
+            151587081
+          ]
+        },
+        "memory_provenance": {
+          "frame_slots_word_offsets": {},
+          "sites": [
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 14,
+              "word_offset": 101
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 23,
+              "word_offset": 103
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 25,
+              "word_offset": 102
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 34,
+              "word_offset": 104
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 44,
+              "word_offset": 105
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 54,
+              "word_offset": 106
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 64,
+              "word_offset": 107
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 74,
+              "word_offset": 108
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 84,
+              "word_offset": 109
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 94,
+              "word_offset": 110
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "store",
+              "pc": 96,
+              "word_offset": 102
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "store",
+              "pc": 97,
+              "word_offset": 101
+            }
+          ]
+        },
+        "metrics": {
+          "allocator_loads": 0,
+          "allocator_stores": 0,
+          "constant_loads": 0,
+          "constant_stores": 0,
+          "dynamic_add": 58,
+          "dynamic_allocator_reload_loads": 0,
+          "dynamic_allocator_spill_stores": 0,
+          "dynamic_beq": 0,
+          "dynamic_complete_program_instructions": 96,
+          "dynamic_kernel_instructions": 89,
+          "dynamic_loads": 15,
+          "dynamic_nor": 16,
+          "dynamic_stores": 2,
+          "executed_products": 0,
+          "global_loads": 10,
+          "global_stores": 2,
+          "multiply_header_visits": 0,
+          "other_loads": 0,
+          "other_stores": 0,
+          "wrapper_loads": 5,
+          "wrapper_stores": 0
+        },
+        "return_word": 1515866569
+      },
+      "extra_instructions": 1,
+      "llvm_selection_diagnostic": {
+        "boundary": "selectiondag-marker-lowering-before-allocation",
+        "candidate_id": "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a",
+        "extra_instructions": 1,
+        "instruction_count": 8,
+        "mode": "synth-regs",
+        "operation_key": "mul:31",
+        "pool_hash": "165913b92b6790800a8c375c72bbd5846fb0a527102d67f28db7268a783117fe",
+        "preservation_mask": 1,
+        "register_demand": 2,
+        "selection_scope": "policy"
+      },
+      "local_instruction_count": 8,
+      "local_register_demand": 2,
+      "mode": "synth-regs",
+      "preservation_mask": 1,
+      "scheduled_mir_peak_virtual_gprs": 4,
+      "static": {
+        "static_allocator_reload_loads": 0,
+        "static_allocator_spill_stores": 0,
+        "static_complete_program_instructions": 96,
+        "static_kernel_instructions": 89
+      }
+    },
+    "tie_delta_zero": {
+      "candidate_id": "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39",
+      "cases": 1007,
+      "dynamic_totals": {
+        "allocator_loads": 0,
+        "allocator_stores": 0,
+        "constant_loads": 0,
+        "constant_stores": 0,
+        "dynamic_add": 66462,
+        "dynamic_allocator_reload_loads": 0,
+        "dynamic_allocator_spill_stores": 0,
+        "dynamic_beq": 0,
+        "dynamic_complete_program_instructions": 88616,
+        "dynamic_kernel_instructions": 81567,
+        "dynamic_loads": 15105,
+        "dynamic_nor": 0,
+        "dynamic_stores": 2014,
+        "executed_products": 0,
+        "global_loads": 10070,
+        "global_stores": 2014,
+        "multiply_header_visits": 0,
+        "other_loads": 0,
+        "other_stores": 0,
+        "wrapper_loads": 5035,
+        "wrapper_stores": 0
+      },
+      "example": {
+        "actual_memory": [
+          2105375876,
+          3705457989,
+          33686018,
+          50529027,
+          67372036,
+          84215045,
+          101058054,
+          117901063,
+          134744072,
+          151587081
+        ],
+        "expected_memory": [
+          2105375876,
+          3705457989,
+          33686018,
+          50529027,
+          67372036,
+          84215045,
+          101058054,
+          117901063,
+          134744072,
+          151587081
+        ],
+        "expected_return": 1515866569,
+        "input": {
+          "args": [
+            0
+          ],
+          "memory": [
+            0,
+            16843009,
+            33686018,
+            50529027,
+            67372036,
+            84215045,
+            101058054,
+            117901063,
+            134744072,
+            151587081
+          ]
+        },
+        "memory_provenance": {
+          "frame_slots_word_offsets": {},
+          "sites": [
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 14,
+              "word_offset": 93
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 22,
+              "word_offset": 95
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 24,
+              "word_offset": 94
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 39,
+              "word_offset": 96
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 41,
+              "word_offset": 97
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 57,
+              "word_offset": 98
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 59,
+              "word_offset": 99
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 75,
+              "word_offset": 100
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 77,
+              "word_offset": 101
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "load",
+              "pc": 86,
+              "word_offset": 102
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "store",
+              "pc": 88,
+              "word_offset": 94
+            },
+            {
+              "executions": 1,
+              "frame_index": null,
+              "kind": "global",
+              "operation": "store",
+              "pc": 89,
+              "word_offset": 93
+            }
+          ]
+        },
+        "metrics": {
+          "allocator_loads": 0,
+          "allocator_stores": 0,
+          "constant_loads": 0,
+          "constant_stores": 0,
+          "dynamic_add": 66,
+          "dynamic_allocator_reload_loads": 0,
+          "dynamic_allocator_spill_stores": 0,
+          "dynamic_beq": 0,
+          "dynamic_complete_program_instructions": 88,
+          "dynamic_kernel_instructions": 81,
+          "dynamic_loads": 15,
+          "dynamic_nor": 0,
+          "dynamic_stores": 2,
+          "executed_products": 0,
+          "global_loads": 10,
+          "global_stores": 2,
+          "multiply_header_visits": 0,
+          "other_loads": 0,
+          "other_stores": 0,
+          "wrapper_loads": 5,
+          "wrapper_stores": 0
+        },
+        "return_word": 1515866569
+      },
+      "extra_instructions": 0,
+      "llvm_selection_diagnostic": {
+        "boundary": "selectiondag-marker-lowering-before-allocation",
+        "candidate_id": "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39",
+        "extra_instructions": 0,
+        "instruction_count": 7,
+        "mode": "synth-regs",
+        "operation_key": "mul:31",
+        "pool_hash": "165913b92b6790800a8c375c72bbd5846fb0a527102d67f28db7268a783117fe",
+        "preservation_mask": 1,
+        "register_demand": 3,
+        "selection_scope": "policy"
+      },
+      "local_instruction_count": 7,
+      "local_register_demand": 3,
+      "mode": "synth-regs",
+      "preservation_mask": 1,
+      "scheduled_mir_peak_virtual_gprs": 4,
+      "static": {
+        "static_allocator_reload_loads": 0,
+        "static_allocator_spill_stores": 0,
+        "static_complete_program_instructions": 88,
+        "static_kernel_instructions": 81
+      }
+    }
+  },
+  "pool_hash": "165913b92b6790800a8c375c72bbd5846fb0a527102d67f28db7268a783117fe",
+  "schema_version": 1,
+  "workload": "hash31-interleaved"
+}

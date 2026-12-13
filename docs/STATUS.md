@@ -1,5 +1,25 @@
 # Verification record
 
+## Extended study
+
+The repository includes the extended compiler, verified recipe pool,
+benchmark inputs, and archived results from revision `0317a75` under
+[`extended/`](../extended/README.md). Each study uses the recipe pool and
+benchmark manifest recorded with its results. The root timing model can replay
+the extended study's frozen `15×` pressure example after checking that its
+assembly, return value, memory, and executed counts match the archive.
+
+The integration reran the extended study with the pinned compiler binary
+recorded in its verification record. Both Week 1 regression suites passed
+all 20 groups. The rerun replayed 137 candidate proofs, passed 63 synthesis
+tests and seven deliberate rejection checks, and passed 19,192 smoke and
+163,192 full simulations. All 11 regenerated PNGs matched the archived
+figures. The benchmark tables matched apart from compilation timings.
+
+- [Extended verification record](../extended/results/week4/verification.json)
+- [Extended reproduction guide](../extended/docs/WEEK4.md)
+- [Pressure example timing estimates](../results/integration/pressure-cycles.json)
+
 ## Verified synthesis
 
 The measured compiler is revision [`64cdb0a`](https://github.com/jordanrolj/lc2k/tree/64cdb0a)

@@ -1,0 +1,40 @@
+{
+  "accepted": true,
+  "arity": 2,
+  "config_hash": "ed20dff15057fc4aca28befd7f1a75f63bcbe6caa5ea3fa5bbbbe4641c41310b",
+  "counterexample": null,
+  "counterexample_query": null,
+  "instructions": [
+    [
+      "ADD",
+      0,
+      0
+    ],
+    [
+      "NOR",
+      1,
+      2
+    ],
+    [
+      "NOR",
+      3,
+      4
+    ]
+  ],
+  "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+  "key": "or",
+  "output": 5,
+  "query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(declare-fun x1 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) x1)\n(define-fun v3 () (_ BitVec 32) (bvadd v0 v0))\n(define-fun v4 () (_ BitVec 32) (bvnot (bvor v1 v2)))\n(define-fun v5 () (_ BitVec 32) (bvnot (bvor v3 v4)))\n(define-fun source () (_ BitVec 32) (bvor x0 x1))\n(assert (not (= source v5)))\n(check-sat)\n",
+  "query_sha256": "d0b602033d6d5f98853426464bfd81bcaa8452c530d1c24493045bf1444b89d4",
+  "reason": null,
+  "returncode": 0,
+  "schema_version": 1,
+  "solver_version": "5.1.0",
+  "solver_version_output": "Z3 version 5.1.0 - 64 bit",
+  "source_expression": "(bvor x0 x1)",
+  "source_spec_hash": "5c64c99f8c2c295a2f45fcf6e12abc72e3e87a7d3a3a0c3ce879271c482ed088",
+  "status": "unsat",
+  "stderr": "",
+  "stdout": "unsat\n",
+  "word_bits": 32
+}

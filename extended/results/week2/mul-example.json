@@ -1,0 +1,87 @@
+{
+  "fixture": "tests/synthesis/fixtures/mul-variable.ll",
+  "assembly": "results/week2/mul-variable.as",
+  "before_allocation": "results/week2/mul-variable.mir",
+  "arguments": [
+    6,
+    7
+  ],
+  "expected_u32": 42,
+  "result_u32": 42,
+  "simulator_status": "halted",
+  "wrapper_return_pc_after_halt": 7,
+  "loop_header_visits": 32,
+  "body_definition": "kernel instructions on a control-flow cycle through the marked multiply header",
+  "static_instructions": {
+    "loop_body": 11,
+    "kernel_outside_loop": 9,
+    "wrapper": 7
+  },
+  "executed_instructions": {
+    "loop_body": 265,
+    "kernel_outside_loop": 9,
+    "wrapper": 7,
+    "total": 281
+  },
+  "executed_opcodes_including_wrapper": {
+    "add": 69,
+    "nor": 65,
+    "lw": 6,
+    "sw": 0,
+    "beq": 68,
+    "jalr": 2,
+    "halt": 1,
+    "noop": 70
+  },
+  "allocator_frame_traffic": {
+    "spill": {
+      "static": 0,
+      "executed": 0
+    },
+    "reload": {
+      "static": 0,
+      "executed": 0
+    }
+  },
+  "llvm_trace": {
+    "LC2K_STRUCTURED_PREPARE": {
+      "boundary": "target-ir-structured-expansion",
+      "component_candidates": {
+        "and": "02c8eaef33d201f7d4565c0ce0026070964ac877c58c7f2d3cb901e05a388bfd"
+      },
+      "header_ir_block": "lc2k.mul32.0.header",
+      "operation_key": "mul",
+      "pool_hash": "58533cf68ab4e4b5f9da816a2042f0b0deeb4f685e4f696bce0310d8400b3846",
+      "proof_hash": "2a21751b9bc88bb47ffdabc85115153b559c09f672f3c28f68c03ab98b2cd11b",
+      "rounds": 32,
+      "site_id": "mul32.0",
+      "source_operation": "mul_i32_variable",
+      "template_hash": "210af82cc4f519a91f5d1dd8770c839b904c4cc85919dd534a2e2ffece6c78b5",
+      "template_id": "mul32-mask-double-v1"
+    },
+    "LC2K_RECIPE": {
+      "boundary": "selectiondag-marker-lowering-before-allocation",
+      "candidate_id": "02c8eaef33d201f7d4565c0ce0026070964ac877c58c7f2d3cb901e05a388bfd",
+      "instruction_count": 3,
+      "mode": "synth-count",
+      "operation_key": "and",
+      "pool_hash": "58533cf68ab4e4b5f9da816a2042f0b0deeb4f685e4f696bce0310d8400b3846",
+      "preservation_mask": 3
+    },
+    "LC2K_STRUCTURED": {
+      "boundary": "selectiondag-structured-component",
+      "component_candidates": {
+        "and": "02c8eaef33d201f7d4565c0ce0026070964ac877c58c7f2d3cb901e05a388bfd"
+      },
+      "header_ir_block": "lc2k.mul32.0.header",
+      "operation_key": "mul",
+      "pool_hash": "58533cf68ab4e4b5f9da816a2042f0b0deeb4f685e4f696bce0310d8400b3846",
+      "proof_hash": "2a21751b9bc88bb47ffdabc85115153b559c09f672f3c28f68c03ab98b2cd11b",
+      "rounds": 32,
+      "site_id": "mul32.0",
+      "source_operation": "mul_i32_variable",
+      "template_hash": "210af82cc4f519a91f5d1dd8770c839b904c4cc85919dd534a2e2ffece6c78b5",
+      "template_id": "mul32-mask-double-v1"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "boolean_max_instructions": 3,
+  "multiply_max_instructions": 6,
+  "candidate_budget": 100000,
+  "seconds_per_key": 60,
+  "verification_timeout_ms": 1000,
+  "verified_candidate_limit": 12,
+  "seed": 583,
+  "random_vectors": 8
+}

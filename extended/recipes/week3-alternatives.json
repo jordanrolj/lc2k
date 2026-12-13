@@ -1,0 +1,3170 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "01d7d0572ea7e6c1ab8f5beedc984655c12c35bf4600d4c8c615adcead7dbbfd",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          3,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          5,
+          8
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          9,
+          10
+        ]
+      ],
+      "operation_key": "mul:127",
+      "output_value": 11,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f"
+    },
+    {
+      "candidate_id": "99ab7ab36cc2b91007b4fc24109bb22d8172332113effd2a1483ca32880f3f44",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "NOR",
+          0,
+          8
+        ],
+        [
+          "ADD",
+          1,
+          9
+        ],
+        [
+          "NOR",
+          0,
+          10
+        ]
+      ],
+      "operation_key": "mul:127",
+      "output_value": 11,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f"
+    },
+    {
+      "candidate_id": "1cac6946d0af26f0e7d0d5fbfeca5f985ca4638170fdf726a0ce621e25e1cb06",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ]
+      ],
+      "operation_key": "mul:13",
+      "output_value": 6,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "2df7d05370b5e82fdd4c533d09a5459cd9e9195f0ecd2965fbdaf594a10bfc1b",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          3,
+          5
+        ]
+      ],
+      "operation_key": "mul:13",
+      "output_value": 6,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          1,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          6
+        ]
+      ],
+      "operation_key": "mul:15",
+      "output_value": 7,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "17df08ca4758a2a804fc137f328fa5ca7d2b67bd1aab31c80f7404ad64bb1153",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          3,
+          8
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          9,
+          10
+        ]
+      ],
+      "operation_key": "mul:171",
+      "output_value": 11,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f"
+    },
+    {
+      "candidate_id": "45dc27145ff99b9b9105e3cf8bf78bd0f9a6726a0e8790b2f138f4825adec877",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          1,
+          9
+        ],
+        [
+          "ADD",
+          10,
+          10
+        ],
+        [
+          "ADD",
+          1,
+          11
+        ]
+      ],
+      "operation_key": "mul:171",
+      "output_value": 12,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f"
+    },
+    {
+      "candidate_id": "229802553bf16a8ad2cc7e8a87032f61a039a557a47506d4bcf43e442f4f47b8",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          3,
+          6
+        ]
+      ],
+      "operation_key": "mul:23",
+      "output_value": 7,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "875cf7ec040b6455c437be762c182776734dd03aafad2914873b6d41513d3a9c",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          3,
+          5
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ]
+      ],
+      "operation_key": "mul:23",
+      "output_value": 7,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "ef5a9ddc658d9416b9a073e7210163fa174c88c48e7d8f4e36622f7576914b41",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ]
+      ],
+      "operation_key": "mul:23",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "35cafc502f7cb9639c2f17e97e46489ecf31dbc62793b49fb4002fc1cdf91731",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          4,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          9,
+          9
+        ],
+        [
+          "ADD",
+          6,
+          10
+        ]
+      ],
+      "operation_key": "mul:255",
+      "output_value": 11,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f"
+    },
+    {
+      "candidate_id": "4da233eab4fd86714aa5de9561cf8775793a08c043532d013f6affcdd4668bda",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "NOR",
+          0,
+          9
+        ],
+        [
+          "ADD",
+          1,
+          10
+        ],
+        [
+          "NOR",
+          0,
+          11
+        ]
+      ],
+      "operation_key": "mul:255",
+      "output_value": 12,
+      "search_config_hash": "5c227fc8f8e6f695ae2a9da760e616418091e0fba85d77cfb9d6b241df3ddd06"
+    },
+    {
+      "candidate_id": "3c0040bb64f8e1faaebe5ae0b6f0a3d993a4188683c98d56d68abb788acac893",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ]
+      ],
+      "operation_key": "mul:27",
+      "output_value": 7,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "91d88d148cd406765ec5407594af23be08d797e0bba77bb9953b40f9d905b90f",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ]
+      ],
+      "operation_key": "mul:27",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "e810a052b79f94bba999f0c10b44cdd43a3e843ed626c4d2ea7e0b7dd79263e6",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          3,
+          5
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ]
+      ],
+      "operation_key": "mul:27",
+      "output_value": 7,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          3,
+          7
+        ]
+      ],
+      "operation_key": "mul:31",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "6b6c94f234dcff2676715ef240e66fe2963c6763f1e1584831a85838db4a45f0",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ],
+        [
+          "ADD",
+          5,
+          7
+        ]
+      ],
+      "operation_key": "mul:31",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "NOR",
+          0,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ],
+        [
+          "NOR",
+          0,
+          8
+        ]
+      ],
+      "operation_key": "mul:31",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "8508150e4d08dfb5fd3b03adffefc4575c2e2d253cdd30336d21530d9d06fb3d",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          3,
+          7
+        ]
+      ],
+      "operation_key": "mul:31",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "8afb9bcf0a6c1328fcec799255b053de398687dfe5893c6b4e82e3968be9d2a3",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          1,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          1,
+          8
+        ]
+      ],
+      "operation_key": "mul:31",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "94461af5005c7cc4753f860a0fbb3eb6f3e7c3ffe7a3eed2ec3179e26da2999d",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          8
+        ],
+        [
+          "NOR",
+          0,
+          9
+        ]
+      ],
+      "operation_key": "mul:4294967233",
+      "output_value": 10,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "c7927121704299b6fb74b41471d3e3ce2dead9358d7075634659bb9d58c9faf6",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          7,
+          8
+        ],
+        [
+          "NOR",
+          0,
+          9
+        ]
+      ],
+      "operation_key": "mul:4294967233",
+      "output_value": 10,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "e8757af7193fb67873cc3982cf9c41878b10d281dcbd1ab0284900c66aaa79ba",
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "NOR",
+          0,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          9,
+          9
+        ],
+        [
+          "ADD",
+          1,
+          10
+        ]
+      ],
+      "operation_key": "mul:4294967233",
+      "output_value": 11,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f"
+    },
+    {
+      "candidate_id": "0c75cd6d858ac6ba33add9fd9029577856abdce3cc1581c356ca88ab88f18959",
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "NOR",
+          0,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          1,
+          9
+        ]
+      ],
+      "operation_key": "mul:4294967265",
+      "output_value": 10,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f"
+    },
+    {
+      "candidate_id": "4c12ebaadb0bf617288c0b1527dfe7007477462d45cba8d383325778d037652e",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          6,
+          7
+        ],
+        [
+          "NOR",
+          0,
+          8
+        ]
+      ],
+      "operation_key": "mul:4294967265",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "5d5a14457f2f51bc4703b31ea7d52e570dd07fadc90f482d25f090beede83f5e",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          7
+        ],
+        [
+          "NOR",
+          0,
+          8
+        ]
+      ],
+      "operation_key": "mul:4294967265",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "6b19ac1b02320265670a3f18119c2deb6a3657f359522c6c053a44397ade2632",
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "NOR",
+          0,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          1,
+          9
+        ]
+      ],
+      "operation_key": "mul:4294967265",
+      "output_value": 10,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f"
+    },
+    {
+      "candidate_id": "312eaba11674e9ab2f2001370dd89bd89cf96a9e617b7f6ca1f81fab127f9891",
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "NOR",
+          0,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          1,
+          8
+        ]
+      ],
+      "operation_key": "mul:4294967281",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "685787c1b930035c96621d32f532a7249548c7a4c655ebe439ab66efb43fd3bf",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ],
+        [
+          "NOR",
+          0,
+          7
+        ]
+      ],
+      "operation_key": "mul:4294967281",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "b36a3991eb64b78bf642a55fc5e24523092ebb39368a2b2fa9131cd7bb1454ca",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ],
+        [
+          "NOR",
+          0,
+          7
+        ]
+      ],
+      "operation_key": "mul:4294967281",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "cc5cdef8bb054531a8bae4b440a1688d8a90526fc25bcb2365401ab2fba3ee3c",
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "NOR",
+          0,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          1,
+          8
+        ]
+      ],
+      "operation_key": "mul:4294967281",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "26db865900cb8ae3edec00ee81b130ccdbf5dd9fed456ded9a195bbb4e31ae63",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          5
+        ],
+        [
+          "NOR",
+          0,
+          6
+        ]
+      ],
+      "operation_key": "mul:4294967289",
+      "output_value": 7,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "8c2532de835df8d8d597fcf8ed0f1efcae57f2698cf435cfdb1c488975c7109c",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          4,
+          5
+        ],
+        [
+          "NOR",
+          0,
+          6
+        ]
+      ],
+      "operation_key": "mul:4294967289",
+      "output_value": 7,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "90c78be402759aa4559911ac778834d2f21808d1c48060e7e0c6d7a30fc14b74",
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "NOR",
+          0,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ]
+      ],
+      "operation_key": "mul:4294967289",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "a23ede2dd8b6c6d97ea38c77d98a9575ad42d1ec7e8aa577a1b086f0ad0be67e",
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "NOR",
+          0,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ]
+      ],
+      "operation_key": "mul:4294967289",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "1f91b0532e37180a51d9485590a6adf1fe146276a75623e1e4d9c68300c56d12",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "NOR",
+          0,
+          5
+        ]
+      ],
+      "operation_key": "mul:4294967293",
+      "output_value": 6,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "5c15e5adaf51a086aea4752e40385b28aaa960dfd0ba252b71cd150b7ad73ba9",
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          1,
+          4
+        ],
+        [
+          "NOR",
+          0,
+          5
+        ]
+      ],
+      "operation_key": "mul:4294967293",
+      "output_value": 6,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "fc8c8846872e9b31ab4e0c7f88632193410bbacbcd3553fdf68375d088739abc",
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "NOR",
+          0,
+          3
+        ]
+      ],
+      "operation_key": "mul:4294967295",
+      "output_value": 4,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "09edeb6acad6a9405aa36f2ef577e9d8fab4884d8a19d9cf9caaa8b26bdfa657",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          3,
+          7
+        ]
+      ],
+      "operation_key": "mul:43",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "4030d4f902afdb6ead8589bb97e1ca8f11322e277d9a3e48ea653be2e87fbd53",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          3,
+          6
+        ],
+        [
+          "ADD",
+          6,
+          7
+        ]
+      ],
+      "operation_key": "mul:43",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "5cdc2cafc165d8c403f1b5e17b0879c519ab72011f2e0ddff8d336cc83318658",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          1,
+          8
+        ]
+      ],
+      "operation_key": "mul:43",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "1091e8cb1bb17a2f7638ba6469b8e3b0937844883cf9e716f8c5d033d63a27b5",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          4,
+          6
+        ],
+        [
+          "ADD",
+          6,
+          7
+        ]
+      ],
+      "operation_key": "mul:45",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "e6c5f73e97e5ffe6cc6c52f334dcf1a0bb09defa5824d2ef7b459fb1dbf7355a",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          4,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          6,
+          7
+        ]
+      ],
+      "operation_key": "mul:45",
+      "output_value": 8,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "fbeb3364b8aa6f2b757d3c75c81036b560ee21c2380299739e73036841cffa43",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          1,
+          8
+        ]
+      ],
+      "operation_key": "mul:45",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          7,
+          8
+        ]
+      ],
+      "operation_key": "mul:63",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "1c3fab412f802632270027c667decd62d3c32059ea0653876f2c4207ff558789",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          7,
+          8
+        ]
+      ],
+      "operation_key": "mul:63",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "NOR",
+          0,
+          7
+        ],
+        [
+          "ADD",
+          1,
+          8
+        ],
+        [
+          "NOR",
+          0,
+          9
+        ]
+      ],
+      "operation_key": "mul:63",
+      "output_value": 10,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "6d5106e0c80a08fee24a7f81c9c56a2ecf9cba40e9e126a3d477e23c0aba3d08",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          4,
+          7
+        ],
+        [
+          "ADD",
+          7,
+          8
+        ]
+      ],
+      "operation_key": "mul:85",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "ac8cd6c20a0212d5b2f85e660221412bdd7aec42bcc79b456c033c60451784af",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          4,
+          8
+        ]
+      ],
+      "operation_key": "mul:85",
+      "output_value": 9,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "bf13fb5569367e37d218f9fd52bafdc8317cb9bcbd539b65d0cd9344a7701f43",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          1,
+          9
+        ]
+      ],
+      "operation_key": "mul:85",
+      "output_value": 10,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "353334fa116a5c8fc5a1d73730a06d15cce1ee4b064e25e7d163b7c89d63d8c8",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          3,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          8,
+          9
+        ]
+      ],
+      "operation_key": "mul:93",
+      "output_value": 10,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "49cc4527f55d95fdd3ccc84fdc6c2ce3fde888323d230d43c916251e94293330",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          1,
+          4
+        ],
+        [
+          "ADD",
+          4,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          4,
+          8
+        ],
+        [
+          "ADD",
+          8,
+          9
+        ]
+      ],
+      "operation_key": "mul:93",
+      "output_value": 10,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "94b644f4dd6b15768490802b1d7a424605dd98c2f630420c111964251204c194",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          3,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          8,
+          9
+        ]
+      ],
+      "operation_key": "mul:93",
+      "output_value": 10,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd"
+    },
+    {
+      "candidate_id": "e38bbdbbba053bd31bd3d97c957bde6de94ab5ab5ca12597e68b6c6bda6ce487",
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          9,
+          9
+        ],
+        [
+          "ADD",
+          1,
+          10
+        ]
+      ],
+      "operation_key": "mul:93",
+      "output_value": 11,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f"
+    }
+  ],
+  "frontiers_by_preservation_mask": {
+    "and": {
+      "0": [
+        [
+          3,
+          2
+        ]
+      ],
+      "1": [
+        [
+          3,
+          3
+        ]
+      ],
+      "2": [
+        [
+          3,
+          3
+        ]
+      ],
+      "3": [
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "mul:0": {
+      "0": [
+        [
+          0,
+          0
+        ]
+      ],
+      "1": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "mul:1": {
+      "0": [
+        [
+          0,
+          1
+        ]
+      ],
+      "1": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "mul:10": {
+      "0": [
+        [
+          4,
+          2
+        ]
+      ],
+      "1": [
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "mul:127": {
+      "0": [
+        [
+          10,
+          2
+        ]
+      ],
+      "1": [
+        [
+          10,
+          2
+        ]
+      ]
+    },
+    "mul:13": {
+      "0": [
+        [
+          5,
+          2
+        ]
+      ],
+      "1": [
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    "mul:15": {
+      "0": [
+        [
+          5,
+          2
+        ]
+      ],
+      "1": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ]
+      ]
+    },
+    "mul:171": {
+      "0": [
+        [
+          10,
+          2
+        ]
+      ],
+      "1": [
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          2
+        ]
+      ]
+    },
+    "mul:2": {
+      "0": [
+        [
+          1,
+          1
+        ]
+      ],
+      "1": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "mul:23": {
+      "0": [
+        [
+          6,
+          2
+        ]
+      ],
+      "1": [
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          2
+        ]
+      ]
+    },
+    "mul:255": {
+      "0": [
+        [
+          10,
+          2
+        ]
+      ],
+      "1": [
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          2
+        ]
+      ]
+    },
+    "mul:27": {
+      "0": [
+        [
+          6,
+          2
+        ]
+      ],
+      "1": [
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          2
+        ]
+      ]
+    },
+    "mul:3": {
+      "0": [
+        [
+          2,
+          2
+        ]
+      ],
+      "1": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "mul:31": {
+      "0": [
+        [
+          7,
+          2
+        ]
+      ],
+      "1": [
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          2
+        ]
+      ]
+    },
+    "mul:4294967233": {
+      "0": [
+        [
+          9,
+          2
+        ]
+      ],
+      "1": [
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          2
+        ]
+      ]
+    },
+    "mul:4294967265": {
+      "0": [
+        [
+          8,
+          2
+        ]
+      ],
+      "1": [
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          2
+        ]
+      ]
+    },
+    "mul:4294967281": {
+      "0": [
+        [
+          7,
+          2
+        ]
+      ],
+      "1": [
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          2
+        ]
+      ]
+    },
+    "mul:4294967289": {
+      "0": [
+        [
+          6,
+          2
+        ]
+      ],
+      "1": [
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          2
+        ]
+      ]
+    },
+    "mul:4294967293": {
+      "0": [
+        [
+          5,
+          2
+        ]
+      ],
+      "1": [
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    "mul:4294967295": {
+      "0": [
+        [
+          3,
+          2
+        ]
+      ],
+      "1": [
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "mul:43": {
+      "0": [
+        [
+          7,
+          2
+        ]
+      ],
+      "1": [
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          2
+        ]
+      ]
+    },
+    "mul:45": {
+      "0": [
+        [
+          7,
+          2
+        ]
+      ],
+      "1": [
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          2
+        ]
+      ]
+    },
+    "mul:5": {
+      "0": [
+        [
+          3,
+          2
+        ]
+      ],
+      "1": [
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "mul:63": {
+      "0": [
+        [
+          8,
+          2
+        ]
+      ],
+      "1": [
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          2
+        ]
+      ]
+    },
+    "mul:7": {
+      "0": [
+        [
+          4,
+          2
+        ]
+      ],
+      "1": [
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "mul:85": {
+      "0": [
+        [
+          8,
+          2
+        ]
+      ],
+      "1": [
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          2
+        ]
+      ]
+    },
+    "mul:9": {
+      "0": [
+        [
+          4,
+          2
+        ]
+      ],
+      "1": [
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "mul:93": {
+      "0": [
+        [
+          9,
+          2
+        ]
+      ],
+      "1": [
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          2
+        ]
+      ]
+    },
+    "or": {
+      "0": [
+        [
+          2,
+          2
+        ]
+      ],
+      "1": [
+        [
+          2,
+          2
+        ]
+      ],
+      "2": [
+        [
+          2,
+          2
+        ]
+      ],
+      "3": [
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  "retention": "Original Week 2 pool plus up to two distinct programs per nondominated cost and preservation mask from the archived search. For lengths 10 or greater retain one. Already-covered Boolean frontiers keep the original candidates.",
+  "schema_version": 1,
+  "source_evidence": "results/week3/long-sequences.json",
+  "sources": {
+    "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd": {
+      "config": {
+        "extension_budget_per_length": 3000000000,
+        "maximum_lengths": {
+          "add": 10,
+          "affine": 9,
+          "boolean": 7
+        },
+        "representatives_per_profile": 2,
+        "schema_version": 1,
+        "seconds_per_length": 75,
+        "targets": {
+          "add": [
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            13,
+            15,
+            23,
+            27,
+            31,
+            43,
+            45,
+            63,
+            85,
+            93,
+            127,
+            171,
+            255
+          ],
+          "affine": [
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            13,
+            15,
+            23,
+            27,
+            31,
+            43,
+            45,
+            63,
+            85,
+            93,
+            127,
+            171,
+            255,
+            4294967295,
+            4294967293,
+            4294967289,
+            4294967281,
+            4294967265,
+            4294967233
+          ],
+          "boolean": []
+        },
+        "verification_timeout_ms": 1000
+      },
+      "pool_hash": "bb79f376ab387a8359e2b5305fe09f9c8fca2ff976b0a50dbc0bb064460dabe0"
+    },
+    "5c227fc8f8e6f695ae2a9da760e616418091e0fba85d77cfb9d6b241df3ddd06": {
+      "config": {
+        "extension_budget_per_length": 6000000000,
+        "maximum_lengths": {
+          "accumulator": 12,
+          "add-high": 11
+        },
+        "representatives_per_profile": 2,
+        "schema_version": 1,
+        "seconds_per_length": 75,
+        "targets": {
+          "accumulator": [
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            13,
+            15,
+            23,
+            27,
+            31,
+            43,
+            45,
+            63,
+            85,
+            93,
+            127,
+            171,
+            255,
+            4294967295,
+            4294967293,
+            4294967289,
+            4294967281,
+            4294967265,
+            4294967233
+          ],
+          "add-high": [
+            127,
+            171,
+            255
+          ]
+        },
+        "verification_timeout_ms": 30000
+      },
+      "pool_hash": "28787ac47ac8ac501bfe2c4c158dbc54dae1c0861e8fdc1dd97c8fbfc1159cba"
+    },
+    "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f": {
+      "config": {
+        "extension_budget_per_length": 6000000000,
+        "maximum_lengths": {
+          "accumulator": 12,
+          "add-high": 11
+        },
+        "representatives_per_profile": 2,
+        "schema_version": 1,
+        "seconds_per_length": 75,
+        "targets": {
+          "accumulator": [
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            13,
+            15,
+            23,
+            27,
+            31,
+            43,
+            45,
+            63,
+            85,
+            93,
+            127,
+            171,
+            255,
+            4294967295,
+            4294967293,
+            4294967289,
+            4294967281,
+            4294967265,
+            4294967233
+          ],
+          "add-high": [
+            127,
+            171,
+            255
+          ]
+        },
+        "verification_timeout_ms": 8000
+      },
+      "pool_hash": "5a8d63e966d5ae0f29181b6aae607827400a93ef4382380693ca898dca4bc385"
+    }
+  }
+}

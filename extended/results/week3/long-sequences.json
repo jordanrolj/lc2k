@@ -1,0 +1,5449 @@
+{
+  "additional_frontiers_with_input_preserved": {
+    "-15": [
+      {
+        "id": "685787c1b930035c96621d32f532a7249548c7a4c655ebe439ab66efb43fd3bf",
+        "length": 7,
+        "peak_live": 3
+      },
+      {
+        "id": "312eaba11674e9ab2f2001370dd89bd89cf96a9e617b7f6ca1f81fab127f9891",
+        "length": 8,
+        "peak_live": 2
+      }
+    ],
+    "127": [
+      {
+        "id": "99ab7ab36cc2b91007b4fc24109bb22d8172332113effd2a1483ca32880f3f44",
+        "length": 10,
+        "peak_live": 2
+      }
+    ],
+    "23": [
+      {
+        "id": "229802553bf16a8ad2cc7e8a87032f61a039a557a47506d4bcf43e442f4f47b8",
+        "length": 6,
+        "peak_live": 3
+      },
+      {
+        "id": "0458326644447dc2c11b23308b33c9078e1041ce97553576c3f63fd9ad2f7f2f",
+        "length": 7,
+        "peak_live": 2
+      }
+    ],
+    "27": [
+      {
+        "id": "3c0040bb64f8e1faaebe5ae0b6f0a3d993a4188683c98d56d68abb788acac893",
+        "length": 6,
+        "peak_live": 3
+      },
+      {
+        "id": "91d88d148cd406765ec5407594af23be08d797e0bba77bb9953b40f9d905b90f",
+        "length": 7,
+        "peak_live": 2
+      }
+    ],
+    "43": [
+      {
+        "id": "09edeb6acad6a9405aa36f2ef577e9d8fab4884d8a19d9cf9caaa8b26bdfa657",
+        "length": 7,
+        "peak_live": 3
+      },
+      {
+        "id": "5cdc2cafc165d8c403f1b5e17b0879c519ab72011f2e0ddff8d336cc83318658",
+        "length": 8,
+        "peak_live": 2
+      }
+    ],
+    "45": [
+      {
+        "id": "1091e8cb1bb17a2f7638ba6469b8e3b0937844883cf9e716f8c5d033d63a27b5",
+        "length": 7,
+        "peak_live": 3
+      },
+      {
+        "id": "3222ea1ae592ac0750453ee448f70bcde11c60dc394e540f56fec62ce8d1062b",
+        "length": 8,
+        "peak_live": 2
+      }
+    ],
+    "93": [
+      {
+        "id": "6827389af4341ddb3399d93e0f59c0a65e0f1ed54142943a0bed234d3c4d2ac7",
+        "length": 9,
+        "peak_live": 3
+      },
+      {
+        "id": "e38bbdbbba053bd31bd3d97c957bde6de94ab5ab5ca12597e68b6c6bda6ce487",
+        "length": 10,
+        "peak_live": 2
+      }
+    ]
+  },
+  "checks": {
+    "backend_smoke": "build/long-sequence-search/smoke.log",
+    "enumerator_matches_reference_small_bounds": "build/long-sequence-search/enumerator-crosscheck.log",
+    "week2_proof_replay": "build/long-sequence-search/week2-verify.log",
+    "week2_synthesis_tests": "build/long-sequence-search/week2-tests.log"
+  },
+  "distinct_verified_sequences": 9477,
+  "enumeration_runs": [
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "add",
+        "1",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 1,
+      "exit_code": 0,
+      "grammar": "add",
+      "length": 1,
+      "live_programs_evaluated": 1,
+      "operand_extensions_examined": 1,
+      "sample_matches": 1,
+      "seconds": 1.2e-05,
+      "shortlisted_sequences": 1,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "add",
+        "2",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 1,
+      "exit_code": 0,
+      "grammar": "add",
+      "length": 2,
+      "live_programs_evaluated": 2,
+      "operand_extensions_examined": 4,
+      "sample_matches": 1,
+      "seconds": 4.833e-06,
+      "shortlisted_sequences": 1,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "add",
+        "3",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 2,
+      "exit_code": 0,
+      "grammar": "add",
+      "length": 3,
+      "live_programs_evaluated": 7,
+      "operand_extensions_examined": 22,
+      "sample_matches": 2,
+      "seconds": 4.959e-06,
+      "shortlisted_sequences": 2,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "add",
+        "4",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 12,
+      "exit_code": 0,
+      "grammar": "add",
+      "length": 4,
+      "live_programs_evaluated": 38,
+      "operand_extensions_examined": 192,
+      "sample_matches": 19,
+      "seconds": 9.583e-06,
+      "shortlisted_sequences": 17,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "add",
+        "5",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 28,
+      "exit_code": 0,
+      "grammar": "add",
+      "length": 5,
+      "live_programs_evaluated": 295,
+      "operand_extensions_examined": 2347,
+      "sample_matches": 129,
+      "seconds": 3.2042e-05,
+      "shortlisted_sequences": 49,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "add",
+        "6",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 58,
+      "exit_code": 0,
+      "grammar": "add",
+      "length": 6,
+      "live_programs_evaluated": 3098,
+      "operand_extensions_examined": 36970,
+      "sample_matches": 1140,
+      "seconds": 0.000235209,
+      "shortlisted_sequences": 105,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "add",
+        "7",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 107,
+      "exit_code": 0,
+      "grammar": "add",
+      "length": 7,
+      "live_programs_evaluated": 42271,
+      "operand_extensions_examined": 720269,
+      "sample_matches": 11340,
+      "seconds": 0.00354633,
+      "shortlisted_sequences": 205,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "add",
+        "8",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 207,
+      "exit_code": 0,
+      "grammar": "add",
+      "length": 8,
+      "live_programs_evaluated": 726733,
+      "operand_extensions_examined": 16946725,
+      "sample_matches": 144005,
+      "seconds": 0.0509764,
+      "shortlisted_sequences": 401,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "add",
+        "9",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 286,
+      "exit_code": 0,
+      "grammar": "add",
+      "length": 9,
+      "live_programs_evaluated": 15366567,
+      "operand_extensions_examined": 473454284,
+      "sample_matches": 2491221,
+      "seconds": 1.22475,
+      "shortlisted_sequences": 566,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "add",
+        "10",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 241,
+      "exit_code": 0,
+      "grammar": "add",
+      "length": 10,
+      "live_programs_evaluated": 74090285,
+      "operand_extensions_examined": 3000000000,
+      "sample_matches": 11461656,
+      "seconds": 6.14334,
+      "shortlisted_sequences": 481,
+      "stop_reason": "extension_budget"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "boolean",
+        "1",
+        "3000000000",
+        "75"
+      ],
+      "cost_profiles": 0,
+      "exit_code": 0,
+      "grammar": "boolean",
+      "length": 1,
+      "live_programs_evaluated": 12,
+      "operand_extensions_examined": 12,
+      "sample_matches": 0,
+      "seconds": 6.583e-06,
+      "shortlisted_sequences": 0,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "boolean",
+        "2",
+        "3000000000",
+        "75"
+      ],
+      "cost_profiles": 1,
+      "exit_code": 0,
+      "grammar": "boolean",
+      "length": 2,
+      "live_programs_evaluated": 96,
+      "operand_extensions_examined": 252,
+      "sample_matches": 2,
+      "seconds": 6.583e-06,
+      "shortlisted_sequences": 2,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "boolean",
+        "3",
+        "3000000000",
+        "75"
+      ],
+      "cost_profiles": 9,
+      "exit_code": 0,
+      "grammar": "boolean",
+      "length": 3,
+      "live_programs_evaluated": 1248,
+      "operand_extensions_examined": 7452,
+      "sample_matches": 30,
+      "seconds": 3.2959e-05,
+      "shortlisted_sequences": 14,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "boolean",
+        "4",
+        "3000000000",
+        "75"
+      ],
+      "cost_profiles": 41,
+      "exit_code": 0,
+      "grammar": "boolean",
+      "length": 4,
+      "live_programs_evaluated": 23424,
+      "operand_extensions_examined": 237276,
+      "sample_matches": 439,
+      "seconds": 0.000706542,
+      "shortlisted_sequences": 80,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "boolean",
+        "5",
+        "3000000000",
+        "75"
+      ],
+      "cost_profiles": 127,
+      "exit_code": 0,
+      "grammar": "boolean",
+      "length": 5,
+      "live_programs_evaluated": 592512,
+      "operand_extensions_examined": 9029724,
+      "sample_matches": 9013,
+      "seconds": 0.0296489,
+      "shortlisted_sequences": 253,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "boolean",
+        "6",
+        "3000000000",
+        "75"
+      ],
+      "cost_profiles": 315,
+      "exit_code": 0,
+      "grammar": "boolean",
+      "length": 6,
+      "live_programs_evaluated": 19309056,
+      "operand_extensions_examined": 412583004,
+      "sample_matches": 243116,
+      "seconds": 1.2872,
+      "shortlisted_sequences": 629,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "boolean",
+        "7",
+        "3000000000",
+        "75"
+      ],
+      "cost_profiles": 542,
+      "exit_code": 0,
+      "grammar": "boolean",
+      "length": 7,
+      "live_programs_evaluated": 104426802,
+      "operand_extensions_examined": 3000000000,
+      "sample_matches": 1309670,
+      "seconds": 8.26171,
+      "shortlisted_sequences": 1084,
+      "stop_reason": "extension_budget"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "affine",
+        "1",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 1,
+      "exit_code": 0,
+      "grammar": "affine",
+      "length": 1,
+      "live_programs_evaluated": 3,
+      "operand_extensions_examined": 3,
+      "sample_matches": 1,
+      "seconds": 7.708e-06,
+      "shortlisted_sequences": 1,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "affine",
+        "2",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 1,
+      "exit_code": 0,
+      "grammar": "affine",
+      "length": 2,
+      "live_programs_evaluated": 9,
+      "operand_extensions_examined": 21,
+      "sample_matches": 1,
+      "seconds": 9.042e-06,
+      "shortlisted_sequences": 1,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "affine",
+        "3",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 5,
+      "exit_code": 0,
+      "grammar": "affine",
+      "length": 3,
+      "live_programs_evaluated": 45,
+      "operand_extensions_examined": 201,
+      "sample_matches": 6,
+      "seconds": 7.75e-06,
+      "shortlisted_sequences": 6,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "affine",
+        "4",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 20,
+      "exit_code": 0,
+      "grammar": "affine",
+      "length": 4,
+      "live_programs_evaluated": 333,
+      "operand_extensions_examined": 2496,
+      "sample_matches": 37,
+      "seconds": 2.25e-05,
+      "shortlisted_sequences": 31,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "affine",
+        "5",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 68,
+      "exit_code": 0,
+      "grammar": "affine",
+      "length": 5,
+      "live_programs_evaluated": 3393,
+      "operand_extensions_examined": 39189,
+      "sample_matches": 283,
+      "seconds": 0.000179292,
+      "shortlisted_sequences": 122,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "affine",
+        "6",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 184,
+      "exit_code": 0,
+      "grammar": "affine",
+      "length": 6,
+      "live_programs_evaluated": 45369,
+      "operand_extensions_examined": 758208,
+      "sample_matches": 2951,
+      "seconds": 0.00308308,
+      "shortlisted_sequences": 350,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "affine",
+        "7",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 454,
+      "exit_code": 0,
+      "grammar": "affine",
+      "length": 7,
+      "live_programs_evaluated": 769005,
+      "operand_extensions_examined": 17714685,
+      "sample_matches": 37946,
+      "seconds": 0.0583998,
+      "shortlisted_sequences": 893,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "affine",
+        "8",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 989,
+      "exit_code": 0,
+      "grammar": "affine",
+      "length": 8,
+      "live_programs_evaluated": 16093413,
+      "operand_extensions_examined": 491860902,
+      "sample_matches": 600600,
+      "seconds": 1.56292,
+      "shortlisted_sequences": 1955,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/enumerate",
+        "affine",
+        "9",
+        "3000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 1514,
+      "exit_code": 0,
+      "grammar": "affine",
+      "length": 9,
+      "live_programs_evaluated": 76484550,
+      "operand_extensions_examined": 3000000000,
+      "sample_matches": 4232156,
+      "seconds": 8.98083,
+      "shortlisted_sequences": 3002,
+      "stop_reason": "extension_budget"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "1",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 0,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 1,
+      "live_programs_evaluated": 0,
+      "operand_extensions_examined": 1,
+      "sample_matches": 0,
+      "seconds": 8.459e-06,
+      "shortlisted_sequences": 0,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "2",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 0,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 2,
+      "live_programs_evaluated": 0,
+      "operand_extensions_examined": 1,
+      "sample_matches": 0,
+      "seconds": 5.875e-06,
+      "shortlisted_sequences": 0,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "3",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 0,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 3,
+      "live_programs_evaluated": 0,
+      "operand_extensions_examined": 1,
+      "sample_matches": 0,
+      "seconds": 3.8334e-05,
+      "shortlisted_sequences": 0,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "4",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 0,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 4,
+      "live_programs_evaluated": 0,
+      "operand_extensions_examined": 1,
+      "sample_matches": 0,
+      "seconds": 1.2083e-05,
+      "shortlisted_sequences": 0,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "5",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 0,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 5,
+      "live_programs_evaluated": 0,
+      "operand_extensions_examined": 1,
+      "sample_matches": 0,
+      "seconds": 5.208e-06,
+      "shortlisted_sequences": 0,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "6",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 0,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 6,
+      "live_programs_evaluated": 0,
+      "operand_extensions_examined": 1,
+      "sample_matches": 0,
+      "seconds": 4.667e-06,
+      "shortlisted_sequences": 0,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "7",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 0,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 7,
+      "live_programs_evaluated": 1,
+      "operand_extensions_examined": 84,
+      "sample_matches": 0,
+      "seconds": 5.583e-06,
+      "shortlisted_sequences": 0,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "8",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 0,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 8,
+      "live_programs_evaluated": 86,
+      "operand_extensions_examined": 9607,
+      "sample_matches": 0,
+      "seconds": 2.4583e-05,
+      "shortlisted_sequences": 0,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "9",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 0,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 9,
+      "live_programs_evaluated": 7036,
+      "operand_extensions_examined": 940425,
+      "sample_matches": 0,
+      "seconds": 0.00223,
+      "shortlisted_sequences": 0,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "10",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 31,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 10,
+      "live_programs_evaluated": 524694,
+      "operand_extensions_examined": 88420896,
+      "sample_matches": 5600,
+      "seconds": 0.134206,
+      "shortlisted_sequences": 60,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "add-high",
+        "11",
+        "6000000000",
+        "75",
+        "127",
+        "171",
+        "255"
+      ],
+      "cost_profiles": 71,
+      "exit_code": 0,
+      "grammar": "add-high",
+      "length": 11,
+      "live_programs_evaluated": 25438341,
+      "operand_extensions_examined": 6000000000,
+      "sample_matches": 501536,
+      "seconds": 8.94937,
+      "shortlisted_sequences": 141,
+      "stop_reason": "extension_budget"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "1",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 1,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 1,
+      "live_programs_evaluated": 3,
+      "operand_extensions_examined": 3,
+      "sample_matches": 1,
+      "seconds": 5.709e-06,
+      "shortlisted_sequences": 1,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "2",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 1,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 2,
+      "live_programs_evaluated": 9,
+      "operand_extensions_examined": 12,
+      "sample_matches": 1,
+      "seconds": 4.792e-06,
+      "shortlisted_sequences": 1,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "3",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 4,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 3,
+      "live_programs_evaluated": 27,
+      "operand_extensions_examined": 39,
+      "sample_matches": 5,
+      "seconds": 8.875e-06,
+      "shortlisted_sequences": 5,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "4",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 7,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 4,
+      "live_programs_evaluated": 81,
+      "operand_extensions_examined": 120,
+      "sample_matches": 11,
+      "seconds": 1.0541e-05,
+      "shortlisted_sequences": 9,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "5",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 12,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 5,
+      "live_programs_evaluated": 243,
+      "operand_extensions_examined": 363,
+      "sample_matches": 30,
+      "seconds": 6.3041e-05,
+      "shortlisted_sequences": 20,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "6",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 16,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 6,
+      "live_programs_evaluated": 729,
+      "operand_extensions_examined": 1092,
+      "sample_matches": 73,
+      "seconds": 2.1542e-05,
+      "shortlisted_sequences": 27,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "7",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 25,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 7,
+      "live_programs_evaluated": 2187,
+      "operand_extensions_examined": 3279,
+      "sample_matches": 180,
+      "seconds": 4.85e-05,
+      "shortlisted_sequences": 45,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "8",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 34,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 8,
+      "live_programs_evaluated": 6561,
+      "operand_extensions_examined": 9840,
+      "sample_matches": 449,
+      "seconds": 0.000108375,
+      "shortlisted_sequences": 61,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "9",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 45,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 9,
+      "live_programs_evaluated": 19683,
+      "operand_extensions_examined": 29523,
+      "sample_matches": 1068,
+      "seconds": 0.000275792,
+      "shortlisted_sequences": 86,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "10",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 56,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 10,
+      "live_programs_evaluated": 59049,
+      "operand_extensions_examined": 88572,
+      "sample_matches": 2651,
+      "seconds": 0.000716167,
+      "shortlisted_sequences": 108,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "11",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 71,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 11,
+      "live_programs_evaluated": 177147,
+      "operand_extensions_examined": 265719,
+      "sample_matches": 6243,
+      "seconds": 0.00203913,
+      "shortlisted_sequences": 137,
+      "stop_reason": "complete"
+    },
+    {
+      "command": [
+        "build/long-sequence-search/focused/enumerate",
+        "accumulator",
+        "12",
+        "6000000000",
+        "75",
+        "2",
+        "3",
+        "5",
+        "7",
+        "9",
+        "10",
+        "13",
+        "15",
+        "23",
+        "27",
+        "31",
+        "43",
+        "45",
+        "63",
+        "85",
+        "93",
+        "127",
+        "171",
+        "255",
+        "4294967295",
+        "4294967293",
+        "4294967289",
+        "4294967281",
+        "4294967265",
+        "4294967233"
+      ],
+      "cost_profiles": 82,
+      "exit_code": 0,
+      "grammar": "accumulator",
+      "length": 12,
+      "live_programs_evaluated": 531441,
+      "operand_extensions_examined": 797160,
+      "sample_matches": 15313,
+      "seconds": 0.00527433,
+      "shortlisted_sequences": 161,
+      "stop_reason": "complete"
+    }
+  ],
+  "equal_length_add_only_127x_control_id": "31785efde498f05792f879eed8dee6769e163b25d8179519aae9eedd6815acb4",
+  "fixed_candidate_compiler_sweep": {
+    "assembly_and_mir": [
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-15-plain.as",
+        "candidate_id": "7864afcae44ddbc6611e66dcbe0c7d2e26ba061554cc9d0a040000a1021b9ef7",
+        "context": "plain",
+        "input_recipe_length": 5,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 5,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 15,
+            "dynamic_loads": 5,
+            "dynamic_nor": 0,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 15,
+            "static_kernel_instructions": 8
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-15-plain.mir",
+        "multiplier": 15,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-15-plain.as",
+        "candidate_id": "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8",
+        "context": "plain",
+        "input_recipe_length": 6,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 6,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 16,
+            "dynamic_loads": 5,
+            "dynamic_nor": 0,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 16,
+            "static_kernel_instructions": 9
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-15-plain.mir",
+        "multiplier": 15,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-15-x-live.as",
+        "candidate_id": "7864afcae44ddbc6611e66dcbe0c7d2e26ba061554cc9d0a040000a1021b9ef7",
+        "context": "x-live",
+        "input_recipe_length": 5,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 5,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 16,
+            "dynamic_loads": 5,
+            "dynamic_nor": 1,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 16,
+            "static_kernel_instructions": 9
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-15-x-live.mir",
+        "multiplier": 15,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-15-x-live.as",
+        "candidate_id": "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8",
+        "context": "x-live",
+        "input_recipe_length": 6,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 6,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 17,
+            "dynamic_loads": 5,
+            "dynamic_nor": 1,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 17,
+            "static_kernel_instructions": 10
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-15-x-live.mir",
+        "multiplier": 15,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-15-pressure.as",
+        "candidate_id": "7864afcae44ddbc6611e66dcbe0c7d2e26ba061554cc9d0a040000a1021b9ef7",
+        "context": "pressure",
+        "input_recipe_length": 5,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 9,
+            "dynamic_allocator_reload_loads": 1,
+            "dynamic_allocator_spill_stores": 1,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 30,
+            "dynamic_loads": 7,
+            "dynamic_nor": 4,
+            "dynamic_stores": 3,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 1,
+            "static_allocator_spill_stores": 1,
+            "static_complete_program_instructions": 33,
+            "static_kernel_instructions": 26
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-15-pressure.mir",
+        "multiplier": 15,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-15-pressure.as",
+        "candidate_id": "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8",
+        "context": "pressure",
+        "input_recipe_length": 6,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 9,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 28,
+            "dynamic_loads": 6,
+            "dynamic_nor": 4,
+            "dynamic_stores": 2,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 31,
+            "static_kernel_instructions": 24
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-15-pressure.mir",
+        "multiplier": 15,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-31-plain.as",
+        "candidate_id": "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39",
+        "context": "plain",
+        "input_recipe_length": 7,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 7,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 17,
+            "dynamic_loads": 5,
+            "dynamic_nor": 0,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 17,
+            "static_kernel_instructions": 10
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-31-plain.mir",
+        "multiplier": 31,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-31-plain.as",
+        "candidate_id": "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a",
+        "context": "plain",
+        "input_recipe_length": 8,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 6,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 18,
+            "dynamic_loads": 5,
+            "dynamic_nor": 2,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 18,
+            "static_kernel_instructions": 11
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-31-plain.mir",
+        "multiplier": 31,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-31-x-live.as",
+        "candidate_id": "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39",
+        "context": "x-live",
+        "input_recipe_length": 7,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 7,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 18,
+            "dynamic_loads": 5,
+            "dynamic_nor": 1,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 18,
+            "static_kernel_instructions": 11
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-31-x-live.mir",
+        "multiplier": 31,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-31-x-live.as",
+        "candidate_id": "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a",
+        "context": "x-live",
+        "input_recipe_length": 8,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 6,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 19,
+            "dynamic_loads": 5,
+            "dynamic_nor": 3,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 19,
+            "static_kernel_instructions": 12
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-31-x-live.mir",
+        "multiplier": 31,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-31-pressure.as",
+        "candidate_id": "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39",
+        "context": "pressure",
+        "input_recipe_length": 7,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 11,
+            "dynamic_allocator_reload_loads": 1,
+            "dynamic_allocator_spill_stores": 1,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 32,
+            "dynamic_loads": 7,
+            "dynamic_nor": 4,
+            "dynamic_stores": 3,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 1,
+            "static_allocator_spill_stores": 1,
+            "static_complete_program_instructions": 35,
+            "static_kernel_instructions": 28
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-31-pressure.mir",
+        "multiplier": 31,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-31-pressure.as",
+        "candidate_id": "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a",
+        "context": "pressure",
+        "input_recipe_length": 8,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 9,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 30,
+            "dynamic_loads": 6,
+            "dynamic_nor": 6,
+            "dynamic_stores": 2,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 33,
+            "static_kernel_instructions": 26
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-31-pressure.mir",
+        "multiplier": 31,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-63-plain.as",
+        "candidate_id": "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186",
+        "context": "plain",
+        "input_recipe_length": 8,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 8,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 18,
+            "dynamic_loads": 5,
+            "dynamic_nor": 0,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 18,
+            "static_kernel_instructions": 11
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-63-plain.mir",
+        "multiplier": 63,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-63-plain.as",
+        "candidate_id": "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8",
+        "context": "plain",
+        "input_recipe_length": 9,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 7,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 19,
+            "dynamic_loads": 5,
+            "dynamic_nor": 2,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 19,
+            "static_kernel_instructions": 12
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-63-plain.mir",
+        "multiplier": 63,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-63-x-live.as",
+        "candidate_id": "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186",
+        "context": "x-live",
+        "input_recipe_length": 8,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 8,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 19,
+            "dynamic_loads": 5,
+            "dynamic_nor": 1,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 19,
+            "static_kernel_instructions": 12
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-63-x-live.mir",
+        "multiplier": 63,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-63-x-live.as",
+        "candidate_id": "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8",
+        "context": "x-live",
+        "input_recipe_length": 9,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 7,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 20,
+            "dynamic_loads": 5,
+            "dynamic_nor": 3,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 20,
+            "static_kernel_instructions": 13
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-63-x-live.mir",
+        "multiplier": 63,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-63-pressure.as",
+        "candidate_id": "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186",
+        "context": "pressure",
+        "input_recipe_length": 8,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 12,
+            "dynamic_allocator_reload_loads": 1,
+            "dynamic_allocator_spill_stores": 1,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 33,
+            "dynamic_loads": 7,
+            "dynamic_nor": 4,
+            "dynamic_stores": 3,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 1,
+            "static_allocator_spill_stores": 1,
+            "static_complete_program_instructions": 36,
+            "static_kernel_instructions": 29
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-63-pressure.mir",
+        "multiplier": 63,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-63-pressure.as",
+        "candidate_id": "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8",
+        "context": "pressure",
+        "input_recipe_length": 9,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 10,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 31,
+            "dynamic_loads": 6,
+            "dynamic_nor": 6,
+            "dynamic_stores": 2,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 34,
+            "static_kernel_instructions": 27
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-63-pressure.mir",
+        "multiplier": 63,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-85-plain.as",
+        "candidate_id": "6d5106e0c80a08fee24a7f81c9c56a2ecf9cba40e9e126a3d477e23c0aba3d08",
+        "context": "plain",
+        "input_recipe_length": 8,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 8,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 18,
+            "dynamic_loads": 5,
+            "dynamic_nor": 0,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 18,
+            "static_kernel_instructions": 11
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-85-plain.mir",
+        "multiplier": 85,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-85-plain.as",
+        "candidate_id": "bf13fb5569367e37d218f9fd52bafdc8317cb9bcbd539b65d0cd9344a7701f43",
+        "context": "plain",
+        "input_recipe_length": 9,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 9,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 19,
+            "dynamic_loads": 5,
+            "dynamic_nor": 0,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 19,
+            "static_kernel_instructions": 12
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-85-plain.mir",
+        "multiplier": 85,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-85-x-live.as",
+        "candidate_id": "6d5106e0c80a08fee24a7f81c9c56a2ecf9cba40e9e126a3d477e23c0aba3d08",
+        "context": "x-live",
+        "input_recipe_length": 8,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 8,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 19,
+            "dynamic_loads": 5,
+            "dynamic_nor": 1,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 19,
+            "static_kernel_instructions": 12
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-85-x-live.mir",
+        "multiplier": 85,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-85-x-live.as",
+        "candidate_id": "bf13fb5569367e37d218f9fd52bafdc8317cb9bcbd539b65d0cd9344a7701f43",
+        "context": "x-live",
+        "input_recipe_length": 9,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 9,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 20,
+            "dynamic_loads": 5,
+            "dynamic_nor": 1,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 20,
+            "static_kernel_instructions": 13
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-85-x-live.mir",
+        "multiplier": 85,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul-85-pressure.as",
+        "candidate_id": "6d5106e0c80a08fee24a7f81c9c56a2ecf9cba40e9e126a3d477e23c0aba3d08",
+        "context": "pressure",
+        "input_recipe_length": 8,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 12,
+            "dynamic_allocator_reload_loads": 1,
+            "dynamic_allocator_spill_stores": 1,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 33,
+            "dynamic_loads": 7,
+            "dynamic_nor": 4,
+            "dynamic_stores": 3,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 1,
+            "static_allocator_spill_stores": 1,
+            "static_complete_program_instructions": 36,
+            "static_kernel_instructions": 29
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul-85-pressure.mir",
+        "multiplier": 85,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul-85-pressure.as",
+        "candidate_id": "bf13fb5569367e37d218f9fd52bafdc8317cb9bcbd539b65d0cd9344a7701f43",
+        "context": "pressure",
+        "input_recipe_length": 9,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 12,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 31,
+            "dynamic_loads": 6,
+            "dynamic_nor": 4,
+            "dynamic_stores": 2,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 34,
+            "static_kernel_instructions": 27
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul-85-pressure.mir",
+        "multiplier": 85,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul--7-plain.as",
+        "candidate_id": "26db865900cb8ae3edec00ee81b130ccdbf5dd9fed456ded9a195bbb4e31ae63",
+        "context": "plain",
+        "input_recipe_length": 6,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 4,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 16,
+            "dynamic_loads": 5,
+            "dynamic_nor": 2,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 16,
+            "static_kernel_instructions": 9
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul--7-plain.mir",
+        "multiplier": -7,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul--7-plain.as",
+        "candidate_id": "90c78be402759aa4559911ac778834d2f21808d1c48060e7e0c6d7a30fc14b74",
+        "context": "plain",
+        "input_recipe_length": 7,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 5,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 17,
+            "dynamic_loads": 5,
+            "dynamic_nor": 2,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 17,
+            "static_kernel_instructions": 10
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul--7-plain.mir",
+        "multiplier": -7,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul--7-x-live.as",
+        "candidate_id": "26db865900cb8ae3edec00ee81b130ccdbf5dd9fed456ded9a195bbb4e31ae63",
+        "context": "x-live",
+        "input_recipe_length": 6,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 4,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 17,
+            "dynamic_loads": 5,
+            "dynamic_nor": 3,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 17,
+            "static_kernel_instructions": 10
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul--7-x-live.mir",
+        "multiplier": -7,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul--7-x-live.as",
+        "candidate_id": "90c78be402759aa4559911ac778834d2f21808d1c48060e7e0c6d7a30fc14b74",
+        "context": "x-live",
+        "input_recipe_length": 7,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 5,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 18,
+            "dynamic_loads": 5,
+            "dynamic_nor": 3,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 18,
+            "static_kernel_instructions": 11
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul--7-x-live.mir",
+        "multiplier": -7,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/short/mul--7-pressure.as",
+        "candidate_id": "26db865900cb8ae3edec00ee81b130ccdbf5dd9fed456ded9a195bbb4e31ae63",
+        "context": "pressure",
+        "input_recipe_length": 6,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 7,
+            "dynamic_allocator_reload_loads": 1,
+            "dynamic_allocator_spill_stores": 1,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 30,
+            "dynamic_loads": 7,
+            "dynamic_nor": 6,
+            "dynamic_stores": 3,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 1,
+            "static_allocator_spill_stores": 1,
+            "static_complete_program_instructions": 33,
+            "static_kernel_instructions": 26
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/short/mul--7-pressure.mir",
+        "multiplier": -7,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep/low-live/mul--7-pressure.as",
+        "candidate_id": "90c78be402759aa4559911ac778834d2f21808d1c48060e7e0c6d7a30fc14b74",
+        "context": "pressure",
+        "input_recipe_length": 7,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 8,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 29,
+            "dynamic_loads": 6,
+            "dynamic_nor": 6,
+            "dynamic_stores": 2,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 32,
+            "static_kernel_instructions": 25
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep/low-live/mul--7-pressure.mir",
+        "multiplier": -7,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/short/mul-171-plain.as",
+        "candidate_id": "17df08ca4758a2a804fc137f328fa5ca7d2b67bd1aab31c80f7404ad64bb1153",
+        "context": "plain",
+        "input_recipe_length": 10,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 10,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 20,
+            "dynamic_loads": 5,
+            "dynamic_nor": 0,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 20,
+            "static_kernel_instructions": 13
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/short/mul-171-plain.mir",
+        "multiplier": 171,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/low-live/mul-171-plain.as",
+        "candidate_id": "45dc27145ff99b9b9105e3cf8bf78bd0f9a6726a0e8790b2f138f4825adec877",
+        "context": "plain",
+        "input_recipe_length": 11,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 11,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 21,
+            "dynamic_loads": 5,
+            "dynamic_nor": 0,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 21,
+            "static_kernel_instructions": 14
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/low-live/mul-171-plain.mir",
+        "multiplier": 171,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/short/mul-171-x-live.as",
+        "candidate_id": "17df08ca4758a2a804fc137f328fa5ca7d2b67bd1aab31c80f7404ad64bb1153",
+        "context": "x-live",
+        "input_recipe_length": 10,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 10,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 21,
+            "dynamic_loads": 5,
+            "dynamic_nor": 1,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 21,
+            "static_kernel_instructions": 14
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/short/mul-171-x-live.mir",
+        "multiplier": 171,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/low-live/mul-171-x-live.as",
+        "candidate_id": "45dc27145ff99b9b9105e3cf8bf78bd0f9a6726a0e8790b2f138f4825adec877",
+        "context": "x-live",
+        "input_recipe_length": 11,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 11,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 22,
+            "dynamic_loads": 5,
+            "dynamic_nor": 1,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 22,
+            "static_kernel_instructions": 15
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/low-live/mul-171-x-live.mir",
+        "multiplier": 171,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/short/mul-171-pressure.as",
+        "candidate_id": "17df08ca4758a2a804fc137f328fa5ca7d2b67bd1aab31c80f7404ad64bb1153",
+        "context": "pressure",
+        "input_recipe_length": 10,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 14,
+            "dynamic_allocator_reload_loads": 1,
+            "dynamic_allocator_spill_stores": 1,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 35,
+            "dynamic_loads": 7,
+            "dynamic_nor": 4,
+            "dynamic_stores": 3,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 1,
+            "static_allocator_spill_stores": 1,
+            "static_complete_program_instructions": 38,
+            "static_kernel_instructions": 31
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/short/mul-171-pressure.mir",
+        "multiplier": 171,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/low-live/mul-171-pressure.as",
+        "candidate_id": "45dc27145ff99b9b9105e3cf8bf78bd0f9a6726a0e8790b2f138f4825adec877",
+        "context": "pressure",
+        "input_recipe_length": 11,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 14,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 33,
+            "dynamic_loads": 6,
+            "dynamic_nor": 4,
+            "dynamic_stores": 2,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 36,
+            "static_kernel_instructions": 29
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/low-live/mul-171-pressure.mir",
+        "multiplier": 171,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/short/mul-255-plain.as",
+        "candidate_id": "35cafc502f7cb9639c2f17e97e46489ecf31dbc62793b49fb4002fc1cdf91731",
+        "context": "plain",
+        "input_recipe_length": 10,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 10,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 20,
+            "dynamic_loads": 5,
+            "dynamic_nor": 0,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 20,
+            "static_kernel_instructions": 13
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/short/mul-255-plain.mir",
+        "multiplier": 255,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/low-live/mul-255-plain.as",
+        "candidate_id": "4da233eab4fd86714aa5de9561cf8775793a08c043532d013f6affcdd4668bda",
+        "context": "plain",
+        "input_recipe_length": 11,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 9,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 21,
+            "dynamic_loads": 5,
+            "dynamic_nor": 2,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 21,
+            "static_kernel_instructions": 14
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/low-live/mul-255-plain.mir",
+        "multiplier": 255,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/short/mul-255-x-live.as",
+        "candidate_id": "35cafc502f7cb9639c2f17e97e46489ecf31dbc62793b49fb4002fc1cdf91731",
+        "context": "x-live",
+        "input_recipe_length": 10,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 10,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 21,
+            "dynamic_loads": 5,
+            "dynamic_nor": 1,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 21,
+            "static_kernel_instructions": 14
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/short/mul-255-x-live.mir",
+        "multiplier": 255,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/low-live/mul-255-x-live.as",
+        "candidate_id": "4da233eab4fd86714aa5de9561cf8775793a08c043532d013f6affcdd4668bda",
+        "context": "x-live",
+        "input_recipe_length": 11,
+        "inputs_tested": 1007,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 9,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 0,
+            "dynamic_complete_program_instructions": 22,
+            "dynamic_loads": 5,
+            "dynamic_nor": 3,
+            "dynamic_stores": 0,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 22,
+            "static_kernel_instructions": 15
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/low-live/mul-255-x-live.mir",
+        "multiplier": 255,
+        "variant": "low-live"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/short/mul-255-pressure.as",
+        "candidate_id": "35cafc502f7cb9639c2f17e97e46489ecf31dbc62793b49fb4002fc1cdf91731",
+        "context": "pressure",
+        "input_recipe_length": 10,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 3,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 14,
+            "dynamic_allocator_reload_loads": 1,
+            "dynamic_allocator_spill_stores": 1,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 35,
+            "dynamic_loads": 7,
+            "dynamic_nor": 4,
+            "dynamic_stores": 3,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 1,
+            "static_allocator_spill_stores": 1,
+            "static_complete_program_instructions": 38,
+            "static_kernel_instructions": 31
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/short/mul-255-pressure.mir",
+        "multiplier": 255,
+        "variant": "short"
+      },
+      {
+        "assembly": "build/long-sequence-search/compiler-sweep-large/low-live/mul-255-pressure.as",
+        "candidate_id": "4da233eab4fd86714aa5de9561cf8775793a08c043532d013f6affcdd4668bda",
+        "context": "pressure",
+        "input_recipe_length": 11,
+        "inputs_tested": 1049,
+        "local_demand_x_preserved": 2,
+        "metrics_for_nonzero_x": [
+          {
+            "dynamic_add": 12,
+            "dynamic_allocator_reload_loads": 0,
+            "dynamic_allocator_spill_stores": 0,
+            "dynamic_beq": 1,
+            "dynamic_complete_program_instructions": 33,
+            "dynamic_loads": 6,
+            "dynamic_nor": 6,
+            "dynamic_stores": 2,
+            "spill_classification": "emitter allocator provenance comments mapped to executed PCs",
+            "static_allocator_reload_loads": 0,
+            "static_allocator_spill_stores": 0,
+            "static_complete_program_instructions": 36,
+            "static_kernel_instructions": 29
+          }
+        ],
+        "mir": "build/long-sequence-search/compiler-sweep-large/low-live/mul-255-pressure.mir",
+        "multiplier": 255,
+        "variant": "low-live"
+      }
+    ],
+    "commands": [
+      "build/long-sequence-search/compiler-sweep/commands.json",
+      "build/long-sequence-search/compiler-sweep-large/commands.json"
+    ],
+    "driver": "build/long-sequence-search/compare.py",
+    "llvm": "20.1.8",
+    "machine_verifier": true,
+    "measured_cases": 42882,
+    "optimization": "-O2",
+    "pressure_context": "The multiply result feeds four NORs with the original x, both other runtime arguments, and the old global word.",
+    "random_cases_per_kernel": 1000,
+    "selection": "fixed exports picked from one verified pool per sweep; allowance of one additional recipe instruction",
+    "simulator_seeds": {
+      "one_input": 584,
+      "three_inputs": 586
+    }
+  },
+  "initial_focused_verdicts_at_1s": {
+    "unknown": 18,
+    "unsat": 843
+  },
+  "live_programs_evaluated": 334745885,
+  "method": {
+    "candidate_acceptance": "fresh UNSAT for 32-bit source vs. target inequivalence with Z3 5.1.0",
+    "complete_search_is_within_declared_ordered_grammar": true,
+    "grammars": {
+      "accumulator": "one retained input and one evolving temporary, ADD/NOT grammar",
+      "add": "ADD of positive multiples, all uses backward, commuted operand pairs removed",
+      "add-high": "ADD for 127, 171, 255 with a sound upper bound on coefficient growth",
+      "affine": "one input, ADD of nonzero references and NOR(0, operand), exact affine probe at 0 and 1",
+      "boolean": "ADD/NOR SSA, two inputs and architectural zero, sample matches before SMT"
+    },
+    "retention": "up to two representatives per operation, length, all-mask liveness, dependency depth and NOR count",
+    "word_bits": 32
+  },
+  "operand_extensions_examined": 16513960979,
+  "operations_with_verified_sequences": 27,
+  "reproduce_search": [
+    "python3 scripts/search_longer.py --output build/longer-replay --workers 4",
+    "python3 scripts/search_longer.py --output build/longer-focused-replay --focused --extensions 6000000000 --verification-timeout-ms 8000 --workers 4"
+  ],
+  "schema_version": 1,
+  "shortlist": {
+    "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186",
+      "critical_path_in_instructions": 8,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 32
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 32
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 8,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          7,
+          8
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:63",
+      "output_value": 9,
+      "proof_path": "build/long-sequence-search/proofs/024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186.json",
+      "proof_sha256": "c592dcdb0453e63415a14b1dc6383503a5fc82fef924d1292616a28e1bf29b8a",
+      "query_path": "build/long-sequence-search/queries/024315f9ca1d01b27ae1594d14f353c93ce8d44b720b741f8a8fac2a6f0a2186.smt2",
+      "query_sha256": "2693e84a8d8e183df4ba9d46ddc5e56193c3080e678be8ee49eab624dc151dca",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v1 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v3 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v5 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v7 v8))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv63 32)))\n(assert (not (= source v9)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv63 32))",
+      "source_spec_hash": "e197dbd0d1407f9fac1c9149b80f981774a39c872822170f9a3d610c9f22c935",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "0458326644447dc2c11b23308b33c9078e1041ce97553576c3f63fd9ad2f7f2f": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "0458326644447dc2c11b23308b33c9078e1041ce97553576c3f63fd9ad2f7f2f",
+      "critical_path_in_instructions": 7,
+      "found_in": [
+        {
+          "grammar": "accumulator",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 7,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:23",
+      "output_value": 8,
+      "proof_path": "build/long-sequence-search/focused-retry/proofs/0458326644447dc2c11b23308b33c9078e1041ce97553576c3f63fd9ad2f7f2f.json",
+      "proof_sha256": "0ccfc5db000da0d2cf4031c4c1b3b63eb2aba63da124db48384c7d0d15136c5b",
+      "query_path": "build/long-sequence-search/focused-retry/queries/0458326644447dc2c11b23308b33c9078e1041ce97553576c3f63fd9ad2f7f2f.smt2",
+      "query_sha256": "acd0bb976e8a86b6ced085e43564c1460014d8f4ee7757a99a54c3def40b82bb",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 8000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v1 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v1 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v1 v7))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv23 32)))\n(assert (not (= source v8)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv23 32))",
+      "source_spec_hash": "e89ed8f9ae545efefd4f4179b521efd7cd8ce52f5f30b8052a6fe48caf725b6b",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "09edeb6acad6a9405aa36f2ef577e9d8fab4884d8a19d9cf9caaa8b26bdfa657": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "09edeb6acad6a9405aa36f2ef577e9d8fab4884d8a19d9cf9caaa8b26bdfa657",
+      "critical_path_in_instructions": 7,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 4
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 4
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 7,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          3,
+          7
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:43",
+      "output_value": 8,
+      "proof_path": "build/long-sequence-search/proofs/09edeb6acad6a9405aa36f2ef577e9d8fab4884d8a19d9cf9caaa8b26bdfa657.json",
+      "proof_sha256": "3d29a551fc7ca39a67975cd462b33ef0d247a1373b6e2f08ea260a208df2fe1d",
+      "query_path": "build/long-sequence-search/queries/09edeb6acad6a9405aa36f2ef577e9d8fab4884d8a19d9cf9caaa8b26bdfa657.smt2",
+      "query_sha256": "0f6d0f0d3e5e56259fb47167fc9e1d3f699fec5e4bcd39f545d713b1943c0c5d",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v3 v7))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv43 32)))\n(assert (not (= source v8)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv43 32))",
+      "source_spec_hash": "f88dfa5afed63ad183ece59c388e37ffed0c1f44b3f14c755acecd3c88ba74ad",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "1091e8cb1bb17a2f7638ba6469b8e3b0937844883cf9e716f8c5d033d63a27b5": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "1091e8cb1bb17a2f7638ba6469b8e3b0937844883cf9e716f8c5d033d63a27b5",
+      "critical_path_in_instructions": 7,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 14
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 14
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 7,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          4,
+          6
+        ],
+        [
+          "ADD",
+          6,
+          7
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:45",
+      "output_value": 8,
+      "proof_path": "build/long-sequence-search/proofs/1091e8cb1bb17a2f7638ba6469b8e3b0937844883cf9e716f8c5d033d63a27b5.json",
+      "proof_sha256": "c233a2ce4634e76854f9c9448ba8cd8ca6f648da6c38a78386689460b68ede0a",
+      "query_path": "build/long-sequence-search/queries/1091e8cb1bb17a2f7638ba6469b8e3b0937844883cf9e716f8c5d033d63a27b5.smt2",
+      "query_sha256": "48ea1095f892586b67acd2a210c94924b51b04fd3f2c7727821910f5e6e91b54",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v4 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v6 v7))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv45 32)))\n(assert (not (= source v8)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv45 32))",
+      "source_spec_hash": "797a549d51e2b9fa61b1f9d43958839413347010745ef40548e24a26c06e80f4",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "17df08ca4758a2a804fc137f328fa5ca7d2b67bd1aab31c80f7404ad64bb1153": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "17df08ca4758a2a804fc137f328fa5ca7d2b67bd1aab31c80f7404ad64bb1153",
+      "critical_path_in_instructions": 8,
+      "found_in": [
+        {
+          "grammar": "add-high",
+          "sample_matches_in_profile": 3
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 10,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          3,
+          8
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          9,
+          10
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:171",
+      "output_value": 11,
+      "proof_path": "build/long-sequence-search/focused-retry/proofs/17df08ca4758a2a804fc137f328fa5ca7d2b67bd1aab31c80f7404ad64bb1153.json",
+      "proof_sha256": "3851399349a6364b653258392ffd2181194c3cd4e336203a169e737332ce5d72",
+      "query_path": "build/long-sequence-search/focused-retry/queries/17df08ca4758a2a804fc137f328fa5ca7d2b67bd1aab31c80f7404ad64bb1153.smt2",
+      "query_sha256": "6bb4692326ce913c1a2139e86717a84bd48ab75251fc3e17046768f47611a1cb",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 8000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v5 () (_ BitVec 32) (bvadd v3 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v3 v8))\n(define-fun v10 () (_ BitVec 32) (bvadd v8 v8))\n(define-fun v11 () (_ BitVec 32) (bvadd v9 v10))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv171 32)))\n(assert (not (= source v11)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv171 32))",
+      "source_spec_hash": "0c867ab67178fd2bfb923592e1406bba73fdabe4f205b1e8e46798a48d2964a5",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "229802553bf16a8ad2cc7e8a87032f61a039a557a47506d4bcf43e442f4f47b8": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "229802553bf16a8ad2cc7e8a87032f61a039a557a47506d4bcf43e442f4f47b8",
+      "critical_path_in_instructions": 6,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 4
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 4
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 6,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          3,
+          6
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:23",
+      "output_value": 7,
+      "proof_path": "build/long-sequence-search/proofs/229802553bf16a8ad2cc7e8a87032f61a039a557a47506d4bcf43e442f4f47b8.json",
+      "proof_sha256": "7a599726cfb7333380102289a58b705e60846586a5a411e9ee3b8416b873d011",
+      "query_path": "build/long-sequence-search/queries/229802553bf16a8ad2cc7e8a87032f61a039a557a47506d4bcf43e442f4f47b8.smt2",
+      "query_sha256": "24a43663a10264182a04571639900e1d1fe911787e98c0be75fbad106c1bd997",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v3 v6))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv23 32)))\n(assert (not (= source v7)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv23 32))",
+      "source_spec_hash": "e89ed8f9ae545efefd4f4179b521efd7cd8ce52f5f30b8052a6fe48caf725b6b",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "26db865900cb8ae3edec00ee81b130ccdbf5dd9fed456ded9a195bbb4e31ae63": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "26db865900cb8ae3edec00ee81b130ccdbf5dd9fed456ded9a195bbb4e31ae63",
+      "critical_path_in_instructions": 5,
+      "found_in": [
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 7
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 6,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          5
+        ],
+        [
+          "NOR",
+          0,
+          6
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 2,
+      "operation_key": "mul:4294967289",
+      "output_value": 7,
+      "proof_path": "build/long-sequence-search/proofs/26db865900cb8ae3edec00ee81b130ccdbf5dd9fed456ded9a195bbb4e31ae63.json",
+      "proof_sha256": "f649b8686a7948a6fb8533f6e7d6d06594788e1a0bfb2c07e6837966ed1098ee",
+      "query_path": "build/long-sequence-search/queries/26db865900cb8ae3edec00ee81b130ccdbf5dd9fed456ded9a195bbb4e31ae63.smt2",
+      "query_sha256": "ea63324077ad6f675fd6b78bc3679057d3ce988ddbd3e01b9ce88c1de1d4680f",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvnot (bvor v0 v1)))\n(define-fun v5 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v6 () (_ BitVec 32) (bvadd v4 v5))\n(define-fun v7 () (_ BitVec 32) (bvnot (bvor v0 v6)))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv4294967289 32)))\n(assert (not (= source v7)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv4294967289 32))",
+      "source_spec_hash": "66898208e4a9f7c81eeab661785271f13dc120b4d2468cb560547b0537f11315",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39",
+      "critical_path_in_instructions": 6,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 8
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 8
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 7,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          3,
+          7
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:31",
+      "output_value": 8,
+      "proof_path": "build/long-sequence-search/proofs/2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39.json",
+      "proof_sha256": "280b2ba40f5524ae32f01430a4eb0d42919c4c7525af824ebc03485a1515baf0",
+      "query_path": "build/long-sequence-search/queries/2eb42aa0e8c28a342a3cb0aec983fcee02b5d6267611198cb42021276aef9e39.smt2",
+      "query_sha256": "fae760dd554845de05db4a47c900983ff2530b4d7026434b6424f0f830b8987a",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v5 () (_ BitVec 32) (bvadd v3 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v3 v7))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv31 32)))\n(assert (not (= source v8)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv31 32))",
+      "source_spec_hash": "a05fd8369f072ce32fdae2c402bb18a4c7d66d052fa05f8bbfb9657fff9fa3ae",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "312eaba11674e9ab2f2001370dd89bd89cf96a9e617b7f6ca1f81fab127f9891": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "312eaba11674e9ab2f2001370dd89bd89cf96a9e617b7f6ca1f81fab127f9891",
+      "critical_path_in_instructions": 8,
+      "found_in": [
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 2
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 8,
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "NOR",
+          0,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          1,
+          8
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 2,
+      "operation_key": "mul:4294967281",
+      "output_value": 9,
+      "proof_path": "build/long-sequence-search/proofs/312eaba11674e9ab2f2001370dd89bd89cf96a9e617b7f6ca1f81fab127f9891.json",
+      "proof_sha256": "d445f2edc0b19a4209edc0057a82e838a47ebc5fc1ec5e617e5dfd320c7d5792",
+      "query_path": "build/long-sequence-search/queries/312eaba11674e9ab2f2001370dd89bd89cf96a9e617b7f6ca1f81fab127f9891.smt2",
+      "query_sha256": "d24d79f109c4ecd30f54021df88d002d0568480461688d3d374666c38f164cf9",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvnot (bvor v0 v0)))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvnot (bvor v0 v3)))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v1 v8))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv4294967281 32)))\n(assert (not (= source v9)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv4294967281 32))",
+      "source_spec_hash": "544c87d1aa699aef40945c1157283860da8b197aa4ed7241a9ce4cc0aba16e35",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "31785efde498f05792f879eed8dee6769e163b25d8179519aae9eedd6815acb4": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "31785efde498f05792f879eed8dee6769e163b25d8179519aae9eedd6815acb4",
+      "critical_path_in_instructions": 8,
+      "found_in": [
+        {
+          "grammar": "add-high",
+          "sample_matches_in_profile": 102
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 10,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          6
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          7,
+          9
+        ],
+        [
+          "ADD",
+          9,
+          10
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:127",
+      "output_value": 11,
+      "proof_path": "build/long-sequence-search/focused-retry/proofs/31785efde498f05792f879eed8dee6769e163b25d8179519aae9eedd6815acb4.json",
+      "proof_sha256": "8ab4d0a33f2ce9625295ad431991ca83c053aa563cd658b8073de3766cb77543",
+      "query_path": "build/long-sequence-search/focused-retry/queries/31785efde498f05792f879eed8dee6769e163b25d8179519aae9eedd6815acb4.smt2",
+      "query_sha256": "b91f8114459062c7b5e7582e63308b936cc450276f3ce93d58a131aba4154e53",
+      "register_demand_by_preservation_mask": {
+        "0": 3,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 8000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v5 () (_ BitVec 32) (bvadd v3 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v1 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v9 () (_ BitVec 32) (bvadd v8 v8))\n(define-fun v10 () (_ BitVec 32) (bvadd v7 v9))\n(define-fun v11 () (_ BitVec 32) (bvadd v9 v10))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv127 32)))\n(assert (not (= source v11)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv127 32))",
+      "source_spec_hash": "acfc5b9eaac004c825b6b0d39b02b0633a257037b8f0cccc82e97edaa63589db",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "3222ea1ae592ac0750453ee448f70bcde11c60dc394e540f56fec62ce8d1062b": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "3222ea1ae592ac0750453ee448f70bcde11c60dc394e540f56fec62ce8d1062b",
+      "critical_path_in_instructions": 8,
+      "found_in": [
+        {
+          "grammar": "accumulator",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 8,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          1,
+          8
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:45",
+      "output_value": 9,
+      "proof_path": "build/long-sequence-search/focused-retry/proofs/3222ea1ae592ac0750453ee448f70bcde11c60dc394e540f56fec62ce8d1062b.json",
+      "proof_sha256": "ae7eb484e6d3df7aa91ed87d41cad3642564ecfc536747f912a338d947010e1a",
+      "query_path": "build/long-sequence-search/focused-retry/queries/3222ea1ae592ac0750453ee448f70bcde11c60dc394e540f56fec62ce8d1062b.smt2",
+      "query_sha256": "6c6968322a5dbb1ea2b993ee997cdd3b77201f621c11e9775503894f81c7a93d",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 8000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v1 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v1 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v1 v8))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv45 32)))\n(assert (not (= source v9)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv45 32))",
+      "source_spec_hash": "797a549d51e2b9fa61b1f9d43958839413347010745ef40548e24a26c06e80f4",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "35cafc502f7cb9639c2f17e97e46489ecf31dbc62793b49fb4002fc1cdf91731": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "35cafc502f7cb9639c2f17e97e46489ecf31dbc62793b49fb4002fc1cdf91731",
+      "critical_path_in_instructions": 10,
+      "found_in": [
+        {
+          "grammar": "add-high",
+          "sample_matches_in_profile": 24
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 10,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          4,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          9,
+          9
+        ],
+        [
+          "ADD",
+          6,
+          10
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:255",
+      "output_value": 11,
+      "proof_path": "build/long-sequence-search/focused-retry/proofs/35cafc502f7cb9639c2f17e97e46489ecf31dbc62793b49fb4002fc1cdf91731.json",
+      "proof_sha256": "e319ea5d574ca72aa092592cf84bafed9bb6f934e7cbf5528b4344fdb1615ebb",
+      "query_path": "build/long-sequence-search/focused-retry/queries/35cafc502f7cb9639c2f17e97e46489ecf31dbc62793b49fb4002fc1cdf91731.smt2",
+      "query_sha256": "e6c7d76f286ff07b06633eb19ab2275d4d91d5645730442836d4fa053ba85821",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 8000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v4 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v8 v8))\n(define-fun v10 () (_ BitVec 32) (bvadd v9 v9))\n(define-fun v11 () (_ BitVec 32) (bvadd v6 v10))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv255 32)))\n(assert (not (= source v11)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv255 32))",
+      "source_spec_hash": "63c26feb81baf266706a1e3e9aca7196c6ac0612a3ce6cf0e3b24688f8f83530",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "3c0040bb64f8e1faaebe5ae0b6f0a3d993a4188683c98d56d68abb788acac893": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "3c0040bb64f8e1faaebe5ae0b6f0a3d993a4188683c98d56d68abb788acac893",
+      "critical_path_in_instructions": 6,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 5
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 5
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 6,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:27",
+      "output_value": 7,
+      "proof_path": "build/long-sequence-search/proofs/3c0040bb64f8e1faaebe5ae0b6f0a3d993a4188683c98d56d68abb788acac893.json",
+      "proof_sha256": "a174dde825ff08db3add6be5f0090dd5c9c419a2f01e1f532240ecff4fdea201",
+      "query_path": "build/long-sequence-search/queries/3c0040bb64f8e1faaebe5ae0b6f0a3d993a4188683c98d56d68abb788acac893.smt2",
+      "query_sha256": "b20bd56dccb51d8890268b5d6814012b9b6874b084b733957b29fe66d783ac14",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v3 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v5 v6))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv27 32)))\n(assert (not (= source v7)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv27 32))",
+      "source_spec_hash": "0eb050c9e2d97739db51fc69497d556762fb31f32e7393aea32b293a20fae816",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "45dc27145ff99b9b9105e3cf8bf78bd0f9a6726a0e8790b2f138f4825adec877": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "45dc27145ff99b9b9105e3cf8bf78bd0f9a6726a0e8790b2f138f4825adec877",
+      "critical_path_in_instructions": 11,
+      "found_in": [
+        {
+          "grammar": "add-high",
+          "sample_matches_in_profile": 1
+        },
+        {
+          "grammar": "accumulator",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 11,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          1,
+          9
+        ],
+        [
+          "ADD",
+          10,
+          10
+        ],
+        [
+          "ADD",
+          1,
+          11
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:171",
+      "output_value": 12,
+      "proof_path": "build/long-sequence-search/focused-retry/proofs/45dc27145ff99b9b9105e3cf8bf78bd0f9a6726a0e8790b2f138f4825adec877.json",
+      "proof_sha256": "0935fca58b7a6f24e8544e5e4278c78522650887b7c17349af21820051c70a44",
+      "query_path": "build/long-sequence-search/focused-retry/queries/45dc27145ff99b9b9105e3cf8bf78bd0f9a6726a0e8790b2f138f4825adec877.smt2",
+      "query_sha256": "b2bd524b8aebffcb44c1b3154c5a84bee2626f5cc3228aad9fcec83b861c8b70",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 8000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v1 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v1 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v8 v8))\n(define-fun v10 () (_ BitVec 32) (bvadd v1 v9))\n(define-fun v11 () (_ BitVec 32) (bvadd v10 v10))\n(define-fun v12 () (_ BitVec 32) (bvadd v1 v11))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv171 32)))\n(assert (not (= source v12)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv171 32))",
+      "source_spec_hash": "0c867ab67178fd2bfb923592e1406bba73fdabe4f205b1e8e46798a48d2964a5",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "4da233eab4fd86714aa5de9561cf8775793a08c043532d013f6affcdd4668bda": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "4da233eab4fd86714aa5de9561cf8775793a08c043532d013f6affcdd4668bda",
+      "critical_path_in_instructions": 11,
+      "found_in": [
+        {
+          "previous_unresolved_id": "2bb20a4939e132fe59ee5ed82d8eda8799fe5aa4104fc095abe0223d956c21a2"
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 11,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "NOR",
+          0,
+          9
+        ],
+        [
+          "ADD",
+          1,
+          10
+        ],
+        [
+          "NOR",
+          0,
+          11
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 2,
+      "operation_key": "mul:255",
+      "output_value": 12,
+      "proof_path": "build/long-sequence-search/long-proof-retry/proofs/4da233eab4fd86714aa5de9561cf8775793a08c043532d013f6affcdd4668bda.json",
+      "proof_sha256": "4508793835d507bd81714461c11f6864098acc79144ae62ac1e70995a9733a32",
+      "query_path": "build/long-sequence-search/long-proof-retry/queries/4da233eab4fd86714aa5de9561cf8775793a08c043532d013f6affcdd4668bda.smt2",
+      "query_sha256": "862c739e8087e6755ca37ce407f84a21b5226d9a87badde0d7ddd1671411238b",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "5c227fc8f8e6f695ae2a9da760e616418091e0fba85d77cfb9d6b241df3ddd06",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 30000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v8 v8))\n(define-fun v10 () (_ BitVec 32) (bvnot (bvor v0 v9)))\n(define-fun v11 () (_ BitVec 32) (bvadd v1 v10))\n(define-fun v12 () (_ BitVec 32) (bvnot (bvor v0 v11)))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv255 32)))\n(assert (not (= source v12)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv255 32))",
+      "source_spec_hash": "63c26feb81baf266706a1e3e9aca7196c6ac0612a3ce6cf0e3b24688f8f83530",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "5cdc2cafc165d8c403f1b5e17b0879c519ab72011f2e0ddff8d336cc83318658": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "5cdc2cafc165d8c403f1b5e17b0879c519ab72011f2e0ddff8d336cc83318658",
+      "critical_path_in_instructions": 8,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 1
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 8,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          1,
+          8
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:43",
+      "output_value": 9,
+      "proof_path": "build/long-sequence-search/proofs/5cdc2cafc165d8c403f1b5e17b0879c519ab72011f2e0ddff8d336cc83318658.json",
+      "proof_sha256": "58ebc119a2b0ee90cc219072bad283d1780024a99c5aa465853e058affbad8a1",
+      "query_path": "build/long-sequence-search/queries/5cdc2cafc165d8c403f1b5e17b0879c519ab72011f2e0ddff8d336cc83318658.smt2",
+      "query_sha256": "ddde416e4907d987c5fe408c1d50ce73de2244420f2de0775de56be7cbfca1c1",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v1 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v1 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v1 v8))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv43 32)))\n(assert (not (= source v9)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv43 32))",
+      "source_spec_hash": "f88dfa5afed63ad183ece59c388e37ffed0c1f44b3f14c755acecd3c88ba74ad",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "6827389af4341ddb3399d93e0f59c0a65e0f1ed54142943a0bed234d3c4d2ac7": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "6827389af4341ddb3399d93e0f59c0a65e0f1ed54142943a0bed234d3c4d2ac7",
+      "critical_path_in_instructions": 8,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 40
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 40
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 9,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          8,
+          9
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:93",
+      "output_value": 10,
+      "proof_path": "build/long-sequence-search/proofs/6827389af4341ddb3399d93e0f59c0a65e0f1ed54142943a0bed234d3c4d2ac7.json",
+      "proof_sha256": "265a814e2ee76e5ce75db1578f15a676853956395831da78f485e583be1bc695",
+      "query_path": "build/long-sequence-search/queries/6827389af4341ddb3399d93e0f59c0a65e0f1ed54142943a0bed234d3c4d2ac7.smt2",
+      "query_sha256": "5d924fa2a5398326cbc9359ef8ae4530e44e6cafff4c5c05486f9ddd5259f932",
+      "register_demand_by_preservation_mask": {
+        "0": 3,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v1 v5))\n(define-fun v8 () (_ BitVec 32) (bvadd v6 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v8 v8))\n(define-fun v10 () (_ BitVec 32) (bvadd v8 v9))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv93 32)))\n(assert (not (= source v10)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv93 32))",
+      "source_spec_hash": "68f708aa1b92ef7026eee99426d09a8c70af8346bedbc0476bfb56e4a0ed94be",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "685787c1b930035c96621d32f532a7249548c7a4c655ebe439ab66efb43fd3bf": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "685787c1b930035c96621d32f532a7249548c7a4c655ebe439ab66efb43fd3bf",
+      "critical_path_in_instructions": 6,
+      "found_in": [
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 9
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 7,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "NOR",
+          0,
+          1
+        ],
+        [
+          "ADD",
+          5,
+          6
+        ],
+        [
+          "NOR",
+          0,
+          7
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 2,
+      "operation_key": "mul:4294967281",
+      "output_value": 8,
+      "proof_path": "build/long-sequence-search/proofs/685787c1b930035c96621d32f532a7249548c7a4c655ebe439ab66efb43fd3bf.json",
+      "proof_sha256": "544f4765ce779cad2a355007f159cbcece466a51d0659fe5da9ac158db7cc782",
+      "query_path": "build/long-sequence-search/queries/685787c1b930035c96621d32f532a7249548c7a4c655ebe439ab66efb43fd3bf.smt2",
+      "query_sha256": "8d556e5023d958dee5cdabfbee6bb1c4fcee1d984a2c3a43b85710db894505fe",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvnot (bvor v0 v1)))\n(define-fun v7 () (_ BitVec 32) (bvadd v5 v6))\n(define-fun v8 () (_ BitVec 32) (bvnot (bvor v0 v7)))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv4294967281 32)))\n(assert (not (= source v8)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv4294967281 32))",
+      "source_spec_hash": "544c87d1aa699aef40945c1157283860da8b197aa4ed7241a9ce4cc0aba16e35",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a",
+      "critical_path_in_instructions": 8,
+      "found_in": [
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 8,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "NOR",
+          0,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ],
+        [
+          "NOR",
+          0,
+          8
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 2,
+      "operation_key": "mul:31",
+      "output_value": 9,
+      "proof_path": "build/long-sequence-search/proofs/6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a.json",
+      "proof_sha256": "636ce76aed4f2a2ce2ea4be64e3cd43e5c941947f3f58fbbe8fa4cd4e246ce6b",
+      "query_path": "build/long-sequence-search/queries/6ba78b2e328fd05241c10dd26aa90443e5c5459dabdfe30eb032b75f20eae12a.smt2",
+      "query_sha256": "9cf5db91fa01894123d1f8547b63ef0ebe1880a5d1c474db24df4b9e4282d0d5",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvnot (bvor v0 v6)))\n(define-fun v8 () (_ BitVec 32) (bvadd v1 v7))\n(define-fun v9 () (_ BitVec 32) (bvnot (bvor v0 v8)))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv31 32)))\n(assert (not (= source v9)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv31 32))",
+      "source_spec_hash": "a05fd8369f072ce32fdae2c402bb18a4c7d66d052fa05f8bbfb9657fff9fa3ae",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "6d5106e0c80a08fee24a7f81c9c56a2ecf9cba40e9e126a3d477e23c0aba3d08": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "6d5106e0c80a08fee24a7f81c9c56a2ecf9cba40e9e126a3d477e23c0aba3d08",
+      "critical_path_in_instructions": 8,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 8
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 8
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 8,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          2,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          4,
+          7
+        ],
+        [
+          "ADD",
+          7,
+          8
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:85",
+      "output_value": 9,
+      "proof_path": "build/long-sequence-search/proofs/6d5106e0c80a08fee24a7f81c9c56a2ecf9cba40e9e126a3d477e23c0aba3d08.json",
+      "proof_sha256": "5cfe163c640e492f04dcecdf6a1e28f23a19bd3e006eb4c71394d1dcb074de70",
+      "query_path": "build/long-sequence-search/queries/6d5106e0c80a08fee24a7f81c9c56a2ecf9cba40e9e126a3d477e23c0aba3d08.smt2",
+      "query_sha256": "aa66a7f96cfb64d25fe9b2b14ddb3543cf756b607eafcad4f6960e2dd74ef9a8",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v4 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v7 v8))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv85 32)))\n(assert (not (= source v9)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv85 32))",
+      "source_spec_hash": "3b817cfa9ccf652a075704f2d3aa56394abdb358fc59710330c2f092516e5577",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "7864afcae44ddbc6611e66dcbe0c7d2e26ba061554cc9d0a040000a1021b9ef7": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "7864afcae44ddbc6611e66dcbe0c7d2e26ba061554cc9d0a040000a1021b9ef7",
+      "critical_path_in_instructions": 5,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 4
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 4
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 5,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          3,
+          4
+        ],
+        [
+          "ADD",
+          4,
+          5
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:15",
+      "output_value": 6,
+      "proof_path": "build/long-sequence-search/proofs/7864afcae44ddbc6611e66dcbe0c7d2e26ba061554cc9d0a040000a1021b9ef7.json",
+      "proof_sha256": "160ae6a134fc01ee6bc720c19440047d77eb21e874c644517f92d61a42c7c39e",
+      "query_path": "build/long-sequence-search/queries/7864afcae44ddbc6611e66dcbe0c7d2e26ba061554cc9d0a040000a1021b9ef7.smt2",
+      "query_sha256": "d6176d54a668d847a699287a2aabff049876b4b9b17f8198eea9d903ecdeaa39",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 3
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v3 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v4 v5))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv15 32)))\n(assert (not (= source v6)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv15 32))",
+      "source_spec_hash": "32fbffc39caccd80e7e166cdb60dd0c238ac1b5695e5293c819c58b6af11547c",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "90c78be402759aa4559911ac778834d2f21808d1c48060e7e0c6d7a30fc14b74": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "90c78be402759aa4559911ac778834d2f21808d1c48060e7e0c6d7a30fc14b74",
+      "critical_path_in_instructions": 7,
+      "found_in": [
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 2
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 7,
+      "instructions": [
+        [
+          "NOR",
+          0,
+          0
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "NOR",
+          0,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 2,
+      "operation_key": "mul:4294967289",
+      "output_value": 8,
+      "proof_path": "build/long-sequence-search/proofs/90c78be402759aa4559911ac778834d2f21808d1c48060e7e0c6d7a30fc14b74.json",
+      "proof_sha256": "80d3d4113b37321d967a1c97c06bf287ab467e94a3265fad16a030cc67719b39",
+      "query_path": "build/long-sequence-search/queries/90c78be402759aa4559911ac778834d2f21808d1c48060e7e0c6d7a30fc14b74.smt2",
+      "query_sha256": "a7701ef40c15be1c5a35575dffc0398c174215ce584ce3038381785c0dc3ce10",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvnot (bvor v0 v0)))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvnot (bvor v0 v3)))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v1 v7))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv4294967289 32)))\n(assert (not (= source v8)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv4294967289 32))",
+      "source_spec_hash": "66898208e4a9f7c81eeab661785271f13dc120b4d2468cb560547b0537f11315",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "91d88d148cd406765ec5407594af23be08d797e0bba77bb9953b40f9d905b90f": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "91d88d148cd406765ec5407594af23be08d797e0bba77bb9953b40f9d905b90f",
+      "critical_path_in_instructions": 7,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 1
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 7,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:27",
+      "output_value": 8,
+      "proof_path": "build/long-sequence-search/proofs/91d88d148cd406765ec5407594af23be08d797e0bba77bb9953b40f9d905b90f.json",
+      "proof_sha256": "7adf1acc0e4099fe340a7fddd481e56f5eebeb94fac016fc5b33d4e24ef27bde",
+      "query_path": "build/long-sequence-search/queries/91d88d148cd406765ec5407594af23be08d797e0bba77bb9953b40f9d905b90f.smt2",
+      "query_sha256": "879b66499295a317a54a69bc584bb3e302b8ba8ab7d0367e72a698a5365ad0fb",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v1 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v1 v7))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv27 32)))\n(assert (not (= source v8)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv27 32))",
+      "source_spec_hash": "0eb050c9e2d97739db51fc69497d556762fb31f32e7393aea32b293a20fae816",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "99ab7ab36cc2b91007b4fc24109bb22d8172332113effd2a1483ca32880f3f44": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "99ab7ab36cc2b91007b4fc24109bb22d8172332113effd2a1483ca32880f3f44",
+      "critical_path_in_instructions": 10,
+      "found_in": [
+        {
+          "grammar": "accumulator",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 10,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "NOR",
+          0,
+          8
+        ],
+        [
+          "ADD",
+          1,
+          9
+        ],
+        [
+          "NOR",
+          0,
+          10
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 2,
+      "operation_key": "mul:127",
+      "output_value": 11,
+      "proof_path": "build/long-sequence-search/focused-retry/proofs/99ab7ab36cc2b91007b4fc24109bb22d8172332113effd2a1483ca32880f3f44.json",
+      "proof_sha256": "6b7bea90dfbb054ea3a3e6b7c2f8cb77b3973baa884020c2d151769920ed7dc4",
+      "query_path": "build/long-sequence-search/focused-retry/queries/99ab7ab36cc2b91007b4fc24109bb22d8172332113effd2a1483ca32880f3f44.smt2",
+      "query_sha256": "35d54baac2d9887fa23c4f34a7f3063af78a68b9fd317d4176a414f4599ca75a",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 8000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvnot (bvor v0 v8)))\n(define-fun v10 () (_ BitVec 32) (bvadd v1 v9))\n(define-fun v11 () (_ BitVec 32) (bvnot (bvor v0 v10)))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv127 32)))\n(assert (not (= source v11)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv127 32))",
+      "source_spec_hash": "acfc5b9eaac004c825b6b0d39b02b0633a257037b8f0cccc82e97edaa63589db",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8",
+      "critical_path_in_instructions": 9,
+      "found_in": [
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 9,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "NOR",
+          0,
+          7
+        ],
+        [
+          "ADD",
+          1,
+          8
+        ],
+        [
+          "NOR",
+          0,
+          9
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 2,
+      "operation_key": "mul:63",
+      "output_value": 10,
+      "proof_path": "build/long-sequence-search/proofs/ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8.json",
+      "proof_sha256": "d2f3c5e0605ff3e05cc6702de79064ac1b9cbcfaacff8919f0887fe9de0860fe",
+      "query_path": "build/long-sequence-search/queries/ba5b3b88abc9d59a59f6dbe17b64c2ac1222fc9ed9f870bf7950e76cc1fb86d8.smt2",
+      "query_sha256": "1b8f4b1c975ce545a22127d478a8fd6fec457a5452f0209418137dbb7e8c4fb2",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvnot (bvor v0 v7)))\n(define-fun v9 () (_ BitVec 32) (bvadd v1 v8))\n(define-fun v10 () (_ BitVec 32) (bvnot (bvor v0 v9)))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv63 32)))\n(assert (not (= source v10)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv63 32))",
+      "source_spec_hash": "e197dbd0d1407f9fac1c9149b80f981774a39c872822170f9a3d610c9f22c935",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "bf13fb5569367e37d218f9fd52bafdc8317cb9bcbd539b65d0cd9344a7701f43": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "bf13fb5569367e37d218f9fd52bafdc8317cb9bcbd539b65d0cd9344a7701f43",
+      "critical_path_in_instructions": 9,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 1
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 9,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          6
+        ],
+        [
+          "ADD",
+          7,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          1,
+          9
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:85",
+      "output_value": 10,
+      "proof_path": "build/long-sequence-search/proofs/bf13fb5569367e37d218f9fd52bafdc8317cb9bcbd539b65d0cd9344a7701f43.json",
+      "proof_sha256": "d2d47cadb29379b8e4d109ad1ec269668f4e86f924a64f1dbd3147af557877a8",
+      "query_path": "build/long-sequence-search/queries/bf13fb5569367e37d218f9fd52bafdc8317cb9bcbd539b65d0cd9344a7701f43.smt2",
+      "query_sha256": "59d416225abd40906f448aa58c513579346082039f2da032096aeaa2887c0e40",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v1 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v1 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v8 v8))\n(define-fun v10 () (_ BitVec 32) (bvadd v1 v9))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv85 32)))\n(assert (not (= source v10)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv85 32))",
+      "source_spec_hash": "3b817cfa9ccf652a075704f2d3aa56394abdb358fc59710330c2f092516e5577",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8",
+      "critical_path_in_instructions": 6,
+      "found_in": [
+        {
+          "grammar": "add",
+          "sample_matches_in_profile": 1
+        },
+        {
+          "grammar": "affine",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 6,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          1,
+          2
+        ],
+        [
+          "ADD",
+          3,
+          3
+        ],
+        [
+          "ADD",
+          1,
+          4
+        ],
+        [
+          "ADD",
+          5,
+          5
+        ],
+        [
+          "ADD",
+          1,
+          6
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:15",
+      "output_value": 7,
+      "proof_path": "build/long-sequence-search/proofs/d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8.json",
+      "proof_sha256": "188101752883f3985583f7f63c73976b9e6c90a5bf4e7c152b8b420319ee8833",
+      "query_path": "build/long-sequence-search/queries/d37be339219bdc1764ec0c1a34cfd4fca8b4e6650e0265fab96ea49634bf48b8.smt2",
+      "query_sha256": "33927b6036300afdf8b2e3293b38e131e1219b5095b002fe9dad9df0de7d18f3",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v1 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v1 v6))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv15 32)))\n(assert (not (= source v7)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv15 32))",
+      "source_spec_hash": "32fbffc39caccd80e7e166cdb60dd0c238ac1b5695e5293c819c58b6af11547c",
+      "verification_status": "unsat",
+      "word_bits": 32
+    },
+    "e38bbdbbba053bd31bd3d97c957bde6de94ab5ab5ca12597e68b6c6bda6ce487": {
+      "available_constants": [
+        0
+      ],
+      "candidate_id": "e38bbdbbba053bd31bd3d97c957bde6de94ab5ab5ca12597e68b6c6bda6ce487",
+      "critical_path_in_instructions": 10,
+      "found_in": [
+        {
+          "grammar": "accumulator",
+          "sample_matches_in_profile": 1
+        }
+      ],
+      "input_order": [
+        "x0"
+      ],
+      "instruction_count": 10,
+      "instructions": [
+        [
+          "ADD",
+          1,
+          1
+        ],
+        [
+          "ADD",
+          2,
+          2
+        ],
+        [
+          "ADD",
+          1,
+          3
+        ],
+        [
+          "ADD",
+          4,
+          4
+        ],
+        [
+          "ADD",
+          1,
+          5
+        ],
+        [
+          "ADD",
+          6,
+          6
+        ],
+        [
+          "ADD",
+          1,
+          7
+        ],
+        [
+          "ADD",
+          8,
+          8
+        ],
+        [
+          "ADD",
+          9,
+          9
+        ],
+        [
+          "ADD",
+          1,
+          10
+        ]
+      ],
+      "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+      "nor_count": 0,
+      "operation_key": "mul:93",
+      "output_value": 11,
+      "proof_path": "build/long-sequence-search/focused-retry/proofs/e38bbdbbba053bd31bd3d97c957bde6de94ab5ab5ca12597e68b6c6bda6ce487.json",
+      "proof_sha256": "2e06c24e6797724369e3c12574675514c3e8d15f493b5732a270900fb6175743",
+      "query_path": "build/long-sequence-search/focused-retry/queries/e38bbdbbba053bd31bd3d97c957bde6de94ab5ab5ca12597e68b6c6bda6ce487.smt2",
+      "query_sha256": "679ea742b1c095288051674b6c349f848db59b11415ea956f653e45b8ede28d6",
+      "register_demand_by_preservation_mask": {
+        "0": 2,
+        "1": 2
+      },
+      "schema_version": 1,
+      "search_config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f",
+      "smt2_query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 8000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v1 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v1 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v1 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v8 v8))\n(define-fun v10 () (_ BitVec 32) (bvadd v9 v9))\n(define-fun v11 () (_ BitVec 32) (bvadd v1 v10))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv93 32)))\n(assert (not (= source v11)))\n(check-sat)\n",
+      "solver_version": "5.1.0",
+      "source_expression": "(bvmul x0 (_ bv93 32))",
+      "source_spec_hash": "68f708aa1b92ef7026eee99426d09a8c70af8346bedbc0476bfb56e4a0ed94be",
+      "verification_status": "unsat",
+      "word_bits": 32
+    }
+  },
+  "verification": {
+    "broad": {
+      "archive": "build/long-sequence-search/pool.json",
+      "config": {
+        "extension_budget_per_length": 3000000000,
+        "maximum_lengths": {
+          "add": 10,
+          "affine": 9,
+          "boolean": 7
+        },
+        "representatives_per_profile": 2,
+        "schema_version": 1,
+        "seconds_per_length": 75,
+        "targets": {
+          "add": [
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            13,
+            15,
+            23,
+            27,
+            31,
+            43,
+            45,
+            63,
+            85,
+            93,
+            127,
+            171,
+            255
+          ],
+          "affine": [
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            13,
+            15,
+            23,
+            27,
+            31,
+            43,
+            45,
+            63,
+            85,
+            93,
+            127,
+            171,
+            255,
+            4294967295,
+            4294967293,
+            4294967289,
+            4294967281,
+            4294967265,
+            4294967233
+          ],
+          "boolean": []
+        },
+        "verification_timeout_ms": 1000
+      },
+      "pool_hash": "bb79f376ab387a8359e2b5305fe09f9c8fca2ff976b0a50dbc0bb064460dabe0",
+      "replay_log": "build/long-sequence-search/replay-final.log",
+      "verdicts": {
+        "sat": 56,
+        "unsat": 8848
+      }
+    },
+    "focused_with_longer_verification": {
+      "archive": "build/long-sequence-search/focused-retry/pool.json",
+      "config": {
+        "extension_budget_per_length": 6000000000,
+        "maximum_lengths": {
+          "accumulator": 12,
+          "add-high": 11
+        },
+        "representatives_per_profile": 2,
+        "schema_version": 1,
+        "seconds_per_length": 75,
+        "targets": {
+          "accumulator": [
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            13,
+            15,
+            23,
+            27,
+            31,
+            43,
+            45,
+            63,
+            85,
+            93,
+            127,
+            171,
+            255,
+            4294967295,
+            4294967293,
+            4294967289,
+            4294967281,
+            4294967265,
+            4294967233
+          ],
+          "add-high": [
+            127,
+            171,
+            255
+          ]
+        },
+        "verification_timeout_ms": 8000
+      },
+      "pool_hash": "5a8d63e966d5ae0f29181b6aae607827400a93ef4382380693ca898dca4bc385",
+      "replay_log": "build/long-sequence-search/focused-replay.log",
+      "verdicts": {
+        "unknown": 4,
+        "unsat": 857
+      }
+    },
+    "remaining_solver_retries": {
+      "archive": "build/long-sequence-search/long-proof-retry/pool.json",
+      "config": {
+        "extension_budget_per_length": 6000000000,
+        "maximum_lengths": {
+          "accumulator": 12,
+          "add-high": 11
+        },
+        "representatives_per_profile": 2,
+        "schema_version": 1,
+        "seconds_per_length": 75,
+        "targets": {
+          "accumulator": [
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            13,
+            15,
+            23,
+            27,
+            31,
+            43,
+            45,
+            63,
+            85,
+            93,
+            127,
+            171,
+            255,
+            4294967295,
+            4294967293,
+            4294967289,
+            4294967281,
+            4294967265,
+            4294967233
+          ],
+          "add-high": [
+            127,
+            171,
+            255
+          ]
+        },
+        "verification_timeout_ms": 30000
+      },
+      "pool_hash": "28787ac47ac8ac501bfe2c4c158dbc54dae1c0861e8fdc1dd97c8fbfc1159cba",
+      "replay_log": "build/long-sequence-search/long-proof-replay.log",
+      "verdicts": {
+        "unknown": 2,
+        "unsat": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "accepted": true,
+  "arity": 1,
+  "config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+  "counterexample": null,
+  "counterexample_query": null,
+  "instructions": [
+    [
+      "ADD",
+      1,
+      1
+    ],
+    [
+      "ADD",
+      1,
+      2
+    ],
+    [
+      "ADD",
+      2,
+      3
+    ],
+    [
+      "ADD",
+      4,
+      4
+    ],
+    [
+      "ADD",
+      5,
+      5
+    ],
+    [
+      "ADD",
+      3,
+      6
+    ],
+    [
+      "ADD",
+      6,
+      7
+    ]
+  ],
+  "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+  "key": "mul:43",
+  "output": 8,
+  "query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v3 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v6 v7))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv43 32)))\n(assert (not (= source v8)))\n(check-sat)\n",
+  "query_sha256": "bc92d59535114e51f8b279a1d2b3ffc559a20ea0c2748f4a32dc237d920e20d7",
+  "reason": null,
+  "returncode": 0,
+  "schema_version": 1,
+  "solver_version": "5.1.0",
+  "solver_version_output": "Z3 version 5.1.0 - 64 bit",
+  "source_expression": "(bvmul x0 (_ bv43 32))",
+  "source_spec_hash": "f88dfa5afed63ad183ece59c388e37ffed0c1f44b3f14c755acecd3c88ba74ad",
+  "status": "unsat",
+  "stderr": "",
+  "stdout": "unsat\n",
+  "word_bits": 32
+}

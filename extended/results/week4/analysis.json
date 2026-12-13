@@ -1,0 +1,14 @@
+{
+  "archived_verified_sequences": 9477,
+  "checked_cases": 163192,
+  "failed": 0,
+  "frontier_points": 77,
+  "pair_count": 133,
+  "passed": 160,
+  "pool_hash": "165913b92b6790800a8c375c72bbd5846fb0a527102d67f28db7268a783117fe",
+  "rows": 160,
+  "run_lock_hash": "b6bde983d28d473e48ec22d8152a32d23b29cbed05db8dd5b11530a6bf4fc9a7",
+  "schema_version": 1,
+  "search_coverage_sha256": "04021a50070689322e51c991fe1b32567cdf63f5f814ec502df95f86802a8fe5",
+  "search_runs": 49
+}

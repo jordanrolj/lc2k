@@ -1,0 +1,85 @@
+body: |
+  bb.0.entry:
+    liveins: $r1
+  
+    %0:gpr = COPY $r1
+    %1:gpr = LDG @state, implicit $r0 :: (dereferenceable load (s32) from @state)
+    %2:gpr = ADD %1, %1
+    %3:gpr = ADD %1, %2
+    %4:gpr = ADD %2, %2
+    %5:gpr = ADD %3, %4
+    %6:gpr = ADD %5, %5
+    %7:gpr = ADD %6, %6
+    %8:gpr = ADD %3, %7
+    %9:gpr = LDG @words, implicit $r0 :: (dereferenceable load (s32) from @words)
+    %10:gpr = ADD %8, %9
+    %11:gpr = LDG @state + 1, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([2 x i32], ptr @state, i32 0, i32 1)`)
+    %12:gpr = ADD %11, %11
+    %13:gpr = ADD %11, %12
+    %14:gpr = ADD %12, %12
+    %15:gpr = ADD %13, %14
+    %16:gpr = ADD %15, %15
+    %17:gpr = ADD %16, %16
+    %18:gpr = ADD %13, %17
+    %19:gpr = ADD %10, %10
+    %20:gpr = ADD %10, %19
+    %21:gpr = ADD %19, %19
+    %22:gpr = ADD %20, %21
+    %23:gpr = ADD %22, %22
+    %24:gpr = ADD %23, %23
+    %25:gpr = ADD %20, %24
+    %26:gpr = LDG @words + 1, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @words, i32 0, i32 1)`)
+    %27:gpr = ADD %18, %26
+    %28:gpr = LDG @words + 2, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @words, i32 0, i32 2)`)
+    %29:gpr = ADD %25, %28
+    %30:gpr = ADD %27, %27
+    %31:gpr = ADD %27, %30
+    %32:gpr = ADD %30, %30
+    %33:gpr = ADD %31, %32
+    %34:gpr = ADD %33, %33
+    %35:gpr = ADD %34, %34
+    %36:gpr = ADD %31, %35
+    %37:gpr = ADD %29, %29
+    %38:gpr = ADD %29, %37
+    %39:gpr = ADD %37, %37
+    %40:gpr = ADD %38, %39
+    %41:gpr = ADD %40, %40
+    %42:gpr = ADD %41, %41
+    %43:gpr = ADD %38, %42
+    %44:gpr = LDG @words + 3, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @words, i32 0, i32 3)`)
+    %45:gpr = ADD %36, %44
+    %46:gpr = LDG @words + 4, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @words, i32 0, i32 4)`)
+    %47:gpr = ADD %43, %46
+    %48:gpr = ADD %45, %45
+    %49:gpr = ADD %45, %48
+    %50:gpr = ADD %48, %48
+    %51:gpr = ADD %49, %50
+    %52:gpr = ADD %51, %51
+    %53:gpr = ADD %52, %52
+    %54:gpr = ADD %49, %53
+    %55:gpr = ADD %47, %47
+    %56:gpr = ADD %47, %55
+    %57:gpr = ADD %55, %55
+    %58:gpr = ADD %56, %57
+    %59:gpr = ADD %58, %58
+    %60:gpr = ADD %59, %59
+    %61:gpr = ADD %56, %60
+    %62:gpr = LDG @words + 5, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @words, i32 0, i32 5)`)
+    %63:gpr = ADD %54, %62
+    %64:gpr = LDG @words + 6, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @words, i32 0, i32 6)`)
+    %65:gpr = ADD %61, %64
+    %66:gpr = ADD %63, %63
+    %67:gpr = ADD %63, %66
+    %68:gpr = ADD %66, %66
+    %69:gpr = ADD %67, %68
+    %70:gpr = ADD %69, %69
+    %71:gpr = ADD %70, %70
+    %72:gpr = ADD %67, %71
+    %73:gpr = LDG @words + 7, implicit $r0 :: (dereferenceable load (s32) from `ptr getelementptr ([8 x i32], ptr @words, i32 0, i32 7)`)
+    %74:gpr = ADD %72, %73
+    STG %74, @state + 1, implicit $r0 :: (store (s32) into `ptr getelementptr ([2 x i32], ptr @state, i32 0, i32 1)`)
+    STG %65, @state, implicit $r0 :: (store (s32) into @state)
+    %75:gpr = ADD %65, %74
+    %76:gpr = ADD %75, %0
+    $r1 = COPY %76
+    RET implicit-def dead $r4, implicit $r1, implicit $r7

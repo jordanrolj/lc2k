@@ -1,0 +1,75 @@
+{
+  "accepted": true,
+  "arity": 1,
+  "config_hash": "d5ff92816e94102f075c5fa1dcf0d478bc38cfff9cabe9d802cbd8ca7fa73f6f",
+  "counterexample": null,
+  "counterexample_query": null,
+  "instructions": [
+    [
+      "ADD",
+      1,
+      1
+    ],
+    [
+      "ADD",
+      1,
+      2
+    ],
+    [
+      "ADD",
+      2,
+      2
+    ],
+    [
+      "ADD",
+      3,
+      4
+    ],
+    [
+      "ADD",
+      5,
+      5
+    ],
+    [
+      "ADD",
+      6,
+      6
+    ],
+    [
+      "ADD",
+      7,
+      7
+    ],
+    [
+      "ADD",
+      3,
+      8
+    ],
+    [
+      "ADD",
+      8,
+      8
+    ],
+    [
+      "ADD",
+      9,
+      10
+    ]
+  ],
+  "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+  "key": "mul:171",
+  "output": 11,
+  "query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 8000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v1 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v5 () (_ BitVec 32) (bvadd v3 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v8 () (_ BitVec 32) (bvadd v7 v7))\n(define-fun v9 () (_ BitVec 32) (bvadd v3 v8))\n(define-fun v10 () (_ BitVec 32) (bvadd v8 v8))\n(define-fun v11 () (_ BitVec 32) (bvadd v9 v10))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv171 32)))\n(assert (not (= source v11)))\n(check-sat)\n",
+  "query_sha256": "6bb4692326ce913c1a2139e86717a84bd48ab75251fc3e17046768f47611a1cb",
+  "reason": null,
+  "returncode": 0,
+  "schema_version": 1,
+  "solver_version": "5.1.0",
+  "solver_version_output": "Z3 version 5.1.0 - 64 bit",
+  "source_expression": "(bvmul x0 (_ bv171 32))",
+  "source_spec_hash": "0c867ab67178fd2bfb923592e1406bba73fdabe4f205b1e8e46798a48d2964a5",
+  "status": "unsat",
+  "stderr": "",
+  "stdout": "unsat\n",
+  "word_bits": 32
+}

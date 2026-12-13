@@ -1,0 +1,70 @@
+{
+  "accepted": true,
+  "arity": 1,
+  "config_hash": "41916e078913a69b791a72ce91e68242d212d02c6d4610a2986c570b0afbcffd",
+  "counterexample": null,
+  "counterexample_query": null,
+  "instructions": [
+    [
+      "ADD",
+      1,
+      1
+    ],
+    [
+      "ADD",
+      2,
+      2
+    ],
+    [
+      "ADD",
+      3,
+      3
+    ],
+    [
+      "ADD",
+      4,
+      4
+    ],
+    [
+      "ADD",
+      5,
+      5
+    ],
+    [
+      "NOR",
+      0,
+      1
+    ],
+    [
+      "ADD",
+      6,
+      6
+    ],
+    [
+      "ADD",
+      7,
+      8
+    ],
+    [
+      "NOR",
+      0,
+      9
+    ]
+  ],
+  "isa_spec_hash": "f2f79f0b460f7ee3aaef711293c783862130bfae913a48cc39adc171bfff45d0",
+  "key": "mul:4294967233",
+  "output": 10,
+  "query": "; LC2K source != target, 32-bit modular arithmetic\n(set-logic QF_BV)\n(set-option :timeout 1000)\n(set-option :produce-models true)\n(declare-fun x0 () (_ BitVec 32))\n(define-fun v0 () (_ BitVec 32) #x00000000)\n(define-fun v1 () (_ BitVec 32) x0)\n(define-fun v2 () (_ BitVec 32) (bvadd v1 v1))\n(define-fun v3 () (_ BitVec 32) (bvadd v2 v2))\n(define-fun v4 () (_ BitVec 32) (bvadd v3 v3))\n(define-fun v5 () (_ BitVec 32) (bvadd v4 v4))\n(define-fun v6 () (_ BitVec 32) (bvadd v5 v5))\n(define-fun v7 () (_ BitVec 32) (bvnot (bvor v0 v1)))\n(define-fun v8 () (_ BitVec 32) (bvadd v6 v6))\n(define-fun v9 () (_ BitVec 32) (bvadd v7 v8))\n(define-fun v10 () (_ BitVec 32) (bvnot (bvor v0 v9)))\n(define-fun source () (_ BitVec 32) (bvmul x0 (_ bv4294967233 32)))\n(assert (not (= source v10)))\n(check-sat)\n",
+  "query_sha256": "fead82a6a9716ccaecc7f88a523df093049133ea1f6bb0b3edec3e37654abbdc",
+  "reason": null,
+  "returncode": 0,
+  "schema_version": 1,
+  "solver_version": "5.1.0",
+  "solver_version_output": "Z3 version 5.1.0 - 64 bit",
+  "source_expression": "(bvmul x0 (_ bv4294967233 32))",
+  "source_spec_hash": "4280d82eb6b062573e2332e0470f3d44143f4a07877bb3a285b4aed0f00ab33b",
+  "status": "unsat",
+  "stderr": "",
+  "stdout": "unsat\n",
+  "word_bits": 32
+}
