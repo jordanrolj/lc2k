@@ -53,7 +53,7 @@ Drescher and Engelke synthesize LLVM instruction-selection rules from formal des
 
 \section{Methodology}\label{sec:methods}
 \subsection{Experimental design}
-Both selection policies use the same programs, inputs, independent reference implementations, and pool of verified recipes. We compile with LLVM 20.1.8, \texttt{-O2}, machine-instruction verification, and LLVM's greedy register allocator. Each build runs on eight deliberately chosen inputs and 64 inputs generated from a fixed random seed. For one AND test, we pass in \texttt{0x80000000} and \texttt{0xFFFFFFFF} and expect \texttt{0x80000000} back. Tests of array programs also set the initial contents of memory. The benchmark archive records the exact inputs and seed~\cite{integrationresults}.
+Both selection policies use the same programs, inputs, independent reference implementations, and set of verified recipes. We compile with LLVM 20.1.8 at \texttt{-O2}, with machine-instruction verification enabled and LLVM's greedy register allocator. Each build runs on eight deliberately chosen inputs and 64 random inputs generated from a fixed seed. In one AND test, we pass in \texttt{0x80000000} and \texttt{0xFFFFFFFF} and expect \texttt{0x80000000} back. For array programs, we also set the starting values in memory. The benchmark archive records the exact inputs and seed~\cite{integrationresults}.
 
 We ran three experiments. First, we searched for recipes of at most 1, 2, 3, and 5 instructions. At each limit, we used the same requested operations and search budgets and recorded which operations the search covered. Second, we compiled the plain and high-pressure AND functions once for each of the eight verified AND recipes. We did the same for multiplication by 15 using its five recipes. Within each test function we forced the recipe at one operation site and held the rest of the test fixed. This gave 26 builds.
 
@@ -150,7 +150,7 @@ For multiplication by a runtime value, the backend instead generates a 32-iterat
 \subsection{Search and correctness}
 The bounded search first finds OR at two instructions, AND at three, and multiplication by 15 at five (Table~\ref{tab:search}). At the largest limit, AND and OR each reached the cap of eight verified recipes, and the multiply-by-15 search found four recipes. The times measure one offline search per operation and length limit, with no cache controls~\cite{results}. The final pool adds two reverified sequences to those 20, including the six-ADD sequence for multiplication by 15 (Table~\ref{tab:costs})~\cite{integrationresults}.
 
-All 22 recipes passed proof replay. The full benchmark suite passed all 5,616 runs, and the smaller suite passed all 936 runs. We reran both suites and reproduced their results~\cite{integrationresults}.
+We reran the Z3 equivalence checks for all 22 recipes. All 5,616 runs in the full benchmark suite and all 936 runs in the smaller suite passed their correctness checks. We reran both benchmark suites and reproduced the same results~\cite{integrationresults}.
 
 For example, the compiler generates the following code for a simple AND operation after register allocation:
 \begin{verbatim}
@@ -161,7 +161,7 @@ For example, the compiler generates the following code for a simple AND operatio
 The first two NOR instructions invert the inputs in place. The third combines them to compute AND and puts the result in the return register. This operation uses three instructions. The complete run of the example from Section~\ref{sec:methods} executes 13, including the wrapper, function entry and return, and HALT.
 
 \subsection{Recipe selection and register pressure}
-With one extra instruction allowed, register-first chose the six-ADD recipe for multiplication by 15 in both the high-pressure test and the rolling hash. The five-ADD recipe had an estimated demand of three live values. The six-ADD recipe needed two. On the targeted pressure input, peak live virtual registers fell from six to five, one spill store and reload disappeared, and execution fell from 30 to 28 instructions. Across all 72 inputs, 71 ran fewer instructions and one tied. In the rolling hash, both policies had zero spills, and an extra ADD at each of six sites raised execution from 53 to 59 instructions across all 72 inputs~\cite{integrationresults}.
+With one extra instruction allowed, register-first chose the same six-ADD recipe in the three workloads that multiply by 15. The recipe needed an estimated two live values, down from three for the five-ADD recipe. On the targeted input in the pressure test, it removed one spill store and one reload, cutting execution from 30 to 28 instructions. Across all 72 pressure inputs, 71 ran fewer instructions and one tied. In the plain multiply-by-15 test, execution rose from 15 to 16 instructions. In the rolling hash, one extra ADD at each of six sites raised execution from 53 to 59 instructions. Both policies had zero spills in those two workloads~\cite{integrationresults}.
 
 Forcing each of the eight AND recipes produced the same instruction, spill, and reload counts within each of the two AND test functions.
 
@@ -188,7 +188,7 @@ Both AND functions select the same three-NOR recipe, but peak live virtual regis
 \end{table}
 
 \subsection{Runtime multiplication}
-The high-pressure function contains nine reload instructions in its assembly, and the simulator executes an average of 39.33 reloads per run. Some reloads are inside the loop and execute repeatedly. The plain function completes 32 iterations on every input. A branch bypasses multiplication for one input in the high-pressure function, and the other 71 complete 32 iterations (Table~\ref{tab:mul}).
+The high-pressure runtime multiplication function contains nine reload instructions in its assembly. It executes an average of 39.33 reloads per run because some are inside the loop and run repeatedly. The plain function completes all 32 iterations on every input. In the high-pressure function, one input takes a branch that skips multiplication. The other 71 complete all 32 iterations (Table~\ref{tab:mul}).
 
 \begin{table}[t]
   \caption{Dense and zero-skipping dot products using count-first selection and identical inputs. Return values and global memory match for all 72 inputs.}
@@ -221,7 +221,7 @@ The AND and runtime multiplication tests show how much the surrounding function 
 
 The dot-product and masked-update experiments show that modifying the input program can also reduce computation. Future tests could vary the number and positions of zeros in the dot product, including inputs with no zeros, to determine when the additional branches are worthwhile.
 
-The main results count instructions and memory accesses in a functional simulator. We also estimated cycles using a separate five-stage pipeline model. With one-cycle data memory, the mean estimates for dense and zero-skipping dot products were 1,796.08 and 1,082.88 cycles. With three-cycle data memory, they were 2,040.08 and 1,121.26 cycles. The estimated benefit depends on the assumed memory latency~\cite{integrationresults}.
+We also estimated cycle counts using a five-stage pipeline model. With one-cycle data memory, skipping zero products reduced the mean estimate from 1,796.08 to 1,082.88 cycles, a 39.7\% reduction. With three-cycle data memory, the mean fell from 2,040.08 to 1,121.26 cycles, a 45.0\% reduction. The zero-skipping version makes fewer memory accesses, so increasing memory latency in the model increases its estimated benefit~\cite{integrationresults}.
 
 \subsection{Comparison with the proposal}
 The proposal used a fixed six-ADD sequence for multiplication by 15 to illustrate the register tradeoff. In the finished experiment, count-first and register-first both select from a shared set of verified sequences. We also added support for multiplying two runtime values with a 32-iteration loop. The backend targets a restricted 32-bit subset with simple control flow and constant-index global memory. General function calls, broader C support, and automatic search across multiple IR operations are outside that scope.
