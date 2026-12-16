@@ -248,6 +248,16 @@ python3 -m harness exec \
     results/synthesis/demo/standalone.as
 \end{verbatim}
 
+\section{Future Work}
+
+The main direction for future work is to consider live variables and surrounding code for recipe selection. As we saw in prior experiments, the same recipe can have different costs depending on how many other values need to remain in registers. 
+
+By analyzing live variables when considering which recipe to use, we can estimate register pressure and choose whether we need to prioritize lower register demand or can minimize instruction count. Ideally, this would allow us to improve recipe selection through estimating their expected total execution cost, including potential register spilling. 
+
+For example, our multiplication-by-15 example is a case where a longer recipe could reduce execution time under high register pressure, but could unnecessarily increase time when we have enough registers to avoid spills.
+
+Overall, by considering register pressure, we could select a recipe rather than sticking with just optimizing register demand or instruction count.
+
 \Needspace{8\baselineskip}
 \section{Conclusion}\label{sec:conclusion}
 Our LC2K backend uses automatically generated, verified sequences for operations the hardware lacks. In the pressure test, the six-ADD recipe saved two executed instructions on the targeted input by avoiding a spill store and reload. In the rolling hash, the same recipe added six executed instructions. A future recipe selector could consider which values the surrounding function still needs when deciding whether a longer sequence will save work.
