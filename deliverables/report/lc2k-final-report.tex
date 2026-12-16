@@ -221,7 +221,7 @@ We manually changed the LLVM IR for a four-word masked update to use a Z3-verifi
 \subsection{Implications and limitations}
 The register-first policy reduced execution in the pressure test by removing a spill store and reload. The rolling hash had room for all its live values with either policy, so the same longer recipe added arithmetic without saving memory traffic.
 
-The AND and runtime multiplication tests show how much the surrounding function can affect spills. Our policies estimate demand for each recipe on its own. A future experiment could use the actual live values at the selection site, then test a range of register pressures while holding the rest of the function fixed.
+The AND and runtime multiplication tests show how much the surrounding function can affect spills. Our policies estimate demand for each recipe on its own.
 
 The dot-product and masked-update experiments show that modifying the input program can also reduce computation. Future tests could vary the number and positions of zeros in the dot product, including inputs with no zeros, to determine when the additional branches are worthwhile.
 
@@ -256,7 +256,7 @@ By analyzing live variables when considering which recipe to use, we can estimat
 
 For example, our multiplication-by-15 example is a case where a longer recipe could reduce execution time under high register pressure, but could unnecessarily increase time when we have enough registers to avoid spills.
 
-Overall, by considering register pressure, we could select a recipe rather than sticking with just optimizing register demand or instruction count.
+Overall, a selector that estimates register pressure at each site could decide when a longer, lower-demand recipe is worth its extra instructions, instead of always favoring one metric.
 
 \Needspace{8\baselineskip}
 \section{Conclusion}\label{sec:conclusion}

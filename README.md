@@ -125,7 +125,9 @@ See the [file guide](docs/FILE_GUIDE.md) for the source map and the
   [PowerPoint with notes and embedded demo](deliverables/lc2k%20final%20presentation.pptx)
 - [Standalone compiler demo](deliverables/lc2k%20compiler%20demo.mp4)
 
-The report evaluates compiler commit [`64cdb0a`](https://github.com/jordanrolj/lc2k/tree/64cdb0a).
+The report evaluates compiler commit [`2b10e56`](https://github.com/jordanrolj/lc2k/tree/2b10e56).
+The bounded search results it cites are archived at
+[`64cdb0a`](https://github.com/jordanrolj/lc2k/tree/64cdb0a/results/synthesis).
 Rebuild the report with a TeX distribution that includes `acmart`, BibTeX,
 and `latexmk`.
 
